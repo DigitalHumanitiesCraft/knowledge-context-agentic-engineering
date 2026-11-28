@@ -11,7 +11,7 @@ status: draft
 
 # Skriptum AI Academy 2026
 
-Begleittext zu den Folien der AI Academy vom 23. bis 27. November 2026. Entwurf vom 28.11.2026, vom Kursleiter noch nicht abgenommen. Die Kapitel folgen den fünf Tagen, die Abschnitte heißen wie die Folien.
+Begleittext zum Wochendeck der AI Academy vom 23. bis 27. November 2026. Die fünf Tageskapitel folgen dem Kurs. Im Anhang findest du das Glossar und das Promptverzeichnis. Arbeitsfassung zur fachlichen Durchsicht, 28. November 2026.
 
 ## 0 Einstieg
 
@@ -54,7 +54,7 @@ Fünf Fragen haben dich durch die Woche begleitet, und du kannst sie dir bei jed
 - Vorlagen, Schutzdateien und das Beispielprojekt zur Dienstplanung: https://github.com/DigitalHumanitiesCraft/ai-academy
 - Promptotyping: https://dhcraft.org/Promptotyping
 - Promptotyping-Skill: https://github.com/DigitalHumanitiesCraft/promptotyping-skill
-- Video-Playlist: https://www.youtube.com/playlist?list=PLXY4kw40KBaY
+- Video-Playlist: https://www.youtube.com/playlist?list=PLaHADNRco7n3GKVUD8mAc36pXQ5pnJQVL
 - Claude Desktop: https://claude.com/de/download
 
 ## 1 Tag 1: Einrichten, absichern und LLMs verstehen
@@ -85,7 +85,7 @@ AI Governance legt fest, wer über den Einsatz von AI entscheidet, welche Regeln
 - **Zugriff**: Wer sieht welche Daten, was darf der Agent ohne Freigabe?
 - **Nachweis**: Sind Datenflüsse und Tool-Aufrufe protokolliert?
 
-Eine Matrix ordnet den Einsatz eines Agenten zusätzlich nach Autonomie, dem Handlungsspielraum zwischen menschlichen Eingriffen, und nach Zugriff, den Dateien, Diensten und Rechten, die ihm zur Verfügung stehen. Sie ist eine didaktische Einordnung nach Liu (2026) und NIST (2026), das konkrete Risiko hängt von Aufgabe, Daten und Schutzmaßnahmen ab.
+Für den Kurs betrachten wir zwei Fragen gemeinsam. Auf welche Ressourcen darf ein Agent zugreifen? Welche Schritte darf er ohne Rückfrage ausführen? Der NIST-Workshop zu Agentenwerkzeugen behandelt Zugriff und Autonomie als eigenständige Gesichtspunkte (NIST 2025). Das konkrete Risiko hängt auch von Aufgabe, Daten und Schutzmaßnahmen ab.
 
 | Zugriff ↓ Autonomie → | beraten | assistiert handeln | autonom handeln |
 |---|---|---|---|
@@ -101,7 +101,7 @@ Eine Regel, die in einem Dokument steht, reicht für den Zugriff nicht aus. Das 
 
 Ein AI Harness ist das Programm zwischen einem LLM und seiner Umgebung. Er führt die Agentenschleife aus, stellt Kontext und Werkzeuge bereit und setzt Zugriffs- und Handlungsrechte durch (Zhong und Zhu 2026). Ein AI Agent ist ein System, in dem ein LLM für ein vorgegebenes Ziel schrittweise die nächsten Aktionen auswählt, sie über Werkzeuge ausführen lässt und die Ergebnisse bei der nächsten Entscheidung berücksichtigt. Die Oberfläche von Claude Code in der Desktop App macht diese Teile sichtbar, im annotierten Screenshot waren folgende Stellen markiert (Stand November 2026):
 
-- **Tool Use** erscheint im Verlauf als Liste der Werkzeugaufrufe. Ein Tool Call ist ein Werkzeugaufruf, also eine vom LLM formulierte Anforderung, ein benanntes Werkzeug mit bestimmten Angaben auszuführen. Ausgeführt wird er vom Harness, das LLM erhält danach das Ergebnis.
+- **Tool Use** erscheint im Verlauf als Liste der Werkzeugaufrufe. Ein Tool Call ist ein Werkzeugaufruf, also eine vom LLM formulierte Anforderung, ein benanntes Werkzeug mit bestimmten Angaben auszuführen. Bei einem lokalen Werkzeug führt die Anwendung den Aufruf aus, bei einem anbieterseitigen Werkzeug geschieht das beim Anbieter. Das Ergebnis steht dem LLM im nächsten Schritt zur Verfügung.
 - **Slash Commands** sind Befehle an den Harness selbst, etwa `/context`.
 - **MCP, Connectors, Plugins** binden externe Dienste und Erweiterungen an.
 - **Modellwahl** bestimmt, welches LLM arbeitet, in der Academy Opus 5.5.
@@ -133,7 +133,7 @@ Ein Personal AI Agent behält über einzelne Gespräche hinweg Kontext, betreut 
 
 ### Hands-on 0: Arbeitsordner anlegen und absichern
 
-Bevor Claude Code mit deinem Use Case arbeitet, bekommt es einen eigenen Ordner, aus dem es nicht hinausgreifen kann, damit die Arbeit in der Academy keine anderen Daten auf deinem Rechner berührt. Die Dateien für die Absicherung lädt Claude Code selbst aus dem Repository der Academy (Digital Humanities Craft 2026) in deinen Ordner.
+Für die Academy richtest du unter Windows einen eigenen Übungsordner mit erfundenen Daten ein. Der bereitgestellte Hook begrenzt viele Datei- und Terminalzugriffe. Er ersetzt keine Isolation durch das Betriebssystem. Die Konfiguration setzt `powershell.exe` voraus. Unter macOS brauchst du einen separat geprüften Hook. Unter Windows lädt Claude Code die Dateien aus dem Academy-Repository in den Übungsordner (Digital Humanities Craft 2026).
 
 1. Öffne im Explorer Dieser PC > Lokaler Datenträger (C:) > Benutzer > dein User. Am Mac öffnest du im Finder deinen Benutzerordner.
 2. Lege dort einen leeren Ordner `ai-academy` an.
@@ -329,7 +329,7 @@ Bei Agenten summiert sich das, weil sie viele LLM-Aufrufe brauchen. Lange Kontex
 
 ### Das Context Window managen
 
-Das Context Window ist der begrenzte Arbeitsbereich des LLM, in dem Eingabe und bisher erzeugte Tokens denselben Raum teilen. Über Self-Attention, den Mechanismus der Transformer-Architektur, nutzt das LLM diese Tokens, um das nächste Token vorherzusagen (Vaswani et al. 2017). Bei einem vereinfachten Context Window von 8000 Tokens gilt:
+Das Context Window ist der begrenzte Arbeitsbereich des LLM, in dem Eingabe und bisher erzeugte Tokens denselben Raum teilen. Im Transformer verknüpft Self-Attention Positionen einer Tokenfolge. Beim Erzeugen einer Antwort hängt das nächste Token von den bereits verfügbaren Tokens ab (Vaswani et al. 2017, Abschn. 3–3.2). Für ein fiktives Budget von 8000 Tokens ergibt sich folgende Rechnung:
 
 - **6000 + 1500 < 8000**: 6000 Input-Tokens und 1500 Output-Tokens passen gemeinsam hinein.
 - **10000 + 1500 > 8000**: 10000 Input-Tokens und 1500 Output-Tokens überschreiten das Budget.
@@ -339,7 +339,7 @@ Wie ein überschrittenes Tokenbudget behandelt wird, hängt von LLM und Harness 
 - **/context** zeigt, wie voll das Context Window ist und womit.
 - **/compact** fasst den Verlauf zusammen. Projektanweisungen bleiben erhalten, und benötigte Dateien liest der Agent bei Bedarf erneut.
 
-Was nur im Gespräch stand und in keiner Datei, kann beim Zusammenfassen verloren gehen, weshalb du Wissen vorher sicherst. Ein volles Context Window ist auch dann ein Problem, wenn es technisch noch reicht. Context Rot beschreibt, wie die Fähigkeit des LLM zum Abruf und zur Nutzung relevanter Informationen mit wachsender Tokenzahl im Context Window abnehmen kann (Hong, Troynikov und Huber 2025). Beschränke das Context Window deshalb auf das, was die aktuelle Aufgabe braucht.
+Was nur im Gespräch stand und in keiner Datei, kann beim Zusammenfassen verloren gehen, weshalb du Wissen vorher sicherst. Ein volles Context Window ist auch dann ein Problem, wenn es technisch noch reicht. Bei mehreren untersuchten Aufgaben fanden die getesteten LLMs gesuchte Informationen in längeren Eingaben weniger zuverlässig. Wie stark dieser als Context Rot bezeichnete Effekt ausfiel, hing von Aufgabe, LLM und Gestaltung des Kontexts ab (Hong, Troynikov und Huber 2025). Beschränke das Context Window deshalb auf das, was die aktuelle Aufgabe braucht.
 
 ### LLMs bzw. AI Agents als „Jagged Alien ‘Intelligences’“
 
@@ -411,14 +411,14 @@ Die Links geben den Stand vom November 2026 wieder.
 - Anthropic: Claude’s Constitution. https://www.anthropic.com/constitution
 - Artificial Analysis (2026): LLM Leaderboard. https://artificialanalysis.ai
 - Askell, Amanda: Claude’s Character. https://youtu.be/ugvHCXCOmm4, ein Video zur Frage, wie der „Charakter“ eines LLM entsteht.
-- Chroma, Hong, Troynikov und Huber (2025): Context Rot. How Increasing Input Tokens Impacts LLM Performance. https://research.trychroma.com/context-rot
+- Hong, Kelly, Anton Troynikov und Jeff Huber (2025): Context Rot: How Increasing Input Tokens Impacts LLM Performance. Chroma Technical Report. https://research.trychroma.com/context-rot
 - CTOL Digital: Meta Builds Manhattan-Sized AI Data Centers in Multi-Billion Dollar Tech Race. https://www.ctol.digital/news/meta-builds-manhattan-sized-ai-data-centers-tech-race/
 - Dell’Acqua, Fabrizio et al. (2026): Navigating the Jagged Technological Frontier. Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science 37, no. 2, 403–23. https://doi.org/10.1287/orsc.2025.21838
 - Digital Humanities Craft (2026): AI Academy. https://github.com/DigitalHumanitiesCraft/ai-academy
 - Digital Humanities Craft: Promptotyping. https://dhcraft.org/Promptotyping
 - Digital Humanities Craft: Knowledge, Context and Agentic Engineering, Website mit allen Materialien. https://dhcraft.org/knowledge-context-agentic-engineering
 - Digital Humanities Craft: Glossar. https://dhcraft.org/knowledge-context-agentic-engineering/glossary.de.html
-- Digital Humanities Craft: Video-Playlist. https://www.youtube.com/playlist?list=PLXY4kw40KBaY, zum Nachsehen der Themen der Lehrlinie.
+- Digital Humanities Craft: Video-Playlist. https://www.youtube.com/playlist?list=PLaHADNRco7n3GKVUD8mAc36pXQ5pnJQVL, zum Nachsehen der Themen der Lehrlinie.
 - Gans, Joshua (2026): A Model of Artificial Jagged Intelligence. arXiv:2601.07573. https://doi.org/10.48550/arXiv.2601.07573
 - IBM Technology (2025): What is a Context Window? Unlocking LLM Secrets. https://youtu.be/-QVoIxEpFkM, eine kurze Einführung in das Context Window.
 - IBM Technology (2026): Video zu AI Governance. https://www.youtube.com/watch?v=jnP9AgtX0qo, Grundlage der fünf Governance-Fragen, für die Academy um Fragen zu AI Agents ergänzt.
@@ -426,7 +426,9 @@ Die Links geben den Stand vom November 2026 wieder.
 - Karpathy, Andrej: Deep Dive into LLMs like ChatGPT. https://youtu.be/7xTGNNLPyMI, ausführlich zu Pre-Training, Post-Training und Tokens.
 - Karpathy, Andrej: How I use LLMs. https://youtu.be/EWvNQjAaOHw, zur praktischen Nutzung von Chatbots und LLMs.
 - Karpathy, Andrej: [1hr Talk] Intro to Large Language Models. https://www.youtube.com/watch?v=zjkBMFhNj_g, ein einstündiger Überblick.
-- Liu (2026) und NIST (2026): Grundlage der Matrix aus Zugriff und Autonomie, veröffentlicht bei UNU und NIST.
+- National Institute of Standards and Technology (2025): Lessons Learned from the Consortium: Tool Use in Agent Systems. https://www.nist.gov/news-events/news/2025/08/lessons-learned-consortium-tool-use-agent-systems
+- Jia An Liu (2026): Engineering and Governing the Agent Harness. https://unu.edu/publication/engineering-and-governing-agent-harness-technology-and-policy-framework-runtime-layer
+- National Institute of Standards and Technology (2026): Design Tenets for Agent Identity Management Systems. https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems
 - Mollick, Ethan: Thinking Like an AI. A little intuition can help. https://www.oneusefulthing.org/p/thinking-like-an-ai
 - OpenAI: GPT-6.1 Sol. https://developers.openai.com/api/docs/models/gpt-6.1-sol
 - Context Engineering for AI Agents: 4 Failure Modes to Avoid (Video). https://www.youtube.com/watch?v=BwXremQ-i6I, zu typischen Fehlern beim Zusammenstellen des Kontexts.
@@ -543,8 +545,8 @@ In der Live Demo entstand ein Frontend-Prototyp für einen Dienstplan, ein MVP (
 1. Öffne den Projektordner in Claude Code und lass den Agent zur Orientierung das Projekt beschreiben.
 2. Stelle auf Plan-Modus um. In diesem Modus erkundet Claude Code das Projekt und plant, ohne Dateien zu ändern (Stand November 2026).
 3. Gib den Hauptprompt ein.
-4. Lies die User Stories, ihre Akzeptanzkriterien und die Meilensteine in `knowledge/plan.md`, korrigiere, was nicht stimmt, und gib den Plan frei.
-5. Sieh zu, wie Subagents die Meilensteine umsetzen, und prüfe nach jedem Meilenstein selbst im Browser mit, was der Agent geprüft hat.
+4. Lies die im Chat vorgeschlagenen User Stories, Akzeptanzkriterien und Meilensteine. Korrigiere sie und gib den Plan frei.
+5. Wechsle in den Bearbeitungsmodus. Lass den freigegebenen Plan in `knowledge/plan.md` sichern und die Meilensteine umsetzen. Prüfe nach jedem Meilenstein das Ergebnis im Browser.
 
 Zwei kurze Prompts helfen, sich in einem Projekt zu orientieren und Ordnung zu halten:
 
@@ -556,15 +558,15 @@ Analysiere das Projekt. Schreibe einen kompakten Absatz um was es geht.
 Gibt es etwas aufzuräumen? Liste alles auf! Wie kann ich die Ordnerstruktur verbessern?
 ```
 
-Der Hauptprompt lautet:
+Für den Ablauf mit getrenntem Plan- und Bearbeitungsmodus ist der Hauptprompt der Kursfolie hier angepasst:
 
 ```
 Wir bauen einen Frontend-Prototyp (MVP) nach Promptotyping (https://github.com/DigitalHumanitiesCraft/Promptotyping) und nutzen dafür den Promptotyping-Skill (https://github.com/DigitalHumanitiesCraft/promptotyping-skill). Das Projektwissen steht in knowledge/, die Testdaten in data/. Ziel ist eine statische Web-App aus HTML, CSS und JavaScript, ohne Backend und ohne Build, lokal im Browser über Python Webserver.
 Arbeite im Plan-Modus und baue noch nichts:
 1. Lies knowledge/ und data/.
-2. Schreib User Stories („Als … möchte ich …, damit …“) mit Akzeptanzkriterien, die sich im Browser prüfen lassen. Leg sie in knowledge/ ab.
-3. Leite daraus Meilensteine in knowledge/plan.md ab, jeweils mit der Prüfung, die ihn abschließt. Markiere, was parallel laufen kann.
-Nach meiner Freigabe setzen Subagents die Meilensteine um. Du prüfst jedes Ergebnis selbst im Browser, bevor der nächste Meilenstein beginnt.
+2. Formuliere User Stories („Als … möchte ich …, damit …“) mit Akzeptanzkriterien, die sich im Browser prüfen lassen. Zeige sie im Chat.
+3. Schlage im Chat Meilensteine mit je einer abschließenden Prüfung vor. Markiere, welche unabhängig voneinander sind.
+Warte auf meine Freigabe. Erst wenn ich in den Bearbeitungsmodus gewechselt habe, schreibe den freigegebenen Plan mit den User Stories nach knowledge/plan.md. Setze ihn mit Subagents um. Prüfe jedes Ergebnis selbst im Browser.
 ```
 
 Der Prompt verbietet im Plan-Modus ausdrücklich das Bauen, damit zuerst das Wissen gelesen und in User Stories übersetzt wird. Die Markierung paralleler Meilensteine erlaubt dem Agent, voneinander unabhängige Teile an mehrere Subagents zu geben.
@@ -577,42 +579,42 @@ Beim Ausführen achtest du auf Folgendes:
 
 ### Live Demo: Follow-up-Prompts
 
-Nach dem ersten Durchlauf steht ein Prototyp, den du öffnen und ausprobieren kannst. Die Follow-up-Prompts führen die Arbeit in kleinen Schritten weiter, an deren Ende du jeweils ein Ergebnis siehst und beurteilst. Sie folgen den Rückkopplungen aus Promptotyping, deinem eigenen Urteil, der Prüfung durch einen zweiten Agent, Tests und der Pflege der Wissensbasis.
+Nach dem ersten Durchlauf steht ein Prototyp, den du öffnen und ausprobieren kannst. Wähle einen Follow-up-Prompt passend zu deiner Beobachtung. Wenn du beispielsweise am Dienstplan eine belegte Person siehst, halte den konkreten Tag und den erwarteten Zustand fest. Prüfe nach der Änderung dieselbe Stelle im Browser. Die folgenden Prompts stehen in der Reihenfolge der Kursfolie. Sie folgen den Rückkopplungen aus Promptotyping, deinem eigenen Urteil, der Prüfung durch einen zweiten Agent, Tests und der Pflege der Wissensbasis.
 
-1. **Self-Verification & Self-Refine** lässt den Agent sein Ergebnis mit dem Wissen abgleichen, aus dem es gebaut wurde.
-
-   ```
-   Ist alles umgesetzt, was in knowledge/ steht? Liste Abweichungen auf und begründe sie.
-   ```
-
-2. **Feedback geben (Text und Screenshot)** bringt dein eigenes Urteil ein, in Worten und am Bild.
+1. **Feedback geben (Text und Screenshot)** bringt dein eigenes Urteil ein, in Worten und am Bild.
 
    ```
    Hier ist ein Screenshot. Mein Feedback: … Setz das um und halte es in design.md fest.
    ```
 
-3. **Subagent als LLM-as-a-Judge** heißt, dass ein zweiter Agent mit eigenem Context Window die Anwendung anhand vorgegebener Kriterien beurteilt.
+2. **Feedback durch eine UI-Design-Persona** gibt dem LLM eine Rolle und damit einen Blickwinkel auf die Oberfläche.
+
+   ```
+   Prüf als erfahrene UI-Designerin die Oberfläche gegen design.md und nenn Verbesserungen und begründe sie.
+   ```
+
+3. **Self-Verification & Self-Refine** lässt den Agent sein Ergebnis mit dem Wissen abgleichen, aus dem es gebaut wurde.
+
+   ```
+   Ist alles umgesetzt, was in knowledge/ steht? Liste Abweichungen auf und begründe sie.
+   ```
+
+4. **Subagent als LLM-as-a-Judge** heißt, dass ein zweiter Agent mit eigenem Context Window die Anwendung anhand vorgegebener Kriterien beurteilt.
 
    ```
    Lass einen Subagenten die Anwendung kritisch gegen knowledge/ prüfen. Ändere nichts, wir besprechen seine Befunde.
    ```
 
-4. **Testen und Refactoring** macht aus den Prüffällen ausführbare Tests, danach schlägt der Agent vor, was am Code aufzuräumen ist.
+5. **Testen und Refactoring** macht aus den Prüffällen ausführbare Tests, danach schlägt der Agent vor, was am Code aufzuräumen ist.
 
    ```
    Schreib Tests aus den Prüffällen in specification.md. Was sollten wir danach refactoren? Liste und begründe.
    ```
 
-5. **Wissen kuratieren** bringt die Wissensbasis auf den Stand, den eine nächste Person oder Session braucht.
+6. **Wissen kuratieren** bringt die Wissensbasis auf den Stand, den eine nächste Person oder Session braucht.
 
    ```
    Was muss jemand wissen, um das Projekt weiterzuführen? Bring knowledge/ auf den aktuellen Stand, ohne Belege und offene Fragen zu verlieren. Sag mir vorher, was du ändern willst. Committe danach den Stand.
-   ```
-
-6. **Feedback durch eine UI-Design-Persona** gibt dem LLM eine Rolle und damit einen Blickwinkel auf die Oberfläche.
-
-   ```
-   Prüf als erfahrene UI-Designerin die Oberfläche gegen design.md und nenn Verbesserungen und begründe sie.
    ```
 
 7. **README.md / CLAUDE.md** schließt die Runde mit dem Einstieg für Menschen ab.
@@ -690,7 +692,7 @@ In Claude Code bekommt jeder Subagent vom Main Agent einen eigenen Prompt mit Au
 
 ### AI Agent & Tool Use
 
-Ein LLM sagt zu einer Folge von Tokens das nächste Token vorher, und von einem Aufruf zum nächsten behält es nichts. Dass daraus ein AI Agent wird, der selbstständig in deinem Projektordner arbeitet, liegt am Zusammenspiel mit dem AI Harness. Bei Tool Use formuliert das LLM einen Tool Call, einen Werkzeugaufruf, also die Anforderung, ein benanntes Werkzeug mit bestimmten Angaben auszuführen, etwa eine Websuche oder das Lesen einer Datei. Das LLM führt diesen Aufruf nicht selbst aus. Der Harness führt ihn aus und gibt das Ergebnis an das LLM zurück, das es bei der nächsten Entscheidung berücksichtigt (Sapkota, Roumeliotis und Karkee 2025; Xu et al. 2025).
+Ein LLM sagt zu einer Folge von Tokens das nächste Token vorher, und von einem Aufruf zum nächsten behält es nichts. Dass daraus ein AI Agent wird, der selbstständig in deinem Projektordner arbeitet, liegt am Zusammenspiel mit dem AI Harness. Bei Tool Use formuliert das LLM einen Tool Call, einen Werkzeugaufruf, also die Anforderung, ein benanntes Werkzeug mit bestimmten Angaben auszuführen, etwa eine Websuche oder das Lesen einer Datei. Das LLM führt diesen Aufruf nicht selbst aus. Je nach Werkzeug läuft der Aufruf in deiner Anwendung oder beim Anbieter. Das Ergebnis fließt in den nächsten Modellaufruf ein (Sapkota, Roumeliotis und Karkee 2026; Xu et al. 2025).
 
 Das Beispiel beginnt mit einem einfachen Prompt:
 
@@ -804,7 +806,8 @@ Die Links geben den Stand vom November 2026 wieder.
 - Anthropic (2026): Create custom subagents. https://code.claude.com/docs/en/sub-agents
 - Anthropic (2026): Orchestrate teams of Claude Code sessions. https://code.claude.com/docs/en/agent-teams
 - Anthropic (2026): How Claude remembers your project. https://code.claude.com/docs/en/memory
-- ArtCraft (o. J.): Crafting Apps: open-source creative tools.
+- ArtCraft (o. J.): Crafting Apps: open-source creative tools. https://getartcraft.com/apps
+- Anthropic: Tool use overview. https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 - Digital Humanities Craft (o. J.): fancy research tools. https://dhcraft.org/fancy-research-tools
 - Digital Humanities Craft (o. J.): Promptotyping. https://dhcraft.org/Promptotyping
 - Digital Humanities Craft (o. J.): Promptotyping. https://github.com/DigitalHumanitiesCraft/Promptotyping
@@ -817,8 +820,8 @@ Die Links geben den Stand vom November 2026 wieder.
 - OpenAI (o. J.): Tokenizer. https://platform.openai.com/tokenizer, zum Ausprobieren, in wie viele Tokens ein Text zerfällt.
 - Pollin (2026): Promptotyping, Practice. Wissensdokument `knowledge/practice.md` im Repository https://github.com/DigitalHumanitiesCraft/Promptotyping
 - Regesta Assertive Edition (o. J.): Regesten. https://chpollin.github.io/regesta-assertive-edition/regesten/
-- Sapkota, Roumeliotis und Karkee (2025): AI Agents vs. Agentic AI: A Conceptual Taxonomy, Applications and Challenges. Information Fusion 126, 103599. https://doi.org/10.1016/j.inffus.2025.103599
-- Schulhoff et al. (2024): The Prompt Report: A Systematic Survey of Prompting Techniques. https://doi.org/10.48550/arXiv.2406.06608
+- Sapkota, Roumeliotis und Karkee (2026): AI Agents vs. Agentic AI: A Conceptual Taxonomy, Applications and Challenges. Information Fusion 126, 103599. https://doi.org/10.1016/j.inffus.2025.103599
+- Schulhoff et al. (2024): The Prompt Report: A Systematic Survey of Prompting Techniques. https://arxiv.org/abs/2406.06608v1
 - Schulhoff (o. J.): AI prompt engineering in 2025: What works and what doesn’t. https://youtu.be/eKuFqQKYRrA, ein Video zum Stand des Prompt Engineering im Jahr 2025.
 - Thomas, ArtCraft (o. J.): How I cloned Adobe with AI. https://youtu.be/UCL4K36SHp0, ein Video zur Entwicklung von ArtCraft mit AI.
 - Prompt Engineering (Video). https://youtu.be/Sj3F4oPWB8A
@@ -830,7 +833,7 @@ Am dritten Tag ging es zuerst darum, wo die Fähigkeiten eines AI Agent enden un
 
 ### Computer Use: Claude bedient Bildschirm, Maus und Tastatur
 
-Beim Computer Use arbeitet Claude in einer Schleife. Es macht einen Screenshot, entscheidet anhand des Bildes den nächsten Klick oder die nächste Eingabe und sieht danach nach, ob der Schritt gewirkt hat. Die Aktionen laufen auf deinem Rechner oder in deinem Browser und nicht bei Anthropic (Anthropic 2026, Computer use tool), und für alles, was dort offen und angemeldet ist, hat Claude dieselben Rechte wie du.
+Beim Computer Use arbeitet Claude in einer Schleife. Es macht einen Screenshot, entscheidet anhand des Bildes den nächsten Klick oder die nächste Eingabe und sieht danach nach, ob der Schritt gewirkt hat. Die Anwendung führt Klicks und Tastatureingaben in der freigegebenen Desktop-Umgebung aus. Bei der Claude API verarbeitet Anthropic die übermittelten Bildschirmbilder und Aktionsanforderungen. Welche Anwendungen und Konten erreichbar sind, hängt von den Berechtigungen dieser Umgebung ab (Anthropic 2026, Computer use tool).
 
 Was es kann:
 
@@ -1001,6 +1004,8 @@ Die folgenden Abschnitte zeigen die Teile an einer kleinen Seite, die in einer P
 HTML (HyperText Markup Language) beschreibt Inhalt und Aufbau einer Webseite, also Überschriften, Absätze, Listen und Knöpfe. Es ist der Rohbau des Hauses und legt fest, welche Räume es gibt. Der Browser öffnet `index.html`, und diese Datei lädt `style.css` und `app.js`.
 
 ```
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 <h1>Personaldatei prüfen</h1>
 
 <button id="knopf">
@@ -1044,6 +1049,8 @@ li {
 JavaScript ist eine Programmiersprache, die im Browser läuft, auf Klicks reagiert, Daten lädt und die Seite verändert. Im Haus ist sie die Elektrik, denn erst sie sorgt dafür, dass beim Druck auf den Schalter das Licht angeht. In deinem Projekt lädt JavaScript meist auch die Daten aus einer JSON-Datei.
 
 ```
+const knopf = document.getElementById("knopf");
+const liste = document.getElementById("liste");
 // Wenn jemand auf den Knopf klickt …
 knopf.onclick = () => {
   // … zeige die Liste der Befunde
@@ -1053,7 +1060,7 @@ knopf.onclick = () => {
 
 - Zeilen mit `//` sind Kommentare für Menschen, die der Browser überspringt.
 - `knopf.onclick` legt fest, was bei einem Klick auf den Knopf mit `id="knopf"` geschieht, und das steht zwischen den geschweiften Klammern.
-- `liste.hidden = false;` nimmt der Liste mit `id="liste"` das Versteckt-Sein, sodass die Befunde sichtbar werden.
+- `liste.hidden = false;` nimmt der Liste mit `id="liste"` das Versteckt-Sein, sodass die Befunde sichtbar werden. Beim Klick erscheint der Beispielbefund aus dem HTML. Das Skript liest keine JSON-Datei ein.
 
 ### JSON
 
@@ -1075,7 +1082,7 @@ JSON (JavaScript Object Notation) ist ein Textformat für Daten, das Menschen le
 ```
 
 - Die eckigen Klammern außen umschließen eine Liste von Personen, jedes Paar geschweifter Klammern ist das Formular einer Person.
-- Bei Kiefer steht als Qualifikation `null`, also nicht erfasst. Daraus macht die Seite den Befund „Kiefer: Qualifikation fehlt“.
+- Bei Kiefer steht als Qualifikation `null`, also nicht erfasst. Im HTML-Beispiel ist der zugehörige Befund als Text eingetragen.
 - Bei Linde ist der Wert selbst eine Liste mit zwei Einträgen.
 
 ### Python
@@ -1105,7 +1112,7 @@ with open("app/personen.json", "w",
 - `import csv, json` lädt die Werkzeuge von Python für CSV- und JSON-Dateien. Zeilen mit `#` sind Kommentare.
 - Der erste `with open`-Block öffnet `data/personal.csv` mit der Zeichenkodierung UTF-8, damit Umlaute richtig gelesen werden. `csv.DictReader` macht aus jeder Zeile ein Formular mit den Feldnamen aus der Kopfzeile.
 - `q.split()` zerlegt den Text im Feld `qualifikationen` an den Leerzeichen in eine Liste. Ist das Feld leer, setzt `or None` den Wert „nicht erfasst“, der in JSON als `null` erscheint.
-- Der zweite `with open`-Block öffnet `app/personen.json` zum Schreiben (`"w"`). `json.dump` schreibt die Liste hinein, `indent=2` rückt sie lesbar ein, und `ensure_ascii=False` lässt Umlaute als Umlaute stehen.
+- Der zweite `with open`-Block öffnet `app/personen.json` zum Schreiben (`"w"`). `json.dump` schreibt die Liste hinein, `indent=2` rückt sie lesbar ein, und `ensure_ascii=False` lässt Umlaute als Umlaute stehen. Nutze in dieser Übung ausschließlich erfundene Daten. Der Webserver liefert `app/personen.json` aus. Eine Git-Ausnahme für `data/` schützt diese erzeugte Kopie in `app/` nicht. Trage zur Gegenprobe bei Kiefer in der Beispiel-CSV `KT` ein und führe das Python-Skript erneut aus. In `app/personen.json` steht jetzt `["KT"]`. Der Knopf „Befunde anzeigen“ zeigt weiterhin den festen HTML-Eintrag über die fehlende Qualifikation. Für eine dynamische Anzeige muss JavaScript die erzeugte JSON-Datei einlesen und die Befunde aus den Werten ableiten.
 
 ### README.md
 
@@ -1251,7 +1258,7 @@ In diesem Schritt bekommt dein Projekt eine Versionsgeschichte und eine Kopie in
 
 1. Git ist installiert, das hat die IT erledigt.
 2. Leg auf github.com/signup ein Konto mit deiner Vetmeduni-Adresse an.
-3. Schick den Prompt ab. Claude führt dich durch drei Schritte, ein neues Repository anlegen, dein Projekt damit verbinden und den ersten Commit machen.
+3. Schick den Prompt ab. Claude führt dich durch drei Schritte, ein neues Repository anlegen, dein Projekt damit verbinden und den ersten Commit machen. Verwende für das Übungsrepository nur erfundene Daten. Prüfe vor dem Staging und vor jedem Export auch die erzeugten Dateien unter `app/` auf Inhalte, die du nicht weitergeben darfst.
 4. Vereinbar mit Claude eine Regel, wann und wie künftig committet wird.
 
 ```
@@ -1295,7 +1302,7 @@ Die Links geben den Stand vom November 2026 wieder.
 
 - Chacon, Scott und Ben Straub (2014): Pro Git. https://git-scm.com/book
 - openHPI (o. J.): Let’s Git – Versionsverwaltung und OpenSource. https://open.hpi.de/courses/git2020. Ein niederschwelliger Onlinekurs für den Einstieg.
-- Blischak, John D., Emily R. Davenport und Greg Wilson (2016): A quick introduction to version control with Git and GitHub. PLoS Computational Biology 12(1), e1004668. Ein Artikel, der einen Überblick gibt.
+- Blischak, John D., Emily R. Davenport und Greg Wilson (2016): A quick introduction to version control with Git and GitHub. PLoS Computational Biology 12(1), e1004668. https://pmc.ncbi.nlm.nih.gov/articles/PMC4718703/
 - W3Schools (o. J.): Git and GitHub Introduction. https://www.w3schools.com/git/git_intro.asp?remote=github. Ein Tutorial zum Nachklicken.
 - Amigoscode (2021): Git and GitHub Tutorial For Beginners | Full Course. https://www.youtube.com/watch?v=3fUbBnN_H2c. Eine Einführung auf YouTube, die sich an Programmiererinnen und Programmierer richtet.
 
@@ -1340,7 +1347,7 @@ python -m http.server 8100 --bind 127.0.0.1 --directory app
 - `start "" http://127.0.0.1:8100` öffnet die Adresse im Standardbrowser, und die leeren Anführungszeichen sind der Fenstertitel, den der Befehl erwartet. Weil der Browser vor dem Server startet, erscheint die Seite manchmal erst nach einem Neuladen.
 - `python -m http.server 8100 --bind 127.0.0.1 --directory app` startet den in Python eingebauten Webserver auf Port 8100 für die Dateien im Ordner app (Python Software Foundation 2026).
 
-Die Angabe `--bind 127.0.0.1` sorgt dafür, dass der Server nur dem eigenen Rechner antwortet. Ohne sie ist er an alle Netzwerkadressen des Rechners gebunden, und andere Geräte im selben Netz könnten die Seite mit den echten Daten abrufen. Der feste Port hat einen eigenen Grund. Windows startet einen zweiten Server auf einem bereits belegten Port ohne Fehlermeldung, und welcher der beiden dann antwortet, ist nicht festgelegt (Microsoft 2025). Deshalb hat jeder Ordner seinen eigenen Port, und es läuft immer nur ein Server.
+Die Angabe `--bind 127.0.0.1` sorgt dafür, dass der Server nur dem eigenen Rechner antwortet. Ohne sie ist er an alle Netzwerkadressen des Rechners gebunden, und andere Geräte im selben Netz könnten die Seite mit den echten Daten abrufen. Verwende pro Projekt einen eigenen Port. Ist er belegt, prüfe, welcher Projektserver dort läuft, bevor du Daten öffnest. Für die Übung legst du eine `index.html` mit dem Text „Academy-Test“ in `app/` und eine erfundene `test.csv` in den benachbarten Ordner `data/`. Öffne die Startadresse. Du solltest „Academy-Test“ sehen. Hänge dann `/data/test.csv` an die Adresse an. Bei diesem Ordneraufbau meldet der Server 404. Die CSV liegt außerhalb des ausgelieferten Ordners. Lege dafür in app/ keine symbolischen Verknüpfungen auf andere Ordner an, da der Server ihnen folgt.
 
 ### Entwicklung und Produktiv trennen
 
@@ -1408,9 +1415,9 @@ Seit dem ersten Tag sammelt dein Projekt sein Wissen in knowledge/, und je grö�
 
 | Feld | Gegenstand | Ablauf |
 | --- | --- | --- |
-| Wissensmodellierung | Konstruktion einer Wissensbasis, in der die Konzepte einer Domäne identifiziert, formal repräsentiert und abfragbar gemacht werden (Russell und Norvig 2020) | Fragen identifizieren, Wissen erwerben, Vokabular festlegen, Wissen kodieren, Instanzen beschreiben, Abfragen und Inferenz, Evaluieren |
-| Persönliches Informationssystem | Umgang mit eigener Information über Formate und Orte hinweg, im Dienst von Zielen und Rollen. Kernproblem ist die Fragmentierung, Kernkonzept die Personal Information Collection (Jones et al. 2017) | Erwerben und erstellen, speichern und organisieren, pflegen und wiederfinden, nutzen und verteilen |
-| Projektmanagement | Systematische Planung, Steuerung und Kontrolle von Vorhaben innerhalb definierter Rahmenbedingungen (Kuster et al. 2022) | Initiierung, Planung, Durchführung, Überwachung und Steuerung, Abschluss |
+| Wissensmodellierung | Konstruktion einer Wissensbasis, in der die Konzepte einer Domäne identifiziert, formal repräsentiert und abfragbar gemacht werden (Russell und Norvig 2020) | Aufgabe bestimmen, Fachwissen sammeln, Vokabular festlegen, allgemeines Domänenwissen kodieren, den Einzelfall beschreiben, Abfragen stellen, die Wissensbasis prüfen und korrigieren |
+| Persönliches Informationssystem | Umgang mit eigener Information über Formate und Orte hinweg, im Dienst von Zielen und Rollen. Fragmentierung ist ein zentrales Problem. Ein wichtiges Konzept ist die Personal Information Collection (Jones et al. 2017) | Erwerben und erstellen, speichern und organisieren, pflegen und wiederfinden, nutzen und verteilen |
+| Projektmanagement | Planung, Steuerung und Kontrolle eines Vorhabens innerhalb seiner Rahmenbedingungen. | Die Kursübung gliedert sich in Initiierung, Planung, Durchführung, Überwachung und Steuerung sowie Abschluss. |
 
 Mit Claude Code bedient ein Obsidian-Vault alle drei Felder. Links, Tags und Ordnerhierarchien bilden Relationen, die sich an das Fachgebiet anpassen lassen und die Claude Code beim Arbeiten nutzt. Der Vault organisiert eigene Notizen und Forschung und dient strategisch der Organisation von Projekten und operativ der Planung laufender Arbeit. Eine Einführung gibt das Video „Wissens- und Projektmanagement mit Obsidian und Claude Code“ vom 17.04.2026 unter den Quellen.
 
@@ -1512,13 +1519,13 @@ Die Links geben den Stand vom November 2026 wieder.
 - Anthropic (2026): Claude Code, Überblick. https://code.claude.com/docs/de/overview
 - Ango, Steph (o. J.): How Steph Ango uses Obsidian. https://stephango.com/vault
 - Hugging Face (o. J.): Introduction to Model Context Protocol (MCP). https://huggingface.co/learn/mcp-course/unit1/introduction, ein Kurs zum Einstieg in MCP.
-- Jones et al. (2017): Personal Information Management. https://doi.org/10.1081/E-ELIS4-120053695
+- Jones et al. (2017): Personal Information Management. Encyclopedia of Library and Information Science, 4. Auflage, S. 3584–3605. https://doi.org/10.1081/E-ELIS4-120053695 Autorenfassung: https://arxiv.org/abs/2107.03291
 - Kuster et al. (2022): Handbuch Projektmanagement. Agil, Klassisch, Hybrid. https://doi.org/10.1007/978-3-662-65473-6
 - Microsoft (2025): Using SO_REUSEADDR and SO_EXCLUSIVEADDRUSE. https://learn.microsoft.com/en-us/windows/win32/winsock/using-so-reuseaddr-and-so-exclusiveaddruse
 - Obsidian (o. J.): Obsidian. https://obsidian.md
 - OpenAI (o. J.): Memories. https://learn.chatgpt.com/docs/customization/memories
 - Python Software Foundation (2026): http.server. https://docs.python.org/3/library/http.server.html
-- Russell und Norvig (2020): Artificial Intelligence. A Modern Approach. 4. Aufl. https://aima.cs.berkeley.edu
+- Russell und Norvig (2020): Artificial Intelligence. A Modern Approach. 4. Aufl. Kap. 8, Abschn. 8.4, S. 261–262. https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap08.pdf
 - Second Brain Vault (o. J.): Website und Repository. https://chpollin.github.io/second-brain-vault und https://github.com/chpollin/second-brain-vault
 - Woodlock, Don (o. J.): What is RAG? (Retrieval Augmented Generation). https://youtu.be/u47GtXwePms, ein Video, das das Prinzip von RAG erklärt.
 - Woodlock, Don (o. J.): How to set up RAG – Retrieval Augmented Generation (demo). https://youtu.be/P8tOjiYEFqU, ein Video, das den Aufbau eines RAG-Systems vorführt.
@@ -1628,9 +1635,9 @@ Zu AI-Fortschritt und Risiken wurden außerdem Interviews, Videos und Literatur 
 - Center for AI Safety et al. (2026): A benchmark of expert-level academic questions to assess AI capabilities
 - DorFuchs (2026): OpenAIs KI hat 10 offene Matheprobleme gelöst
 - AI Explained (2026): What AI Researchers Saw, Before Their Demand to ‘Pace’ AI, Opus 5.5: How Close Are We to Automated AI Research? und AI is getting a little out of control
-- Patel (2026): The Rise and Fall of Agent Civilizations
+- Patel (2026): The Rise and Fall of Agent Civilizations. https://www.dwarkesh.com/p/openai-huggingface
 
-Weitere Videos stehen in der Playlist des Kursleiters (https://www.youtube.com/playlist?list=PLXY4kw40KBaY).
+Weitere Videos stehen in der Playlist der Lehrlinie (https://www.youtube.com/playlist?list=PLaHADNRco7n3GKVUD8mAc36pXQ5pnJQVL).
 
 ### Gute Oberflächen für Arbeitswerkzeuge
 
@@ -1824,7 +1831,7 @@ Ein Programm, das die Dateien eines Ordners an den Browser gibt, für die Protot
 
 ### Alle Prompts der Woche
 
-Die Prompts stehen im Wortlaut im jeweiligen Abschnitt des Kapitels, in dem sie verwendet wurden. Das Verzeichnis nennt sie in der Reihenfolge der Woche mit ihrem Zweck und ihrer Fundstelle. Platzhalter wie „…“ oder `<PFAD>` ersetzt du durch deine eigenen Angaben.
+Das Verzeichnis führt die Prompts in der Reihenfolge der Kurswoche auf. Es nennt ihren Zweck und die Stelle im Skriptum, an der du sie findest. Der Dienstplan-Prompt an Tag 2 ist für die Trennung von Plan- und Bearbeitungsmodus angepasst. Platzhalter wie „…“ oder `<PFAD>` ersetzt du durch deine eigenen Angaben.
 
 | Nr. | Prompt | Zweck | Fundstelle |
 |---|---|---|---|
@@ -1835,7 +1842,7 @@ Die Prompts stehen im Wortlaut im jeweiligen Abschnitt des Kapitels, in dem sie 
 | 5 | Hands-on 2, Webrecherche zu deinem Use Case | Plant eine Recherche mit zwei Subagents und legt die Quellen in `sources/` ab, danach folgen die Follow-up-Prompts. | Tag 1, Hands-on 2: Webrecherche zu deinem Use Case |
 | 6 | „Prompt Engineering ist so 2025!“ | Beispiel eines Prompts mit Ziel, Zielgruppe, Rückfragen, Freigaben und Vorgaben für eine Wissensbasis. | Tag 2, „Prompt Engineering ist so 2025!“ |
 | 7 | Live Demo Dienstplan | Lässt im Plan-Modus User Stories und Meilensteine für einen Frontend-Prototyp schreiben, danach folgen zwei Prompts zur Analyse und zum Aufräumen. | Tag 2, Live Demo: Dienstplan |
-| 8 | Live Demo, Follow-up-Prompts | Self-Verification, Feedback geben, Subagent als LLM-as-a-Judge, Tests und Refactoring, Wissen kuratieren, Feedback durch eine UI-Design-Persona und README anlegen, in dieser Reihenfolge. | Tag 2, Live Demo: Follow-up-Prompts |
+| 8 | Live Demo, Follow-up-Prompts | Feedback am Screenshot, UI-Review, Self-Verification, unabhängiges Review, Tests und Refactoring, Wissen kuratieren und README anlegen. | Tag 2, Live Demo: Follow-up-Prompts |
 | 9 | AI Agent und Tool Use | Beispielprompt, an dem sichtbar wird, wie der Agent seine Befehle selbst wählt. | Tag 2, AI Agent & Tool Use |
 | 10 | Promptotyping | Installiert den Promptotyping-Skill in einer Umgebung ohne Kursordner und führt den Schritt orient aus. | Tag 3, Promptotyping |
 | 11 | Den Promptotyping-Skill installieren | Installiert den Skill im Kursordner, während `settings.json` umbenannt ist. | Tag 3, Den Promptotyping-Skill installieren |
