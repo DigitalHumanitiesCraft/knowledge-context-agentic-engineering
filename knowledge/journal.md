@@ -63,6 +63,7 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The tag of the taught state `2026-11-23-vetmed-ai-academy`, which joins RD-016. The folder stays in the tree while the Skriptum is written in it.
   - Whether the Skriptum becomes a registered `lecture_notes` surface of the instance, and with which sharing of the Google Doc.
 - Skriptum of the AI Academy, next steps for the session that continues it (handed over 2026-12-02). Start from `lecture-notes.md` in the workshop folder, then `skriptum-machart.md`, whose rules bind every change to the text.
+  - Bring the build of the reworked text into the tab of his Google Doc, which still shows the version with quote boxes. On 2 December the browser extension was not connected and the built-in browser neither copied nor pasted, so the step waits for a Chrome window in the profile kept for it. Route: build with `build_skriptum_html.py`, serve the page on localhost, copy it in the browser, paste it over the content of the tab, read the Doc back, then set line spacing, keep-with-next on headings, page breaks before chapters and the links of the table of contents through the Docs connector.
   - After further accepted samples, go through the slide deck of the week slide by slide including its images, sharpen the text against it and rebuild the reading copy. This pass was commissioned by the author on 2 December and has not begun. The Skriptum currently follows the generalised deck that its section links name.
   - Run `curate review` on the revised Skriptum with a fresh context. Two independent readers reviewed the version before the last revision, none the version after it.
   - Check the statements about software listed in `skriptum-quellenstand.md` in a real session of Claude Code and against the documentation, first among them that Claude Code in VS Code reads files outside the opened folder without further settings, because the reasoning of Hands-on 0 rests on it.
@@ -70,6 +71,15 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The course versions for students described at the end of `skriptum-machart.md` follow later.
 
 ## Entries
+
+### 2026-12-02 Skriptum of the AI Academy reworked and shortened
+
+- Trigger: the author asked for a text that is more compact and shorter without becoming dense, for a real compact table of contents, for every bare web address to be a link, and for sentences to go that only say what the reader need not do.
+- Found: the two reader reports in `skriptum-pruefbefunde-2026-12-02.md`, and a check of the statements about Claude Code against its documentation, whose result stands in `skriptum-auftrag-kuerzung.md` and `skriptum-quellenstand.md`.
+- Changed: all eight chapter files in two passes (the rework after `skriptum-auftrag-ueberarbeitung.md`, then the cut pass after `skriptum-auftrag-kuerzung.md`), `build_skriptum_html.py` (table of contents in two columns with one line per section, bare addresses become links), `skriptum-platzhalter.json`, `deck-korrekturliste.md`, the sample in `skriptum-machart.md`, `skriptum-quellenstand.md` and `lecture-notes.md`.
+- Corrected: statements on the starting Permission Mode, reading outside the working folder, the reach of the write lock, the sandbox under Windows, `AGENTS.md`, `/compact`, `/memory`, the start of a subagent and `/effort ultracode` now follow the documentation as read on that day.
+- Evidence: against the commit before, the headings, link lines, code blocks and table rows of all eight files are unchanged apart from the title of the document, no block quote remains, every bold core term stands once, and the build runs without unstyled tags or unused placeholders. The cut pass removed far less than the quarter the brief named as a guide, because prompts, code, steps, slide sentences and warnings were protected.
+- Rejected: cutting whole explanatory sections to reach the guide value, which is a decision on content and lies with the author.
 
 ### 2026-12-02 Skriptum of the AI Academy handed to the VetMedUni
 

@@ -19,6 +19,16 @@ Dieses Blatt hält fest, welche Quellen der Folien für das Skriptum nicht im Vo
 
 Weitere Seiten der Dokumentation von Anthropic wurden nur in Teilen gelesen. Welche Aussage auf welcher Seite beruht, zeigen die Fußnoten der Kapitel.
 
+## Prüfung an der Dokumentation von Claude Code am 2. Dezember 2026
+
+Ein Lesedurchgang hat die Aussagen des Skriptums über Claude Code an der Dokumentation geprüft. Die geprüften Aussagen stehen in `skriptum-auftrag-kuerzung.md`, der Kürzungsdurchgang hat die Kapitel daran angeglichen.
+
+Im Volltext gelesen wurden die Seiten „Configure permissions“, „How Claude remembers your project“, „Settings files and precedence“, „Explore the context window“, „Checkpointing“, „Orchestrate teams of Claude Code sessions“, „Orchestrate subagents at scale with dynamic workflows“ und die Seite zu Computer Use in der Kommandozeile. Nur auf diese Seiten setzt das Skriptum Fußnoten.
+
+In Teilen gelesen wurden die Seiten zu den Permission Modes, zu Hooks, die Übersicht der Einstellungen, die Seiten zu Sandboxing, zur Wahl des LLM, zu Subagents, zur Desktop App und die Seite der API zum Werkzeug Computer Use. Aussagen, die nur auf ihnen beruhen, stehen im Skriptum ohne Fußnote.
+
+Offen geblieben ist, was beim Umbenennen der `settings.json` in der laufenden Session geschieht, und wo Claude Code Bildschirmbilder von Computer Use speichert. Zu beidem sagt die Dokumentation von Claude Code nichts Ausdrückliches.
+
 ## Quellen der Folien, die nicht gelesen wurden
 
 Diese Titel stehen auf den Folien und im Skriptum nur als Leseliste unter „Quellen und Weiterführendes“. Keine Aussage des Skriptums wird mit ihnen belegt.

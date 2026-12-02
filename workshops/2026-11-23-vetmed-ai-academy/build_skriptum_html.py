@@ -44,6 +44,34 @@ def box(inner, background, bar):
     return f'<table data-box="1" style="border-collapse:collapse;width:100%"><tr><td data-box="1" style="{cell}">{inner}</td></tr></table>'
 
 
+ADDRESS = re.compile(
+    r"(?<![\w/@.])((?:https?://)?(?:[a-z0-9-]+\.)+(?:com|org|ai|io|at|de|net|dev|eu)(?:/[^\s<>„“”]*)?)", re.I
+)
+
+
+def linkify(html):
+    """Turn bare web addresses in running text into links; code and existing links stay as they are."""
+    parts, inside = re.split(r"(<[^>]+>)", html), 0
+    for index, part in enumerate(parts):
+        if part.startswith("<"):
+            if re.match(r"<(a|code|pre)\b", part):
+                inside += 1
+            elif re.match(r"</(a|code|pre)>", part):
+                inside -= 1
+        elif not inside:
+
+            def link(match):
+                address = match.group(1)
+                tail = re.search(r"[.,;:!?)\]]+$", address)
+                tail = tail.group(0) if tail else ""
+                address = address[: len(address) - len(tail)]
+                target = address if address.lower().startswith("http") else "https://" + address
+                return f'<a href="{target}">{address}</a>{tail}'
+
+            parts[index] = ADDRESS.sub(link, part)
+    return "".join(parts)
+
+
 def code_box(match):
     lines = match.group(1).rstrip("\n").split("\n")
     lines = [re.sub(r"^ +", lambda m: "&nbsp;" * len(m.group(0)), line) for line in lines]
@@ -78,7 +106,7 @@ for path in files:
                 lines += ["", placeholders[match.group(1)]]
     text = "\n".join(lines)
     words += len(text.split())
-    html = markdown.markdown(text, extensions=["tables", "fenced_code", "footnotes", "sane_lists"])
+    html = linkify(markdown.markdown(text, extensions=["tables", "fenced_code", "footnotes", "sane_lists"]))
     html = html.replace('<div class="footnote">\n<hr />', '<div class="footnote"><h4>Anmerkungen</h4>')
     # Footnote text is set smaller and softer than the running text.
     html = re.sub(
@@ -103,11 +131,31 @@ for line in "\n".join(texts).split("\n"):
         chapters.append([line[3:], []])
     elif line.startswith("### ") and chapters and chapters[-1][0] != "Glossar" and line[4:] != "Quellen und Weiterführendes":
         chapters[-1][1].append(line[4:])
-toc_html = "<h3>Inhalt</h3>" + "".join(
-    f'<p style="{TEXT};margin:0 0 5pt 0"><span style="font-weight:600">{title}</span>'
-    + (f'<br><span style="font-size:9pt;color:{SOFT}">{", ".join(sections)}</span>' if sections else "")
-    + "</p>"
-    for title, sections in chapters
+TOC_LINE = f"font-family:Instrument Sans;font-size:9pt;color:{SOFT};line-height:1.2;margin:0"
+TOC_HEAD = f"font-family:Instrument Sans;font-size:10pt;font-weight:600;color:{INK};line-height:1.2;margin:7pt 0 2pt 0"
+
+
+def toc_column(part):
+    return "".join(
+        f'<p style="{TOC_HEAD}">{title}</p>' + "".join(f'<p style="{TOC_LINE}">{s}</p>' for s in sections)
+        for title, sections in part
+    )
+
+
+# Two columns of about equal height; a chapter never splits across them.
+half, count, split = sum(len(s) + 2 for _, s in chapters) / 2, 0, len(chapters)
+for position, (_, sections) in enumerate(chapters):
+    if count + (len(sections) + 2) / 2 > half:
+        split = position
+        break
+    count += len(sections) + 2
+TOC_CELL = "vertical-align:top;border:none;padding:0 12pt 0 0;width:50%"
+toc_html = (
+    "<h3>Inhalt</h3>"
+    f'<table data-toc="1" style="border-collapse:collapse;width:100%;border:none"><tr>'
+    f'<td style="{TOC_CELL}">{toc_column(chapters[:split])}</td>'
+    f'<td style="{TOC_CELL}">{toc_column(chapters[split:])}</td>'
+    "</tr></table>"
 )
 html = html.replace("<p>[[INHALT]]</p>", toc_html)
 

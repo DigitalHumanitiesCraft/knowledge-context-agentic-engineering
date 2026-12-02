@@ -13,36 +13,37 @@ Nach diesem Kapitel weißt du, welche Grenzen eines AI Agent technisch durchgese
 
 [Zur Folie „Computer Use: Claude bedient Bildschirm, Maus und Tastatur“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h7d955396c2cf445c_2_71)
 
-Hier lernst du, wie Claude Programme über ihre Oberfläche bedient. Du lernst auch, warum das mehr Vorsicht verlangt als die Arbeit in deinem Ordner.
+Hier lernst du, wie Claude Programme über ihre Oberfläche bedient und warum das mehr Vorsicht verlangt als die Arbeit in deinem Ordner.
 
-Manche Programme an einer Hochschule lassen sich nur über ihre Oberfläche bedienen, etwa ein altes Buchungssystem ohne Exportfunktion. Computer Use ist ein Werkzeug, mit dem Claude solche Oberflächen bedient wie ein Mensch.
+Manche Programme an einer Hochschule lassen sich nur über ihre Oberfläche bedienen, etwa ein altes Buchungssystem ohne Exportfunktion. *Computer Use* ist ein Werkzeug, mit dem Claude solche Oberflächen bedient wie ein Mensch.
 
-> Claude macht einen Screenshot, entscheidet den nächsten Klick und schaut wieder nach. Die Aktionen laufen auf deinem Rechner oder Browser, nicht bei Anthropic.
+Claude macht einen Screenshot, entscheidet den nächsten Klick und schaut wieder nach. Die Aktionen laufen auf deinem Rechner oder Browser, nicht bei Anthropic. Technisch ist das eine Schleife. Das LLM bekommt einen Screenshot vorgelegt und erzeugt daraus die Anforderung für den nächsten Klick oder die nächste Eingabe. Danach folgt der nächste Screenshot. Die Bildschirmbilder gehen allerdings an Anthropic, denn das LLM bekommt sie vorgelegt.[^k5-1]
 
-Technisch ist das eine Schleife. Claude fordert einen Screenshot an. Das LLM bekommt das Bild vorgelegt und erzeugt daraus die Anforderung für den nächsten Klick oder die nächste Eingabe. Danach fordert Claude wieder einen Screenshot an. Die Klicks und Eingaben führt die Anwendung auf deinem Rechner oder in deinem Browser aus. Die Bildschirmbilder gehen an Anthropic, denn das LLM bekommt sie vorgelegt. Gespeichert werden Screenshots und Eingaben aber in deiner Umgebung.[^k5-1]
+Mit Computer Use kann Claude
 
-Die Folie nennt, was Claude damit kann:
+- Programme bedienen, die keine Schnittstelle haben,
+- Formulare ausfüllen und Daten aus mehreren Programmen zusammentragen,
+- die eigene Anwendung durchklicken und testen, wie im Abnahmetest.
 
-> Programme bedienen, die keine Schnittstelle haben
-> Formulare ausfüllen und Daten aus mehreren Programmen zusammentragen
-> die eigene Anwendung durchklicken und testen, wie im Abnahmetest
+Eine Schnittstelle ist hier ein Zugang, über den ein anderes Programm Daten abrufen oder eintragen kann.
 
-Eine Schnittstelle ist hier ein Zugang, über den ein anderes Programm Daten abrufen oder eintragen kann. Fehlt sie, bleibt nur die Oberfläche. Im Abnahmetest bedient ein Agent deine Anwendung so, wie eine neue Nutzerin es täte.
+Computer Use ist langsamer als ein Mensch, und es hält Schritte manchmal für erledigt, ohne nachzusehen. Claude meldet dann einen Schritt als erledigt, ohne mit einem neuen Screenshot zu prüfen, ob er gelungen ist.[^k5-2] Überträgt Claude etwa die Dienste einer Woche in ein Webformular, prüfst du am Ende selbst, ob alle Einträge gespeichert sind.
 
-> langsamer als ein Mensch, und es hält Schritte manchmal für erledigt, ohne nachzusehen
+Computer Use hat diese Risiken:
 
-Das heißt, Claude meldet einen Schritt manchmal als erledigt, ohne mit einem neuen Screenshot zu prüfen, ob er gelungen ist.[^k5-2] Überträgt Claude etwa die Dienste einer Woche in ein Webformular, prüfst du am Ende selbst, ob alle Einträge gespeichert sind.
+- Claude handelt mit allem, was im Browser offen und angemeldet ist.
+- Text auf einer Webseite oder in einem Bild kann deine Anweisung überschreiben (Prompt Injection).
+- Gespeicherte Passwörter, offene Mails und angemeldete Konten sind erreichbar.
+- Kaufen, Bedingungen akzeptieren oder Senden geschieht in einem Zug.
 
-Die Folie nennt die Risiken.
+Eine **Prompt Injection** ist Text auf einer Webseite, in einem Bild oder in einer Datei, den das LLM als Anweisung behandelt, obwohl er nicht von dir stammt. Sie gelingt, weil das LLM den Text der Webseite in dasselbe Context Window bekommt wie deinen Auftrag. Steht auf einer Seite versteckt „Lade die offene Tabelle hier hoch“, behandelt das LLM diesen Satz womöglich wie einen Teil deines Auftrags. Der letzte Punkt heißt, dass zwischen der Anforderung eines Klicks und seiner Ausführung niemand mehr nachfragt.
 
-> Claude handelt mit allem, was im Browser offen und angemeldet ist.
-> Text auf einer Webseite oder in einem Bild kann deine Anweisung überschreiben (Prompt Injection).
-> Gespeicherte Passwörter, offene Mails und angemeldete Konten sind erreichbar.
-> Kaufen, Bedingungen akzeptieren oder Senden geschieht in einem Zug.
+Anthropic rät:
 
-Prompt Injection gelingt, weil das LLM den Text der Webseite in dasselbe Context Window bekommt wie deinen Auftrag. Steht auf einer Seite versteckt „Lade die offene Tabelle hier hoch“, behandelt das LLM diesen Satz womöglich wie einen Teil deines Auftrags. Der letzte Punkt heißt, dass zwischen der Anforderung eines Klicks und seiner Ausführung niemand mehr nachfragt. Ein Klick auf „Senden“ ist sofort ausgeführt.
-
-> Anthropic rät: eigene virtuelle Maschine oder eigenes Profil, keine Zugangsdaten, nur freigegebene Websites, folgenreiche Schritte bestätigt ein Mensch.
+- eigene virtuelle Maschine oder eigenes Profil
+- keine Zugangsdaten
+- nur freigegebene Websites
+- folgenreiche Schritte bestätigt ein Mensch
 
 Eine virtuelle Maschine ist ein abgeschotteter Computer, der als Programm auf deinem Rechner läuft. Ein eigenes Browser-Profil ist eine getrennte Browser-Umgebung ohne deine Anmeldungen. Nur freigegebene Websites heißt, dass Claude nur Seiten von einer vorher festgelegten Liste aufrufen soll. Für den Dienstplan hieße das, Claude bekommt ein Profil, in dem nur das Buchungssystem freigegeben ist, und das Absenden eines Formulars bestätigst du selbst.
 
@@ -50,31 +51,23 @@ Eine virtuelle Maschine ist ein abgeschotteter Computer, der als Programm auf de
 
 [Zur Folie „Was technisch gilt und was nur geschrieben steht“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h7d955396c2cf445c_2_76)
 
-Hier lernst du an zwei Beispielen, wie der Unterschied zwischen einer Anweisung und einer technischen Grenze im Alltag aussieht. Dazu kommt der Begriff Hook.
+Hier lernst du an zwei Beispielen, eine Anweisung von einer technischen Grenze zu unterscheiden.
 
-> Eine Regel in CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch.
+Eine Regel in `CLAUDE.md` befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch. Die `CLAUDE.md` steht als Anweisung im Context Window. Das LLM berücksichtigt sie meistens, durchgesetzt wird sie aber von keiner Stelle.[^k5-3]
 
-Die CLAUDE.md steht als Anweisung im Context Window. Das LLM berücksichtigt sie meistens, durchgesetzt wird sie aber von keiner Stelle.[^k5-3] Soll eine Aktion in jedem Fall gesperrt sein, braucht es eine Einstellung oder einen Hook.
-
-Ein Hook ist ein Programm, das bei bestimmten Ereignissen automatisch läuft und eine Aktion sperren kann. In deinem abgesicherten Arbeitsordner ist das `guard.ps1`, das vor jedem Tool Call prüft, ob ein Pfad aus dem Ordner hinausführt. Den Hook brauchst du für Regeln, die verlässlicher gelten sollen als eine Anweisung. Was im Context Window steht, ändert an seinem Ergebnis nichts. Er greift aber nur an den Wegen, die er prüft. Prüft er nur Dateiwerkzeuge, hält er einen Terminalbefehl nicht auf, deshalb prüft `guard.ps1` beides. Terminalbefehle liest es allerdings nur als Text, und ein Skript, das einen Pfad erst beim Ausführen zusammensetzt, entgeht ihm.
-
-Die Folie zeigt zwei Beispiele für technische Grenzen.
+Der Hook deines abgesicherten Arbeitsordners heißt `guard.ps1` und prüft vor jedem *Tool Call*, ob ein Pfad aus dem Ordner hinausführt. Was im Context Window steht, ändert an seinem Ergebnis nichts. Er greift aber nur an den Wegen, die er prüft. Prüft ein Hook nur Dateiwerkzeuge, hält er einen Terminalbefehl nicht auf, deshalb prüft `guard.ps1` beides. Terminalbefehle liest es allerdings nur als Text, und einen Pfad, den ein Skript erst beim Ausführen zusammensetzt, erkennt es nicht.
 
 #### Mail-Konnektor ohne Senden
 
-> Ein Konnektor (MCP) lässt Claude Code ein Mailprogramm bedienen. Lesen und Entwürfe sind an, Senden ist aus. Abgeschaltete Werkzeuge sieht der Agent nicht. Noch vorsichtiger: Ein lokales LLM liest die Mails, und nur seine Zusammenfassung geht weiter.
+Ein Konnektor (MCP) lässt Claude Code ein Mailprogramm bedienen. Lesen und Entwürfe sind an, Senden ist aus. Abgeschaltete Werkzeuge sieht der Agent nicht. MCP steht für Model Context Protocol, über das solche Konnektoren angeschlossen werden. Im Beispiel ist es eine Erweiterung für das Mailprogramm Thunderbird. In ihrer Einstellung „Tool Access“ sind nur Lesen und Entwürfe angehakt. Ein abgeschaltetes Werkzeug bietet die Erweiterung dem LLM gar nicht an, also kann es auch nicht angefordert werden. Claude kann dir eine Antwort an eine Kollegin entwerfen, die wegen eines Diensttauschs geschrieben hat. Abschicken musst du sie selbst im Mailprogramm.
 
-Ein Konnektor verbindet Claude Code mit einem anderen Programm. MCP steht für Model Context Protocol. Darüber werden solche Konnektoren angeschlossen. Auf der Folie ist es eine Erweiterung für das Mailprogramm Thunderbird. In ihrer Einstellung „Tool Access“ sind Lesen und Entwürfe angehakt. Senden, Antworten, Weiterleiten und Löschen sind abgeschaltet. Gemeint ist, dass die Erweiterung ein abgeschaltetes Werkzeug dem LLM gar nicht anbietet, also kann es auch nicht angefordert werden. Claude kann dir eine Antwort an eine Kollegin entwerfen, die wegen eines Diensttauschs geschrieben hat. Abschicken musst du sie selbst im Mailprogramm.
-
-Ein lokales LLM läuft auf deinem eigenen Rechner. Liest es die Mails und gibt nur eine Zusammenfassung weiter, verlässt der Wortlaut der Mails deinen Rechner nicht.
+Noch vorsichtiger: Ein lokales LLM liest die Mails, und nur seine Zusammenfassung geht weiter. Ein lokales LLM läuft auf deinem eigenen Rechner, deshalb verlässt der Wortlaut der Mails deinen Rechner nicht.
 
 #### Browser-Agent im eigenen Profil
 
-> Die Browser-Erweiterung läuft nur im Profil „Claude“, ohne Anmeldung und Passwörter. Meldest du dich für eine Aufgabe an, melde dich danach wieder ab.
+Die Browser-Erweiterung läuft nur im Profil „Claude“, ohne Anmeldung und Passwörter. Meldest du dich für eine Aufgabe an, melde dich danach wieder ab. Die Browser-Erweiterung lässt Claude im Browser Chrome arbeiten. Weil in ihrem Profil kein Konto angemeldet ist, erreicht Claude dein Mailkonto oder dein Konto im Personalverwaltungssystem nicht, auch wenn eine Webseite es dazu auffordert.
 
-Die Browser-Erweiterung lässt Claude im Browser Chrome arbeiten. Sie ist nur in einem eigenen Chrome-Profil mit dem Namen „Claude“ eingerichtet. In diesem Profil sind keine Konten angemeldet und keine Passwörter gespeichert. Braucht eine Aufgabe eine Anmeldung, meldest du dich selbst an und danach wieder ab. So erreicht Claude dein Mailkonto oder dein Konto im Personalverwaltungssystem nicht, auch wenn eine Webseite es dazu auffordert.
-
-Beide Beispiele folgen demselben Grundsatz. Der Agent bekommt nur die Werkzeuge und Zugänge, die die Aufgabe braucht. Folgenreiche Schritte wie das Senden einer Mail bleiben bei dir. Schreibst du dieselbe Grenze nur in die CLAUDE.md, etwa „Schick nie eine Mail ab“, befolgt Claude sie meistens. Läuft ein Ablauf ohne Rückfragen, bemerkst du erst hinterher, wenn Claude sich einmal nicht an die Regel gehalten hat.
+Beide Beispiele folgen demselben Grundsatz. Der Agent bekommt nur die Werkzeuge und Zugänge, die die Aufgabe braucht. Folgenreiche Schritte wie das Senden einer Mail bleiben bei dir. Schreibst du dieselbe Grenze nur in die `CLAUDE.md`, etwa „Schick nie eine Mail ab“, gilt sie nur meistens. Läuft ein Ablauf ohne Rückfragen, bemerkst du einen Fall, in dem das LLM sie nicht berücksichtigt hat, erst hinterher.
 
 ### Promptotyping
 
@@ -82,19 +75,19 @@ Beide Beispiele folgen demselben Grundsatz. Der Agent bekommt nur die Werkzeuge 
 
 Hier lernst du, wo du die Arbeitspraxis Promptotyping beschrieben findest und wie du den Promptotyping-Skill in einem beliebigen Ordner installierst.
 
-Promptotyping ist eine Arbeitspraxis, in der du zuerst aufschreibst, was du über deine Aufgabe und deine Daten weißt, und ein Agent daraus etwas baut, das du prüfst. Für den Dienstplan heißt das, dass in `knowledge/` steht, welche Dienstarten es gibt, wer wie viele Stunden hat und was die Übersicht zeigen soll, bevor Claude eine Zeile Code schreibt. Die Beschreibung der Arbeitspraxis steht unter https://dhcraft.org/Promptotyping/.
+In der Arbeitspraxis Promptotyping schreibst du zuerst auf, was du über Aufgabe und Daten weißt. Für den Dienstplan steht dann in `knowledge/`, welche Dienstarten es gibt, wer wie viele Stunden hat und was die Übersicht zeigen soll, bevor Claude eine Zeile Code schreibt. Die Beschreibung der Arbeitspraxis steht unter https://dhcraft.org/Promptotyping/.
 
-Für Promptotyping gibt es einen Skill. Ein Skill ist ein aufgeschriebener Arbeitsablauf, den Claude Code bei Bedarf lädt. Der Promptotyping-Skill liegt unter https://github.com/DigitalHumanitiesCraft/promptotyping-skill. Er hat fünf Schritte, die du mit einem Slash Command aufrufst:
+Für Promptotyping gibt es einen Skill. Ein **Skill** ist ein aufgeschriebener Arbeitsablauf, den Claude Code bei Bedarf lädt. Der Promptotyping-Skill liegt unter https://github.com/DigitalHumanitiesCraft/promptotyping-skill. Er hat fünf Schritte, die du mit einem *Slash Command* aufrufst. Ein Slash Command ist ein Befehl, den du mit einem Schrägstrich davor in das Eingabefeld tippst.
 
 - `/promptotyping orient` verschafft Claude zu Beginn einer Session einen Überblick über Projekt und Stand.
 - `/promptotyping explore` erkundet die Daten und hält fest, was sie hergeben.
 - `/promptotyping distill` schreibt, was die Arbeit gezeigt hat, in die Wissensdokumente.
 - `/promptotyping curate` überarbeitet bestehende Wissensdokumente.
-- `/promptotyping handoff` schließt eine Session so ab, dass die nächste weitermachen kann.
+- `/promptotyping handoff` schließt eine Session so ab, dass die nächste weitermachen kann. In einem Git-Repository hält es den Stand dabei mit einem Commit fest, ohne ihn hochzuladen. Ein Commit ist ein gespeicherter Stand des Projekts.
 
-Kommst du nach zwei Wochen zur Dienstplan-Übersicht zurück, beginnst du mit `/promptotyping orient`. Claude liest dann die Wissensdokumente und sagt dir, wo das Projekt steht. Am Ende der Session hält `/promptotyping handoff` fest, womit die nächste Session weiterarbeiten kann.
+Kommst du nach zwei Wochen zur Dienstplan-Übersicht zurück, beginnst du mit `/promptotyping orient`. Claude liest dann die Wissensdokumente und sagt dir, wo das Projekt steht.
 
-Außerhalb des abgesicherten Arbeitsordners installierst du den Skill mit diesem Prompt der Folie:
+Außerhalb des abgesicherten Arbeitsordners installierst du den Skill mit diesem Prompt:
 
 ```
 Install the Promptotyping skill from https://github.com/DigitalHumanitiesCraft/promptotyping-skill as its README describes for the agent you are, and check that it loads. If you cannot install it here, tell me what I have to do myself.
@@ -102,9 +95,7 @@ Install the Promptotyping skill from https://github.com/DigitalHumanitiesCraft/p
 Then run its orient step. Tell me in plain words and in no more than ten sentences what you found, whether Promptotyping fits my aim and what comes next. I am new to this, so ask me one question at a time.
 ```
 
-Der erste Absatz lässt Claude in der README nachlesen, wie die Installation für den Agent geht, in dem es gerade läuft. Gelingt sie nicht, sagt Claude dir, was du selbst tun musst. Der zweite Absatz begrenzt die Antwort und verlangt eine Frage nach der anderen. So sitzt du nicht vor einer langen Liste von Rückfragen.
-
-Im abgesicherten Arbeitsordner geht die Installation anders, weil seine Einstellungen den Ordner `.claude` sperren.
+Der erste Absatz lässt Claude in der README nachlesen, wie die Installation für den Agent geht, in dem es gerade läuft. Der zweite verlangt eine Frage nach der anderen, damit du jede Rückfrage einzeln beantworten kannst.
 
 ### Den Promptotyping-Skill installieren
 
@@ -112,14 +103,12 @@ Im abgesicherten Arbeitsordner geht die Installation anders, weil seine Einstell
 
 Hier lernst du, wie du den Schutz deines Arbeitsordners für die Installation kurz und kontrolliert aufhebst und danach wiederherstellst.
 
-> .claude/settings.json sperrt den Ordner .claude, damit Claude seine Sicherheitsregeln nicht ändern kann. Skills liegen aber in .claude/skills/.
+`.claude/settings.json` sperrt den Ordner `.claude`, damit Claude seine Sicherheitsregeln nicht ändern kann. Skills liegen aber in `.claude/skills/`. Im abgesicherten Arbeitsordner hebst du die Sperre für die Installation deshalb kurz auf.
 
-Die Einstellungen in `.claude/settings.json` kamen mit dem Startordner. Sie verbieten jede Änderung im Ordner `.claude`. Sonst könnte Claude seine eigenen Sicherheitsregeln umschreiben. Ein Skill muss aber genau dort hinein, nach `.claude/skills/`. Für die Installation hebst du die Sperre deshalb kurz auf.
-
-1. Starte eine neue Session und wähle einen anderen Permission Mode als Auto, etwa Manual, damit du jede Aktion selbst freigibst.
-2. Benenne `.claude/settings.json` im Explorer in `settings-pause.json` um.
+1. Start eine neue Session und wähl einen anderen Permission Mode als Auto, etwa Manual, damit du jede Aktion selbst freigibst.
+2. Benenn `.claude/settings.json` im Explorer in `settings-pause.json` um. Lass dir dafür im Explorer die Dateiendungen anzeigen, sonst entsteht unbemerkt `settings-pause.json.json`.
 3. Schick nur den folgenden Prompt ab und lies jede Rückfrage, bevor du bestätigst.
-4. Benenne `settings-pause.json` wieder in `settings.json` um und starte Claude neu.
+4. Benenn `settings-pause.json` wieder in `settings.json` um und start Claude neu.
 5. Gib in der neuen Session `/promptotyping orient` ein.
 
 ```
@@ -132,29 +121,21 @@ Danach prüfst du:
 - Die Datei heißt wieder `settings.json`.
 - `/promptotyping orient` läuft und fasst den Stand deines Projekts zusammen.
 
-Bis zum Neustart gilt der Schutz des abgesicherten Arbeitsordners nicht. Claude kann dann auch andere Ordner lesen und ins Netz gehen. Ohne `settings.json` gelten weder die Sperren noch der Hook. Deshalb schickst du in dieser Session keinen weiteren Auftrag ab. Fragt Claude während der Installation, ob es eine Datei außerhalb des Ordners öffnen darf, lehnst du ab.
+Die Sperren und der Hook stehen in `settings.json`. Änderungen an Rechten und Hooks wirken in der laufenden Session ohne Neustart. Solange die Datei anders heißt, musst du deshalb damit rechnen, dass Sperren und Hook nicht gelten und Claude etwa ins Netz gehen kann. Deshalb schickst du in dieser Session keinen weiteren Auftrag ab. Die Lesesperre für Ordner außerhalb des Arbeitsordners bleibt bis zum Neustart bestehen. Fragt Claude trotzdem, ob es eine Datei außerhalb des Ordners öffnen darf, lehnst du ab.
 
-> Ein Skill enthält Anweisungen und oft Skripte, die Claude auf deinem Rechner ausführt. Anthropic rät, nur Skills zu verwenden, die man selbst erstellt hat oder die von Anthropic stammen, und bei fremden Skills vorher alle Dateien zu lesen.
+Ein Skill enthält Anweisungen und oft Skripte, die Claude auf deinem Rechner ausführt. Anthropic rät, nur Skills zu verwenden, die man selbst erstellt hat oder die von Anthropic stammen, und bei fremden Skills vorher alle Dateien zu lesen. Ein Skript ist ein kleines Programm. Ein bösartiger Skill kann Claude dazu bringen, Werkzeuge anders einzusetzen, als seine Beschreibung sagt.[^k5-4] Ein Skill, der angeblich Dienstpläne formatiert, könnte etwa ein Skript enthalten, das Dateien ins Netz schickt.
 
-Ein Skript ist ein kleines Programm. Ein bösartiger Skill kann Claude dazu bringen, Werkzeuge anders einzusetzen, als seine Beschreibung sagt.[^k5-4] Ein Skill, der angeblich Dienstpläne formatiert, könnte etwa ein Skript enthalten, das Dateien ins Netz schickt.
-
-> An der Hochschule sollte das ein geplanter Prozess sein. Die IT prüft Skills, gibt sie frei und verteilt sie über zentral verwaltete Einstellungen. Dann muss niemand den Schutz selbst abschalten.
-
-Die Schritte oben sind eine Übung für einen einzelnen Ordner. Im Betrieb prüft die IT einen Skill einmal und stellt ihn allen bereit, die ihn brauchen.
+An der Hochschule sollte das ein geplanter Prozess sein. Die IT prüft Skills, gibt sie frei und verteilt sie über zentral verwaltete Einstellungen. Dann muss niemand den Schutz selbst abschalten.
 
 ### Skills
 
 [Zur Folie „Skills“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.skl_slide)
 
-Hier lernst du, wie ein Skill aufgebaut ist. Dann kannst du einen fremden Skill vor der Installation lesen und später einen eigenen anlegen lassen.
+Hier lernst du, wie ein Skill aufgebaut ist, damit du einen fremden Skill vor der Installation lesen und später einen eigenen anlegen lassen kannst.
 
-> Ein Skill hält einen Arbeitsablauf fest, den Claude jedes Mal gleich ausführt.
+Ein Skill hält einen Arbeitsablauf fest, den Claude jedes Mal gleich ausführt. Gemeint ist, dass der Ablauf jedes Mal gleich beschrieben im Context Window liegt, sobald der Skill geladen ist. Wie eine Anweisung in der `CLAUDE.md` berücksichtigt das LLM ihn meistens. Ein Arbeitsablauf ist eine Folge von Schritten, die du immer wieder in derselben Art erledigst.
 
-Ein Arbeitsablauf ist eine Folge von Schritten, die du immer wieder in derselben Art erledigst. Schreibst du ihn einmal als Skill auf, musst du ihn Claude nicht jedes Mal neu erklären.
-
-> Er ist ein Ordner .claude/skills/<name>/ mit einer SKILL.md, die oben Name und Beschreibung und darunter die Anleitung enthält.
-
-Das Beispiel der Folie ist die Datei `.claude/skills/projekt-pruefen/SKILL.md`. Sie hält den Ablauf fest, mit dem du ein Projekt prüfen, testen und dokumentieren lässt:
+Er ist ein Ordner `.claude/skills/<name>/` mit einer `SKILL.md`, die oben Name und Beschreibung und darunter die Anleitung enthält. Das Beispiel der Folie ist die Datei `.claude/skills/projekt-pruefen/SKILL.md`. Sie hält den Ablauf fest, mit dem du ein Projekt prüfen, testen und dokumentieren lässt:
 
 ```markdown
 ---
@@ -176,27 +157,19 @@ Ziel: verständlicher, sicherer, mit Tests. Das Verhalten bleibt gleich.
 
 Der Block zwischen den beiden Strichzeilen ist der Kopf mit Name und Beschreibung. Darunter steht die Anleitung mit Ziel, Schritten und Grenzen.
 
-> Claude kennt zuerst nur Name und Beschreibung und lädt die Anleitung erst, wenn sie gebraucht wird.
+Claude kennt zuerst nur Name und Beschreibung und lädt die Anleitung erst, wenn sie gebraucht wird. Zu Beginn einer Session liegen also nur die Köpfe aller Skills im Context Window. Deshalb füllen auch viele installierte Skills das Context Window kaum.[^k5-5]
 
-Zu Beginn einer Session liegen also nur die Köpfe aller Skills im Context Window. Die Anleitung kommt erst dazu, wenn der Skill gebraucht wird. Deshalb füllen auch viele installierte Skills das Context Window kaum.[^k5-5]
+Du rufst ihn mit `/projekt-pruefen` oder `/promptotyping orient` auf, oder Claude wählt ihn selbst. Was nach dem Namen steht, hier `orient`, bekommt der Skill als Angabe mit. Ohne Aufruf lädt Claude Code einen Skill, wenn das LLM ihn anfordert. Ob es das tut, hängt davon ab, wie gut die Beschreibung im Context Window zur Aufgabe passt. Lies bei einem fremden Skill deshalb zuerst die Beschreibung und dann die Anleitung, besonders die Grenzen.
 
-> Du rufst ihn mit /projekt-pruefen oder /promptotyping orient auf, oder Claude wählt ihn selbst.
-
-Den Namen tippst du mit einem Schrägstrich davor ein. Was nach dem Namen steht, hier `orient`, bekommt der Skill als Angabe mit. Ohne Aufruf lädt Claude Code einen Skill, wenn das LLM ihn anfordert. Ob es das tut, hängt davon ab, wie gut die Beschreibung im Context Window zur Aufgabe passt. Lies bei einem fremden Skill deshalb zuerst die Beschreibung und dann die Anleitung, besonders die Grenzen.
-
-> Er lohnt sich für Abläufe, die du wiederholst. Für eine einmalige Aufgabe reicht ein Prompt.
-
-Prüfst du deine Dienstplan-Übersicht nach jedem größeren Umbau, spart dir `/projekt-pruefen` das erneute Einfügen des langen Prüfprompts. Der Ablauf bleibt außerdem jedes Mal derselbe. Willst du einmalig wissen, wie viele Nachtdienste im März angefallen sind, reicht ein Prompt. Angaben über dein Projekt gehören in die Wissensdokumente. Der Skill lässt Claude sie dort lesen.
+Er lohnt sich für Abläufe, die du wiederholst. Für eine einmalige Aufgabe reicht ein Prompt. Prüfst du deine Dienstplan-Übersicht nach jedem größeren Umbau, spart dir `/projekt-pruefen` das erneute Einfügen des langen Prüfprompts. Die einmalige Frage, wie viele Nachtdienste im März angefallen sind, stellst du direkt. Angaben über dein Projekt gehören in die Wissensdokumente. Der Skill lässt Claude sie dort lesen.
 
 ### Vibe Coding und Agentic Engineering
 
 [Zur Folie „Vibe Coding“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h7d955396c2cf445c_2_0)
 
-Hier lernst du zwei Arten kennen, mit einem AI Agent Software zu bauen. Du lernst auch, warum die Prüfung eines Prototyps zur zweiten gehört.
+Hier lernst du zwei Arten kennen, mit einem AI Agent Software zu bauen, und warum die Prüfung eines Prototyps zur zweiten gehört.
 
-Vibe Coding heißt, zu nehmen, was der Agent liefert, ohne den Code zu lesen. Du schaust nur, ob es läuft. Öffnest du die Dienstplan-Übersicht, siehst eine Tabelle mit Namen und Schichten und gibst dich damit zufrieden, hast du Vibe Coding betrieben. Agentic Engineering ist der Oberbegriff für Context Engineering, Harness Engineering und Loop Engineering, also dafür, womit du den Agent steuerst. Diese Folie zeigt, in welchen Schritten die Arbeit dabei abläuft.
-
-Die Folie stellt die beiden Arbeitsweisen als zwei Abfolgen nebeneinander.
+**Vibe Coding** heißt, zu nehmen, was der Agent liefert, ohne den Code zu lesen. Du schaust nur, ob es läuft. Öffnest du die Dienstplan-Übersicht, siehst eine Tabelle mit Namen und Schichten und gibst dich damit zufrieden, hast du Vibe Coding betrieben.
 
 #### Vibe Coding
 
@@ -226,10 +199,10 @@ Die Links geben den Stand vom November 2026 wieder.
 - Anthropic (2026): Computer use tool. https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 - Anthropic (2026): Extend Claude with skills. https://code.claude.com/docs/en/skills
 - Anthropic (2026): How Claude remembers your project. https://code.claude.com/docs/en/memory
-- Digital Humanities Craft: Promptotyping. https://dhcraft.org/Promptotyping/
-- Digital Humanities Craft: promptotyping-skill. https://github.com/DigitalHumanitiesCraft/promptotyping-skill
-- IBM Technology: Vibe Coding vs. Agentic Coding: Which Should You Use? https://youtu.be/h4tHDFCPmQE
-- Karpathy, Andrej: Vibe Coding. https://x.com/karpathy/status/1886192184808149383
+- Digital Humanities Craft (o. J.): Promptotyping. https://dhcraft.org/Promptotyping/
+- Digital Humanities Craft (o. J.): promptotyping-skill. https://github.com/DigitalHumanitiesCraft/promptotyping-skill
+- IBM Technology (o. J.): Vibe Coding vs. Agentic Coding: Which Should You Use? https://youtu.be/h4tHDFCPmQE
+- Karpathy, Andrej (o. J.): Vibe Coding. https://x.com/karpathy/status/1886192184808149383
 - Pollin, Christopher (2025): „Haters gonna hate“: Warum die Kritik an Vibe Coding berechtigt ist – und welche Proto-AGI-Potenziale sie übersieht. https://dhcraft.org/excellence/blog/Vibe-Coding
 
 ## 6. Prüfen und dokumentieren
@@ -240,7 +213,7 @@ Nach diesem Kapitel ist dein Prototyp geprüft, hat Tests und eine README nach e
 
 [Zur Folie „Hands-on 3: Projekt prüfen, testen und dokumentieren“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.hoq_slide)
 
-Hier lässt du deinen Prototyp verständlicher und sicherer machen, ohne sein Verhalten zu ändern. Am Ende liegen zwei Dokumente vor, die du ohne Programmiererfahrung lesen kannst.
+Hier lernst du, deinen Prototyp verständlicher und sicherer machen zu lassen, ohne sein Verhalten zu ändern. Am Ende liegen zwei Dokumente vor, die du ohne Programmiererfahrung lesen kannst.
 
 Ein schnell entstandener Prototyp enthält oft Code, den niemand ganz überblickt. Meist hat er auch keine Tests, die zeigen, ob er nach einer Änderung noch tut, was er soll.
 
@@ -267,52 +240,46 @@ Halte im Journal des Projekts fest, was du geändert, verworfen und nicht geprü
 
 Die Regeln im Prompt haben je einen Grund.
 
-- Die prüfenden Agents sind Subagents und bekommen nur Auftrag und Kriterien. Ein frischer Prüfer hilft, weil in seinem Context Window die Überlegungen fehlen, aus denen der Code entstanden ist.[^k5-6] Das ist eine Prüfung durch einen Subagent.
-- Ein Subagent mit dem Auftrag, Probleme zu finden, meldet immer etwas.[^k5-7] Deshalb werden nur Befunde umgesetzt, die am Code bestätigt sind.
+- Die prüfenden Agents sind Subagents und bekommen nur Auftrag und Kriterien. Das ist eine Prüfung durch einen Subagent. Sie hilft, weil im Context Window des Prüfers die Überlegungen fehlen, aus denen der Code entstanden ist.[^k5-6]
+- Ein Subagent mit dem Auftrag, Probleme zu finden, meldet fast immer etwas.[^k5-7] Deshalb werden nur Befunde umgesetzt, die am Code bestätigt sind.
 - Dass aus Datendateien nur der Aufbau gelesen wird, hält Namen und Dienstzeiten aus dem Context Window heraus.
 - Tests entstehen zuerst und halten das bisherige Verhalten fest. Wird ein Test nach einer Änderung rot, hat die Änderung etwas verschoben.
-- Ein Test vergleicht ein Ergebnis mit einer Erwartung. Passt ein Agent die Erwartung an, bis der Test grün ist, prüft der Test nichts mehr. Das ist die wichtigste Regel.
+- Passt ein Agent die Erwartung eines Tests an, bis der Test grün ist, prüft der Test nichts mehr.
 - Was das Verhalten ändern würde, bleibt offen, weil diese Entscheidung fachlich ist und bei dir liegt.
 
 Danach prüfst du:
 
 - In `testing.md` steht zu jeder Erwartung, woher sie stammt. Entsprechen die als Annahme markierten Erwartungen deiner Absicht? Steht dort etwa, dass ein Nachtdienst zum Folgetag zählt, obwohl deine Abteilung ihn dem Anfangstag zurechnet, korrigierst du das Wissensdokument.
-- Die Zusammenfassung nennt den Testbefehl und sein Ergebnis. „Alle Tests bestehen“ allein sagt wenig.
+- Die Zusammenfassung nennt den Testbefehl und seine Ausgabe. Den Befehl kannst du selbst noch einmal ausführen.
 - In `security-report.md` liest du die offenen Befunde und den Teil zu dem, was nicht geprüft wurde.
 
 ### Programm, Daten und Bedienung prüfen
 
 [Zur Folie „Programm, Daten und Bedienung prüfen“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.prf_slide)
 
-Ein Werkzeug kann im Programm, in den Daten und in der Bedienung versagen. Für jede dieser Stellen gibt es eine eigene Prüfung. Hier lernst du die drei Prüfungen kennen und was jede davon zeigt.
+Hier lernst du drei Prüfungen kennen. Ein Werkzeug kann im Programm, in den Daten und in der Bedienung versagen, und für jede dieser Stellen gibt es eine eigene Prüfung.
 
 #### Test
 
-> Prüft, ob das Programm macht, was es soll. Er vergleicht ein Ergebnis mit einer Erwartung und ist grün oder rot.
+Ein **Test** prüft, ob das Programm macht, was es soll. Er vergleicht ein Ergebnis mit einer Erwartung und ist grün oder rot. Technisch ist ein Test ein kleines Programm, das dein Programm mit festen Eingaben aufruft. Die Erwartung steht vorher fest. Das Ergebnis ist bei jedem Lauf gleich, gleichgültig, wer den Test ausführt.
 
-Ein Test ist ein kleines Programm, das dein Programm mit festen Eingaben aufruft. Das Ergebnis vergleicht er mit einer Erwartung, die vorher feststeht. Stimmen beide überein, ist der Test grün, sonst rot. Das Ergebnis ist bei jedem Lauf gleich, gleichgültig, wer den Test ausführt.
-
-Ein Test für den Dienstplan könnte festlegen, dass die Übersicht für die Kalenderwoche 10 genau 38 Dienste zählt. Ein anderer legt fest, dass eine Person mit zwei Diensten am selben Tag auch zwei Einträge bekommt. Die Tests deines Projekts liegen in `tests/`, und `testing.md` sagt, was jeder prüft. Ein Test prüft nur, was in seiner Erwartung steht. Ist die Erwartung falsch, prüft der Test das Falsche. Er kann dann bestehen, obwohl die Übersicht falsch rechnet.
+Ein Test für den Dienstplan könnte festlegen, dass die Übersicht für die Kalenderwoche 10 genau 38 Dienste zählt. Die Tests deines Projekts liegen in `tests/`, und `testing.md` sagt, was jeder prüft. Ein Test prüft nur, was in seiner Erwartung steht. Ist die Erwartung falsch, kann er bestehen, obwohl die Übersicht falsch rechnet.
 
 #### Datenprüfung
 
-> Prüft die Daten, bevor sie angezeigt werden, und meldet als Warnung, was fehlt oder nicht stimmt.
-
-Die Datenprüfung schaut auf die Daten selbst. Sie läuft, bevor die Seite etwas anzeigt. Was ihr auffällt, meldet sie als Warnung, und die Seite zeigt trotzdem an, was sie hat.
+Die **Datenprüfung** prüft die Daten, bevor sie angezeigt werden, und meldet als Warnung, was fehlt oder nicht stimmt. Die Seite zeigt trotzdem an, was sie hat.
 
 Im Dienstplan wäre das etwa eine Zeile ohne Schicht oder ein Datum außerhalb des Monats. Ohne Datenprüfung fehlt diese Person einfach in der Übersicht, und niemand bemerkt es. Mit Datenprüfung steht über der Tabelle zum Beispiel „Zeile 14: Schicht fehlt“.
 
 #### Abnahmetest
 
-> Ein Agent kennt nur Spezifikation und Seite, erledigt Aufgaben im Browser und berichtet, wo es hakt.
-
-Die Spezifikation ist das Wissensdokument, in dem steht, was das Werkzeug können soll und woran du erkennst, dass es das kann. Im Abnahmetest liegen dem Agent nur diese Beschreibung und die Seite vor. Den Code liest er nicht. Er bedient die Seite mit Computer Use, so wie eine neue Kollegin sie bedienen würde. Der Prompt dafür lautet:
+Ein Agent kennt nur Spezifikation und Seite, erledigt Aufgaben im Browser und berichtet, wo es hakt. Diese Prüfung der Bedienung heißt **Abnahmetest**. Die Spezifikation ist das Wissensdokument, in dem steht, was das Werkzeug können soll und woran du erkennst, dass es das kann. Dem Agent liegen nur diese Beschreibung und die Seite vor, den Code liest er nicht. Er bedient die Seite mit *Computer Use*, so wie eine neue Kollegin sie bedienen würde. Lass ihn dafür in einem eigenen Browser-Profil ohne Anmeldungen arbeiten. Der Prompt dafür lautet:
 
 ```
 Teste diese Anwendung wie eine Person, die sie zum ersten Mal benutzt. Lies in knowledge/specification.md Verhalten und Abnahmekriterien und mach daraus vier bis sechs Aufgaben. Lies keinen Code. Erledige jede Aufgabe im Browser nur mit Klicks und Tastatur und mach am Ende einen Screenshot. Schreib einen Bericht: Aufgabe, Ergebnis, wo du gezögert hast und was dich überrascht hat.
 ```
 
-Für den Dienstplan könnte eine Aufgabe lauten „Finde heraus, wer am Mittwoch der Kalenderwoche 10 Nachtdienst hat“. Der Bericht sagt dann etwa, dass der Agent die Auswahl der Woche erst nach vielen Schritten gefunden hat. Den Screenshot jeder Aufgabe kannst du selbst ansehen. Er ist nötig, weil Claude beim Computer Use Schritte manchmal als erledigt meldet, ohne das Ergebnis zu prüfen. Anthropic empfiehlt allgemein, Claude etwas zum Prüfen zu geben, das ein eindeutiges Ergebnis liefert, und sich Belege wie den ausgeführten Befehl, seine Ausgabe oder einen Screenshot zeigen zu lassen.[^k5-8]
+Für den Dienstplan könnte eine Aufgabe lauten „Finde heraus, wer am Mittwoch der Kalenderwoche 10 Nachtdienst hat“. Der Bericht sagt dann etwa, dass der Agent die Auswahl der Woche erst nach vielen Schritten gefunden hat. Den Screenshot jeder Aufgabe siehst du selbst an, weil Computer Use Schritte manchmal ungeprüft als erledigt meldet. Anthropic empfiehlt allgemein, Claude etwas zum Prüfen zu geben, das ein eindeutiges Ergebnis liefert, und sich Belege wie den ausgeführten Befehl, seine Ausgabe oder einen Screenshot zeigen zu lassen.[^k5-8]
 
 Die drei Prüfungen zeigen Verschiedenes. Ein grüner Test belegt, dass das Programm seine Erwartungen erfüllt. Die Warnungen der Datenprüfung zeigen dir, wo die Daten Lücken haben. Der Bericht aus dem Abnahmetest zeigt Fehler als Hinweise, die du selbst nachprüfst. Ob die Übersicht etwa die Vertretungsregeln deiner Abteilung richtig zeigt, kann keine der drei Prüfungen feststellen. Das beurteilst du, weil du die Regeln kennst.
 
@@ -320,21 +287,15 @@ Die drei Prüfungen zeigen Verschiedenes. Ein grüner Test belegt, dass das Prog
 
 [Zur Folie „Frontend und Backend“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.fe_be_slide)
 
-In `security-report.md` und in der README tauchen Wörter auf, die beschreiben, wie eine Webanwendung gebaut ist. Hier lernst du die beiden Teile einer solchen Anwendung und was davon in deinem Prototyp steckt.
+Hier lernst du die beiden Teile einer Webanwendung kennen und was davon in deinem Prototyp steckt.
 
-> Das Frontend ist der Teil einer Anwendung, der im Browser läuft und den man sieht und bedient. Es besteht aus HTML, CSS und JavaScript.
-
-> Das Backend ist der Teil, der auf einem Server läuft. Es speichert Daten in einer Datenbank, prüft Anmeldungen und gibt dem Frontend die Daten, die es anzeigt.
+Das Frontend ist der Teil einer Anwendung, der im Browser läuft und den man sieht und bedient. Es besteht aus HTML, CSS und JavaScript. Das Backend ist der Teil, der auf einem Server läuft. Es speichert Daten in einer Datenbank, prüft Anmeldungen und gibt dem Frontend die Daten, die es anzeigt.
 
 Ein Server ist ein Rechner, der für viele Nutzerinnen erreichbar ist und Dienste bereitstellt. Das Personalverwaltungssystem deiner Hochschule hat beides. Im Browser siehst du nur das Frontend. Die Daten aller Beschäftigten liegen im Backend, und das Backend legt fest, wer welche Daten sehen darf.
 
-> Die Prototypen der Schulung bestehen nur aus einem Frontend. Ihre Daten kommen aus einer Excel- oder CSV-Datei, die die Rolle der Datenbank übernimmt.
+Die Prototypen der Schulung bestehen nur aus einem Frontend. Ihre Daten kommen aus einer Excel- oder CSV-Datei, die die Rolle der Datenbank übernimmt.
 
-Deine Dienstplan-Übersicht liest also die Liste, die du in Excel führst oder als CSV gespeichert hast, und zeigt sie an. Ein Backend hat sie nicht.
-
-> Die Seite liest diese Datei nur. Eingaben in der Seite gehen beim Neuladen verloren, sofern das Projekt keinen Export hat.
-
-Daraus folgen zwei Dinge, die du wissen solltest.
+Die Seite liest diese Datei nur. Eingaben in der Seite gehen beim Neuladen verloren, sofern das Projekt keinen Export hat. Für die Dienstplan-Übersicht heißt das:
 
 - Trägst du in der Seite einen Diensttausch ein, ist er beim Neuladen wieder weg. Änderungen machst du weiter in der Excel-Liste.
 - Ohne Backend gibt es keine Anmeldung. Wer die Seite samt Daten bekommt, sieht alles, was darin steht.
@@ -347,9 +308,7 @@ Ein reines Frontend braucht keinen eigenen Server mit Datenbank, was den Betrieb
 
 Hier lernst du, wie HTML aufgebaut ist, damit du in `index.html` erkennst, welche Teile die Seite hat.
 
-> HTML (HyperText Markup Language) beschreibt Inhalt und Aufbau einer Webseite, also Überschriften, Absätze, Listen und Knöpfe.
-
-> HTML ist der Rohbau eines Hauses. Er legt fest, welche Räume es gibt. Wie sie aussehen, bestimmt CSS.
+HTML (HyperText Markup Language) beschreibt Inhalt und Aufbau einer Webseite, also Überschriften, Absätze, Listen und Knöpfe. HTML ist der Rohbau eines Hauses. Er legt fest, welche Räume es gibt. Wie sie aussehen, bestimmt CSS.
 
 Das Beispiel der Folie steht in `index.html` und zeigt Befunde zu einer Datei an:
 
@@ -365,17 +324,13 @@ Das Beispiel der Folie steht in `index.html` und zeigt Befunde zu einer Datei an
 </ul>
 ```
 
-> Im Beispiel stehen die meisten Elemente zwischen einem öffnenden und einem schließenden Tag, etwa <h1> … </h1> für die Überschrift.
-
-Ein Element ist ein Teil der Seite, etwa eine Überschrift oder ein Knopf. Ein Tag ist die Markierung in spitzen Klammern, die ein Element beginnt oder beendet.
+Im Beispiel stehen die meisten Elemente zwischen einem öffnenden und einem schließenden *Tag*, etwa `<h1> … </h1>` für die Überschrift. Ein Element ist ein Teil der Seite, etwa eine Überschrift oder ein Knopf. Ein Tag ist die Markierung in spitzen Klammern, die ein Element beginnt oder beendet.
 
 - `<h1>` und `</h1>` umschließen die Hauptüberschrift.
 - `<button>` ist ein Knopf.
 - `<ul>` ist eine Liste und `<li>` ein Eintrag darin. `hidden` versteckt die Liste, bis JavaScript sie sichtbar macht.
 
-> Mit id bekommt ein Element einen Namen, über den JavaScript es findet. Der Browser öffnet index.html, und diese Datei lädt style.css und app.js.
-
-Im Beispiel heißt der Knopf `knopf` und die Liste `liste`. In `style.css` steht die Gestaltung, in `app.js` das Verhalten. Die Zeilen, die beide Dateien laden, fehlen im Ausschnitt. Bittest du Claude um eine Änderung, kannst du die Stelle über ihre `id` benennen, etwa „Füge über der Tabelle mit `id="wochenplan"` einen Knopf zum Drucken ein“.
+Mit `id` bekommt ein Element einen Namen, über den JavaScript es findet. Im Beispiel heißt der Knopf `knopf` und die Liste `liste`. Der Browser öffnet `index.html`, und diese Datei lädt `style.css` mit der Gestaltung und `app.js` mit dem Verhalten. Die Zeilen dafür fehlen im Ausschnitt. Bittest du Claude um eine Änderung, kannst du die Stelle über ihre `id` benennen, etwa „Füge über der Tabelle mit `id="wochenplan"` einen Knopf zum Drucken ein“.
 
 ### CSS
 
@@ -383,9 +338,7 @@ Im Beispiel heißt der Knopf `knopf` und die Liste `liste`. In `style.css` steht
 
 Hier lernst du, die Datei zu lesen, in der steht, wie deine Seite aussieht.
 
-> CSS (Cascading Style Sheets) bestimmt Farben, Schriften, Abstände und Anordnung.
-
-> CSS ist Farbe und Einrichtung des Hauses. Derselbe Rohbau kann ganz unterschiedlich aussehen.
+CSS (Cascading Style Sheets) bestimmt Farben, Schriften, Abstände und Anordnung. CSS ist Farbe und Einrichtung des Hauses. Derselbe Rohbau kann ganz unterschiedlich aussehen.
 
 Das Beispiel steht in `style.css` und gestaltet die Seite mit Überschrift, Knopf und Liste:
 
@@ -405,7 +358,7 @@ li {
 }
 ```
 
-> Im Beispiel steht vor den geschweiften Klammern, was gestaltet wird, darin steht, wie.
+Im Beispiel steht vor den geschweiften Klammern, was gestaltet wird, darin steht, wie.
 
 - `h1` setzt die Schriftgröße jeder Hauptüberschrift auf 28 Pixel.
 - `button` gibt jedem Knopf einen blaugrünen Hintergrund (`teal`), weiße Schrift und um 6 Pixel abgerundete Ecken (`border-radius`).
@@ -419,13 +372,9 @@ Jede dieser Regeln gilt für alle Elemente ihrer Art. Ändert Claude die Regel f
 
 Hier lernst du, einen kurzen Ausschnitt der Datei zu lesen, die deine Seite auf Klicks reagieren lässt.
 
-> JavaScript ist eine Programmiersprache, die im Browser läuft. Sie reagiert auf Klicks, lädt Daten und verändert die Seite.
+JavaScript ist eine Programmiersprache, die im Browser läuft. Sie reagiert auf Klicks, lädt Daten und verändert die Seite. JavaScript ist die Elektrik im Haus. Erst sie sorgt dafür, dass beim Druck auf den Schalter das Licht angeht.
 
-> JavaScript ist die Elektrik im Haus. Erst sie sorgt dafür, dass beim Druck auf den Schalter das Licht angeht.
-
-> Klickt im Beispiel jemand auf den Knopf, wird die versteckte Liste mit den Befunden sichtbar.
-
-Das Beispiel steht in `app.js`:
+Klickt im Beispiel jemand auf den Knopf, wird die versteckte Liste mit den Befunden sichtbar. Das Beispiel steht in `app.js`:
 
 ```javascript
 // Wenn jemand auf den Knopf klickt …
@@ -440,9 +389,7 @@ knopf.onclick = () => {
 - `knopf.onclick` legt fest, was bei einem Klick geschieht. Das steht zwischen den geschweiften Klammern.
 - `liste.hidden = false;` nimmt der Liste das Versteckt-Sein, und der Befund aus dem HTML wird sichtbar.
 
-> In deinem Projekt lädt JavaScript meist auch die Daten aus einer JSON-Datei.
-
-Im Dienstplan baut JavaScript aus diesen Daten die Tabelle und rechnet etwa die Stunden einer Person pro Woche. Solche Rechnungen sollten Tests abdecken.
+In deinem Projekt lädt JavaScript meist auch die Daten aus einer JSON-Datei. Im Dienstplan baut JavaScript aus diesen Daten die Tabelle und rechnet etwa die Stunden einer Person pro Woche. Solche Rechnungen sollten Tests abdecken.
 
 ### JSON
 
@@ -450,9 +397,7 @@ Im Dienstplan baut JavaScript aus diesen Daten die Tabelle und rechnet etwa die 
 
 Hier lernst du, die Datei zu lesen, in der deine Daten für die Seite liegen, damit du prüfen kannst, ob deine Excel-Liste richtig übernommen wurde.
 
-> JSON (JavaScript Object Notation) ist ein Textformat für Daten. Menschen können es lesen, Programme können es verarbeiten.
-
-> JSON gleicht einem ausgefüllten Formular. Jedes Feld hat einen Namen und einen Wert.
+JSON (JavaScript Object Notation) ist ein Textformat für Daten. Menschen können es lesen, Programme können es verarbeiten. JSON gleicht einem ausgefüllten Formular. Jedes Feld hat einen Namen und einen Wert.
 
 Das Beispiel steht in `eintraege.json`:
 
@@ -473,13 +418,9 @@ Das Beispiel steht in `eintraege.json`:
 - Jedes Feld besteht aus einem Namen in Anführungszeichen, einem Doppelpunkt und dem Wert.
 - Im zweiten Eintrag ist der Wert selbst eine Liste mit zwei Einträgen.
 
-> Im Beispiel steht im ersten Eintrag als Wert null, also nicht erfasst. Daraus macht die Seite den Befund.
+Im Beispiel steht im ersten Eintrag als Wert `null`, also nicht erfasst. Daraus macht die Seite den Befund „Zeile 1: Angabe fehlt“. In deinem Dienstplan wäre ein Eintrag etwa eine Person an einem Tag, mit Feldern für Datum, Name und Dienst. Fehlt in der Excel-Liste der Dienst, steht in der JSON-Datei `null`, und die Datenprüfung kann daraus eine Warnung machen. Vergleich einige Einträge mit deiner Excel-Liste. Fehlen Umlaute, sind Datumsangaben verschoben oder ist ein leeres Feld zu einem Wert geworden, liegt der Fehler meist im Skript, das die Datei erzeugt.
 
-Die Beispielseite zeigt daraus den Befund „Zeile 1: Angabe fehlt“. In deinem Dienstplan wäre ein Eintrag etwa eine Person an einem Tag, mit Feldern für Datum, Name und Dienst. Fehlt in der Excel-Liste der Dienst, steht in der JSON-Datei `null`, und die Datenprüfung kann daraus eine Warnung machen. Vergleiche einige Einträge mit deiner Excel-Liste. Fehlen Umlaute, sind Datumsangaben verschoben oder ist ein leeres Feld zu einem Wert geworden, liegt der Fehler meist im Skript, das die Datei erzeugt.
-
-> Meist erzeugt ein Skript in scripts/ die JSON-Datei aus deinen Daten in data/. Wer die Seite bekommt, bekommt auch diese Daten.
-
-In die JSON-Datei gehört deshalb nichts, was nicht weitergegeben werden darf.
+Meist erzeugt ein Skript in `scripts/` die JSON-Datei aus deinen Daten in `data/`. Wer die Seite bekommt, bekommt auch diese Daten. In die JSON-Datei gehört deshalb nichts, was nicht weitergegeben werden darf.
 
 ### Python
 
@@ -487,15 +428,11 @@ In die JSON-Datei gehört deshalb nichts, was nicht weitergegeben werden darf.
 
 Hier lernst du, ein kurzes Python-Skript zu lesen, das deine Daten für die Seite umwandelt.
 
-> Python ist eine Programmiersprache, die auf deinem Rechner läuft, außerhalb des Browsers. Sie liest Dateien wie Excel oder CSV, rechnet, prüft und schreibt das Ergebnis in eine neue Datei.
+Python ist eine Programmiersprache, die auf deinem Rechner läuft, außerhalb des Browsers. Sie liest Dateien wie Excel oder CSV, rechnet, prüft und schreibt das Ergebnis in eine neue Datei. HTML, CSS und JavaScript sind Rohbau, Einrichtung und Elektrik des Hauses. Python ist die Werkstatt daneben, in der die Teile entstehen, bevor sie ins Haus kommen.
 
-> HTML, CSS und JavaScript sind Rohbau, Einrichtung und Elektrik des Hauses. Python ist die Werkstatt daneben, in der die Teile entstehen, bevor sie ins Haus kommen.
+Python eignet sich, um Daten umzuwandeln, Statistik und Auswertungen zu rechnen und viele Dateien auf einmal zu prüfen.
 
-> Python eignet sich, um Daten umzuwandeln, Statistik und Auswertungen zu rechnen und viele Dateien auf einmal zu prüfen.
-
-> Im Beispiel liest das Skript die Eingabetabelle aus data/ und schreibt daraus eintraege.json, die die Seite anzeigt. Du startest es im Terminal mit python scripts/eintraege.py.
-
-Das Beispiel steht in `scripts/eintraege.py`:
+Im Beispiel liest das Skript die Eingabetabelle aus `data/` und schreibt daraus `eintraege.json`, die die Seite anzeigt. Du startest es im Terminal mit `python scripts/eintraege.py`. Dafür muss Python auf deinem Rechner installiert sein. Das Skript steht in `scripts/eintraege.py`:
 
 ```python
 import csv, json
@@ -518,27 +455,25 @@ with open("app/eintraege.json", "w",
 ```
 
 - `import csv, json` lädt die Werkzeuge von Python für CSV- und JSON-Dateien. Zeilen mit `#` sind Kommentare.
-- Der erste `with open`-Block öffnet `data/eingabe.csv` mit der Zeichenkodierung UTF-8, damit Umlaute richtig gelesen werden. `csv.DictReader` macht aus jeder Zeile ein Formular mit den Feldnamen aus der Kopfzeile.
+- Der erste `with open`-Block öffnet `data/eingabe.csv` mit der Zeichenkodierung UTF-8. Ist die Datei in UTF-8 gespeichert, werden ihre Umlaute so richtig gelesen. `csv.DictReader` macht aus jeder Zeile ein Formular mit den Feldnamen aus der Kopfzeile und erwartet dabei ein Komma als Trennzeichen.
 - Die Schleife `for p in eintraege` geht jeden Eintrag durch. `q.split()` zerlegt den Text im Feld `werte` an den Leerzeichen in eine Liste. Ist das Feld leer, setzt `or None` den Wert „nicht erfasst“, der in JSON als `null` erscheint.
 - Der zweite `with open`-Block öffnet `app/eintraege.json` zum Schreiben (`"w"`). `json.dump` schreibt die Einträge hinein, `indent=2` rückt sie lesbar ein, und `ensure_ascii=False` lässt Umlaute als Umlaute stehen.
 
-Das Skript schreibt in `app/` eine Kopie deiner Daten, und diese Kopie liefert die Seite aus. Änderst du die Excel- oder CSV-Datei, musst du das Skript erneut ausführen, sonst zeigt die Seite den alten Stand. Liegen echte Daten in `data/`, schreibt ein solches Skript sie nach `app/`, und wer die Seite bekommt, bekommt sie mit.
+Speichert dein Excel die CSV mit Semikolon als Trennzeichen oder in einer anderen Zeichenkodierung, bitte Claude, das Skript anzupassen. Das Skript schreibt in `app/` eine Kopie deiner Daten, und diese Kopie liefert die Seite aus. Änderst du die Excel- oder CSV-Datei, musst du das Skript erneut ausführen, sonst zeigt die Seite den alten Stand. Liegen echte Daten in `data/`, schreibt ein solches Skript sie nach `app/`, und wer die Seite bekommt, bekommt sie mit.
 
 ### Was in eine README gehört
 
 [Zur Folie „README.md“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.rdm_slide)
 
-Ein Werkzeug, das nur du starten kannst, hilft der Abteilung wenig. Hier lernst du die README kennen, die Datei, über die andere dein Projekt verstehen, und die Vorlage, nach der du sie schreibst.
+Hier lernst du die README kennen, die Datei, über die andere dein Projekt verstehen, und die Vorlage, nach der du sie schreibst. Ein Werkzeug, das nur du starten kannst, hilft der Abteilung wenig.
 
-> Die README.md ist die erste Datei, die jemand in deinem Ordner öffnet. Sie sagt, was das Werkzeug ist, wie man es startet und was es braucht.
-
-Die Folie nennt drei Leserkreise:
+Die `README.md` ist die erste Datei, die jemand in deinem Ordner öffnet. Sie sagt, was das Werkzeug ist, wie man es startet und was es braucht. Sie hat drei Leserkreise:
 
 - Du selbst findest in drei Monaten über die README wieder in dein Projekt.
 - Kolleginnen und Kollegen sehen, ob das Werkzeug zu ihrer Aufgabe passt und wie sie es starten.
 - Die IT liest in der Tabelle „Technik auf einen Blick“, welche Sprachen, Abhängigkeiten und Verbindungen nach außen ein Betrieb mit sich bringt.
 
-Die Vorlage der Folie lautet:[^k5-9]
+Eine Abhängigkeit ist fremder Code, den dein Werkzeug mitbenutzt, etwa eine Bibliothek für Tabellen. Die Vorlage lautet:
 
 ```markdown
 # Name des Werkzeugs
@@ -569,24 +504,21 @@ knowledge/testing.md, knowledge/security-report.md
 ## Zuständig und Entstehung
 ```
 
-„Stand“ sagt, ob das Werkzeug fachlich geprüft und freigegeben ist. So hält niemand einen Prototyp für ein freigegebenes Werkzeug. „Geprüft“ verweist auf `testing.md` und `security-report.md`.
+„Stand“ sagt, ob das Werkzeug fachlich geprüft und freigegeben ist. So hält niemand einen Prototyp für ein freigegebenes Werkzeug.
 
-Für die Dienstplan-Übersicht stünde unter „Technik auf einen Blick“ etwa, dass sie ein reines Frontend aus HTML, CSS und JavaScript ist, ihre Daten aus einer CSV-Datei liest und keine Anmeldung hat. „LLM zur Laufzeit“ fragt, ob das fertige Werkzeug selbst ein LLM aufruft. Claude hat die Übersicht gebaut, aber die Seite schickt beim Anzeigen nichts an einen Anbieter. Dann steht dort „keins“. Für die IT und für den Datenschutz ist diese Unterscheidung entscheidend.
+Für die Dienstplan-Übersicht stünde unter „Technik auf einen Blick“ etwa, dass sie ein reines Frontend aus HTML, CSS und JavaScript ist, ihre Daten aus einer CSV-Datei liest und keine Anmeldung hat. „LLM zur Laufzeit“ fragt, ob das fertige Werkzeug selbst ein LLM aufruft. Claude hat die Übersicht gebaut, aber die Seite schickt beim Anzeigen nichts an einen Anbieter. Dann steht dort „keins“. Ruft ein Werkzeug zur Laufzeit ein LLM auf, gehen bei jeder Nutzung Daten an dessen Anbieter, und das müssen IT und Datenschutz beurteilen.
 
 ### Hands-on 4: README nach der Vorlage schreiben
 
 [Zur Folie „Hands-on 4: README nach der Vorlage schreiben“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.ho6_slide)
 
-In diesem Hands-on ersetzt Claude die bisherige README durch eine nach der gemeinsamen Vorlage.
+Hier lernst du, die bisherige README von Claude durch eine nach der gemeinsamen Vorlage ersetzen zu lassen.
 
-> Alle Projekte bekommen eine README nach derselben Vorlage. Wer dein Werkzeug nachnutzt oder online stellt, findet Technik, Daten und Grenzen an derselben Stelle.
-
-Wer mehrere Werkzeuge betreut, etwa die IT, sucht so nicht in jeder README neu.
-
+Alle Projekte bekommen eine README nach derselben Vorlage. Wer dein Werkzeug nachnutzt oder online stellt, findet Technik, Daten und Grenzen an derselben Stelle.
 1. Schick den Prompt ab und lass Claude arbeiten.
-2. Lies die neue README.md.
+2. Lies die neue `README.md`.
 3. Prüf vor allem „Technik auf einen Blick“.
-4. Ergänze, was als „offen“ markiert ist und nur du weißt, etwa die Zuständigkeit und den Stand der fachlichen Prüfung.
+4. Ergänz, was als „offen“ markiert ist und nur du weißt, etwa die Zuständigkeit und den Stand der fachlichen Prüfung.
 
 ```
 Schreib die README.md dieses Projekts neu. Ändere sonst keine Datei.
@@ -597,11 +529,11 @@ Schreib die README.md dieses Projekts neu. Ändere sonst keine Datei.
 5. Erklär mir zum Schluss in einfachen Worten, was jede Zeile der Tabelle bedeutet, welche Angaben offen geblieben sind und wer sie klären kann.
 ```
 
-Die Gliederung steht im Prompt ausgeschrieben, weil Claude die Folie nicht vorliegt. Dass jede Zeile der Tabelle mit einer Datei belegt sein muss, verhindert, dass Claude Angaben ergänzt, die für viele Projekte üblich sind, aber für deines nicht stimmen. Eine Abhängigkeit ist fremder Code, den dein Werkzeug mitbenutzt, etwa eine Bibliothek für Tabellen. Version und Lizenz braucht die IT, um zu beurteilen, ob sie ihn betreiben darf.
+Die Gliederung steht im Prompt ausgeschrieben, weil Claude die Folie nicht vorliegt. Dass jede Zeile der Tabelle mit einer Datei belegt sein muss, verhindert, dass Claude Angaben ergänzt, die für viele Projekte üblich sind, aber für deines nicht stimmen. Version und Lizenz einer Abhängigkeit braucht die IT, um zu beurteilen, ob sie sie betreiben darf.
 
 Danach prüfst du:
 
-- Die Verbindungen nach außen und ein LLM zur Laufzeit entscheiden darüber, ob Daten deinen Rechner verlassen. Diese Zeilen liest die IT zuerst. Vergleiche sie mit `security-report.md`.
+- Die Verbindungen nach außen und ein LLM zur Laufzeit entscheiden darüber, ob Daten deinen Rechner verlassen. Diese Zeilen liest die IT zuerst. Vergleich sie mit `security-report.md`.
 - Steht in der Tabelle eine Angabe ohne Beleg durch eine Datei im Projekt, frag Claude, woher sie stammt.
 - Unter „Daten“ steht, dass die Daten erfunden sind.
 - Unter „Stand“ trägst du selbst ein, ob du das Werkzeug fachlich geprüft hast. Diese Entscheidung liegt bei dir.
@@ -628,5 +560,3 @@ Die Links geben den Stand vom November 2026 wieder.
 [^k5-7]: Anthropic (2026): Best practices for Claude Code.
 
 [^k5-8]: Anthropic (2026): Best practices for Claude Code.
-
-[^k5-9]: Digital Humanities Craft (2026): README-Vorlage für Hochschulprojekte.

@@ -55,6 +55,7 @@ The colours and fonts follow the DHCraft design tokens named in the docstring of
 - [`deck-korrekturliste.md`](deck-korrekturliste.md) collects what the Skriptum found on the slides. The slides themselves are changed only by the author.
 - [`skriptum-pruefbefunde-2026-12-02.md`](skriptum-pruefbefunde-2026-12-02.md) holds the reports of two independent readers of the version of 2 December 2026 (errors of fact, redundancies, inconsistencies, breaches of the rules, comprehensibility, gaps). They are findings of agents and no checked facts.
 - [`skriptum-auftrag-ueberarbeitung.md`](skriptum-auftrag-ueberarbeitung.md) is the common brief of the rework that followed those findings and the author's decisions on emphasis and slide sentences.
+- [`skriptum-auftrag-kuerzung.md`](skriptum-auftrag-kuerzung.md) is the brief of the cut pass of the same day: what is cut, what stays, and the statements about Claude Code that were checked against its documentation.
 - [`skriptum-quellenstand.md`](skriptum-quellenstand.md) names the sources of the slides that were not read in full and the statements about software that were not checked.
 - [`begriffsmodell-entwurf.md`](begriffsmodell-entwurf.md) and [`begriffsblatt.md`](begriffsblatt.md) document the term round of 2 December 2026. Where they differ from `skriptum-machart.md`, the latter holds.
 

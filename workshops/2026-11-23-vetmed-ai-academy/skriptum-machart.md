@@ -194,43 +194,31 @@ Die Klammer nennt den Folientitel.
 
 ## Muster
 
-Dieser Abschnitt ist vom Autor gehört und für gut befunden. Er zeigt Länge, Ton und Aufbau.
+Dieser Abschnitt zeigt Länge, Ton und Aufbau. Seine erste Fassung hat der Autor gehört und für gut befunden. Hier steht er in der Form nach der Überarbeitung und der Kürzung vom 2. Dezember 2026, mit den Foliensätzen im Fließtext.
 
 ### Wie ein LLM Text erzeugt
 
-[Zur Folie „Wie LLMs funktionieren“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit)
+[Zur Folie „Wie LLMs funktionieren“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_624)
 
-Hier lernst du, was ein LLM tut, wenn es dir antwortet. Das hilft dir später bei jeder Entscheidung, ob du einer Antwort trauen kannst. Die Folie sagt es in vier Sätzen.
+Hier lernst du, was ein LLM tut, wenn es dir antwortet. Das hilft dir bei jeder Entscheidung, ob du einer Antwort trauen kannst.
 
-> LLMs betreiben Next Token Prediction.
-
-LLM steht für Large Language Model. Ein LLM hat eine einzige Grundfähigkeit. Es bekommt einen Text und sagt vorher, wie er weitergeht. Dabei rechnet es mit Tokens. Ein Token ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil.[^m-1] Das Wort „Dienstplan“ kann zum Beispiel aus zwei Tokens bestehen, „Dienst“ und „plan“.
+LLMs betreiben *Next Token Prediction*. Ein LLM hat eine einzige Grundfähigkeit. Es bekommt einen Text und sagt vorher, wie er weitergeht. Dabei rechnet es mit Tokens. Ein **Token** ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil. Das Wort „Dienstplan“ kann zum Beispiel aus zwei Tokens bestehen, „Dienst“ und „plan“.
 
 Next Token Prediction heißt also, das nächste Token vorherzusagen. Schreibst du „Der Dienstplan für nächste“, dann ist „Woche“ ein sehr wahrscheinliches nächstes Token. „Banane“ ist sehr unwahrscheinlich. Das LLM wählt unter den wahrscheinlichen Fortsetzungen aus.
 
-> Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus (~ Kontext).
+Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus (~ Kontext). Die Tokenfolge, an die das LLM anschließt, ist sein Kontext. Die Wahrscheinlichkeiten stammen aus dem Training. Dafür wurden dem LLM sehr große Mengen Text vorgelegt, etwa Bücher, Webseiten und Programmcode. An diesen Texten hat es gelernt, welche Tokens üblicherweise aufeinander folgen. Niemand hat ihm einzelne Antworten einprogrammiert.
 
-Woher kommen diese Wahrscheinlichkeiten? Aus dem Training. Dafür wurden ihm sehr große Mengen Text vorgelegt, etwa Bücher, Webseiten und Programmcode. An diesen Texten hat es gelernt, welche Tokens üblicherweise aufeinander folgen. Niemand hat ihm einzelne Antworten einprogrammiert. Es hat Muster gelernt, und aus diesen Mustern setzt es fort.
+Ein LLM schlägt deshalb beim Antworten nirgends nach.[^m-1] Fragst du, welche Ruhezeit zwischen zwei Diensten an deiner Hochschule gilt, bekommst du eine flüssige Antwort. Die Dienstvereinbarung deiner Hochschule liegt dem LLM dabei aber nicht vor. Es schreibt, was bei solchen Fragen üblicherweise steht. Die Antwort kann stimmen oder falsch sein, und sie klingt in beiden Fällen gleich sicher.
 
-Das hat eine wichtige Folge. Ein LLM schlägt beim Antworten nirgends nach.[^m-2] Fragst du, welche Ruhezeit zwischen zwei Diensten an deiner Hochschule gilt, bekommst du eine flüssige Antwort. Das LLM hat die Dienstvereinbarung deiner Hochschule aber nie gesehen. Es schreibt, was bei solchen Fragen üblicherweise steht. Die Antwort kann stimmen, sie kann auch falsch sein, und sie klingt in beiden Fällen gleich sicher.
+Jedes vorhergesagte Token wird Teil des Kontexts für die nächste Vorhersage (autoregressiv). Ein LLM schreibt seine Antwort also Token für Token. Es sagt ein Token vorher, hängt es an den Text an, verarbeitet den ganzen Text samt dem neuen Token und sagt das nächste vorher. Du siehst das, wenn die Antwort im Chat Wort für Wort erscheint.
 
-> Jedes vorhergesagte Token wird Teil des Kontexts für die nächste Vorhersage (autoregressiv).
+Was das LLM einmal geschrieben hat, bestimmt deshalb mit, was danach kommt. Beginnt eine Antwort mit einer falschen Annahme, baut der Rest oft darauf auf.
 
-Ein LLM schreibt seine Antwort Token für Token. Es sagt ein Token vorher und hängt es an den Text an. Dann liest es den ganzen Text samt dem neuen Token und sagt das nächste vorher. Dieses Vorgehen heißt autoregressiv. Du siehst es, wenn die Antwort im Chat Wort für Wort erscheint.
+Durch massive Skalierung entstehen aus diesem einfachen Mechanismus die beobachteten “schwach emergenten” Eigenschaften. Heutige LLMs sind mit enormen Textmengen und enormer Rechenleistung trainiert. Dabei zeigen sich Fähigkeiten, die niemand einzeln eingebaut hat. Ein LLM kann zusammenfassen, übersetzen, einen Plan gliedern und Programmcode schreiben. Solche Fähigkeiten nennt man emergent, sie entstehen aus dem Zusammenspiel und stehen in keinem einzelnen Teil. „Schwach“ heißt hier, dass sich diese Fähigkeiten grundsätzlich aus dem Mechanismus erklären lassen, auch wenn sie überraschen.
 
-Auch das hat eine Folge. Was das LLM einmal geschrieben hat, bestimmt mit, was danach kommt. Beginnt eine Antwort mit einer falschen Annahme, baut der Rest oft darauf auf.
+Ein LLM kann deshalb aus deiner Excel-Liste eine brauchbare Übersicht für den Browser bauen, obwohl es nur Text fortsetzt. Was es abliefert, prüfst du trotzdem, weil es sein Ergebnis nicht von sich aus an einer Quelle prüft.
 
-> Durch massive Skalierung entstehen aus diesem einfachen Mechanismus die beobachteten “schwach emergenten” Eigenschaften.
-
-Der Mechanismus ist einfach, die Größe macht den Unterschied. Heutige LLMs sind mit enormen Textmengen und enormer Rechenleistung trainiert. Dabei zeigen sich Fähigkeiten, die niemand einzeln eingebaut hat. Ein LLM kann zusammenfassen, übersetzen, einen Plan gliedern und Programmcode schreiben. Solche Fähigkeiten nennt man emergent, sie entstehen aus dem Zusammenspiel und stehen in keinem einzelnen Teil.[^m-3]
-
-Für deine Arbeit heißt das zweierlei. Ein LLM kann aus deiner Excel-Liste eine brauchbare Übersicht für den Browser bauen, obwohl es nur Text fortsetzt. Und du prüfst trotzdem, was es abliefert, weil es nichts nachschlägt und sich nicht selbst kontrolliert.
-
-[^m-1]: Die Definition steht auf der Folie zu Markdown und Tokens. Kosten und Platz im Context Window werden in Tokens gemessen.
-
-[^m-2]: Das gilt für das LLM allein. Sobald ein LLM Werkzeuge bekommt, etwa eine Websuche oder Zugriff auf deine Dateien, kann es nachsehen. Davon handelt der Abschnitt „AI Agent und Tool Use“.
-
-[^m-3]: „Schwach“ bedeutet hier, dass sich diese Fähigkeiten grundsätzlich aus dem Mechanismus erklären lassen, auch wenn sie überraschen. Die Folie setzt den Ausdruck in Anführungszeichen, weil er in der Forschung nicht einheitlich verwendet wird.
+[^m-1]: Das gilt für das LLM allein. Sobald ein LLM Werkzeuge bekommt, etwa eine Websuche oder Zugriff auf deine Dateien, kann es nachsehen.
 
 ## Festgelegte Inhalte einzelner Abschnitte
 

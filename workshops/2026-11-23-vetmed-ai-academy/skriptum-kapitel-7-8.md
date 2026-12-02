@@ -7,21 +7,15 @@ status: draft
 
 ## 7. Versionieren
 
-Nach diesem Kapitel hält Git jeden Stand deines Projekts fest, und eine Kopie davon liegt in einem privaten Repository auf GitHub. Du kannst in GitHub Desktop Änderungen ansehen, festhalten, hochladen und mit GitHub abgleichen. Du weißt, was bei einem Konflikt zu tun ist. Ein gewachsenes Projekt räumst du in einer kontrollierten Aufräumrunde auf, und offene Aufgaben hältst du als Issues im Repository fest.
+Nach diesem Kapitel hältst du die Stände deines Projekts mit Git fest, und eine Kopie liegt in einem privaten Repository auf GitHub. In GitHub Desktop siehst du Änderungen an, hältst sie fest, lädst sie hoch und gleichst sie mit GitHub ab. Du weißt, was bei einem Konflikt zu tun ist. Ein gewachsenes Projekt räumst du kontrolliert auf, und offene Aufgaben hältst du als Issues fest.
 
 ### Datei und Version
 
 [Zur Folie „Datei und Version“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h43dbed36a0029f98_0_0)
 
-Hier lernst du, was eine Version ist und warum sie zählt, sobald ein AI Agent deine Dateien ändert. Eine Datei ist ein benannter Inhalt auf deinem Rechner. Die Folie nennt als Beispiele Text (.txt), Bild (.jpg), Musik (.mp3), TEI XML (.xml) und JavaScript (.js).
+Hier lernst du, was eine Version ist und warum sie zählt, sobald ein AI Agent deine Dateien ändert. Eine Datei ist ein benannter Inhalt auf deinem Rechner, etwa Text (.txt), Bild (.jpg), Musik (.mp3), TEI XML (.xml) oder JavaScript (.js).
 
-> Der Inhalt einer Datei zu einem bestimmten Zeitpunkt
-
-So bestimmt die Folie eine Version. Eine Datei hat also im Lauf der Zeit viele Versionen. Jede hält fest, wie die Datei zu einem bestimmten Zeitpunkt aussah.
-
-> Jede Änderung erzeugt eine neue Version
-
-Schon ein einziges geändertes Zeichen ergibt eine neue Version. Die Folie zeigt dieselbe XML-Datei in zwei Versionen.
+Eine Version ist der Inhalt einer Datei zu einem bestimmten Zeitpunkt. Jede Änderung erzeugt eine neue Version. Schon ein einziges geändertes Zeichen genügt dafür. Die beiden folgenden Versionen derselben XML-Datei unterscheiden sich in einer Zeile.
 
 Version 1:
 
@@ -49,9 +43,9 @@ Version 2:
 </memo>
 ```
 
-Die erste Zeile weist die Datei als XML in der Zeichenkodierung UTF-8 aus. Das Element `memo` umschließt den Text, `body` seinen Hauptteil und `p` einen Absatz. In Version 1 steht das Zitat in typografischen Anführungszeichen. In Version 2 ist es mit dem Element `q` ausgezeichnet. So kann ein Programm es als Zitat erkennen. Alles andere ist gleich geblieben. Genau diesen Unterschied zwischen zwei Versionen zeigt dir Git Zeile für Zeile an.
+Das Element `memo` umschließt den Text, `body` seinen Hauptteil und `p` einen Absatz. In Version 1 steht das Zitat in typografischen Anführungszeichen. In Version 2 ist es mit dem Element `q` ausgezeichnet. So kann ein Programm es als Zitat erkennen. Diesen Unterschied zwischen zwei Versionen zeigt dir Git Zeile für Zeile an.
 
-Ändert Claude die Seite, die deinen Dienstplan im Browser zeigt, entsteht eine neue Version der Datei. Passt die Änderung nicht, brauchst du die alte Version. In deinem Ordner liegt aber nur der jeweils letzte Stand jeder Datei. Die früheren Stände hält erst Git fest.
+Ändert Claude die Seite, die deinen Dienstplan im Browser zeigt, entsteht eine neue Version der Datei. Passt die Änderung nicht, brauchst du die alte Version. In deinem Ordner liegt aber nur der jeweils letzte Stand jeder Datei. Frühere Stände hält erst Git fest, sobald du sie dort sicherst.
 
 ### Git und GitHub
 
@@ -59,46 +53,38 @@ Die erste Zeile weist die Datei als XML in der Zeichenkodierung UTF-8 aus. Das E
 
 Hier lernst du, wie Git die Versionen deines ganzen Projekts festhält und wozu GitHub dient.
 
-> Git hält jeden Stand deines Ordners auf deinem Rechner fest.
+Git hält jeden Stand deines Ordners auf deinem Rechner fest. Gemeint ist jeder Stand, den du mit einem Commit festhältst. Was du nicht festhältst, kann Git auch nicht zurückholen. Git ist eine Versionsverwaltung. Das ist ein System, das Änderungen an Dateien über die Zeit aufzeichnet.
 
-Git ist eine Versionsverwaltung. Das ist ein System, das Änderungen an Dateien über die Zeit aufzeichnet. Damit kannst du frühere Versionen zurückholen und Stände miteinander vergleichen.[^k7-1]
+Ein **Repository** ist ein Ordner, dessen Versionsgeschichte Git führt. Dein Ordner `kursprojekt` mit der Dienstplan-Übersicht, den Wissensdokumenten und den Beispieldaten wird zu einem Repository, sobald du Git dafür einrichtest. Verbindest du es mit GitHub und lädst es hoch, gibt es das Repository zweimal, auf deinem Rechner und als Kopie auf einem Remote-Server. Ein Remote-Server ist ein Rechner im Netz, etwa bei GitHub.
 
-Ein Repository ist ein Ordner, dessen Versionsgeschichte Git führt. Dein Ordner `kursprojekt` mit der Dienstplan-Übersicht, den Wissensdokumenten und den Beispieldaten wird zu einem Repository, sobald du Git dafür einrichtest. Ein Repository gibt es dann zweimal, auf deinem Rechner und als Kopie auf einem Remote-Server. Ein Remote-Server ist ein Rechner im Netz, etwa bei GitHub.
-
-> Commit: ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu jedem Stand zurück.
-
-Ein Commit hält den Stand deines ganzen Repositorys fest. Hat Claude die Übersicht um einen Filter nach Wochentagen ergänzt und du hast ihn geprüft, hältst du diesen Stand mit der Nachricht „Filter nach Wochentagen ergänzt“ fest. Zu jedem Commit kommst du zurück. Zwischen zwei Commits siehst du, was sich geändert hat.
+Ein **Commit** ist ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu jedem Stand zurück. Ein Commit hält dabei den Stand deines ganzen Repositorys fest. Hat Claude die Übersicht um einen Filter nach Wochentagen ergänzt und du hast ihn geprüft, hältst du diesen Stand mit der Nachricht „Filter nach Wochentagen ergänzt“ fest. Zwischen zwei Commits siehst du, was sich geändert hat.
 
 Für Promptotyping heißt das, dass ein Commit die lauffähige Übersicht zusammen mit den Beispieldaten, den Wissensdokumenten und den Tests sichert, aus denen sie entstanden ist. Macht eine spätere Änderung des Agents etwas schlechter, vergleichst du mit dem letzten guten Commit und nimmst die Änderung zurück.
 
-> Push lädt deine Commits auf GitHub oder GitLab, Pull holt neue Stände.
-
-GitHub und GitLab sind Plattformen, die Repositories im Netz bereitstellen. Push heißt, deine Commits dorthin hochzuladen. Pull heißt, neue Commits von dort in deinen Ordner zu holen. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull. So bleiben dein Rechner, GitHub und ein anderer Rechner auf demselben Stand. Die Folie zeigt das als Bild.
+**Push** lädt deine Commits auf GitHub oder GitLab, **Pull** holt neue Stände. GitHub und GitLab sind Plattformen, die Repositories im Netz bereitstellen. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull.
 
 ```
 Dein Rechner  -- Push -->   GitHub            -- Pull -->   Anderer Rechner
 (Commits)     <-- Pull --   (Remote-Server)   <-- Push --
 ```
 
-Ein Repository auf GitHub ist auch das, womit eine Cloud-Session von Claude Code arbeitet. Beim Start einer solchen Session wählst du ein Repository statt eines Ordners auf deinem Rechner, und der Agent arbeitet in einer abgeschotteten Umgebung. Bis dein Projekt ein Repository auf GitHub hat, arbeitest du lokal.
+Eine Cloud-Session von Claude Code arbeitet mit einem solchen Repository auf GitHub.
 
-> Lade nur hoch, was keine Daten der Universität enthält.
-
-Was du auf GitHub hochlädst, liegt auf den Servern eines externen Anbieters. Ein Repository zu deiner Arbeit legst du deshalb immer privat an. Echte Daten, etwa der wirkliche Dienstplan mit den Namen deiner Kolleginnen und Kollegen, kommen nie auf GitHub, auch nicht in ein privates Repository und auch nicht in eines, mit dem eine Cloud-Session arbeitet.
+Lade nur hoch, was keine Daten der Universität enthält. Was du auf GitHub hochlädst, liegt auf den Servern eines externen Anbieters. Ein Repository zu deiner Arbeit legst du deshalb immer privat an. Echte Daten, etwa der wirkliche Dienstplan mit den Namen deiner Kolleginnen und Kollegen, bleiben auf deinem Rechner, auch bei einem privaten Repository und bei einer Cloud-Session.
 
 ### Ein Projekt aufräumen
 
 [Zur Folie „Aufräumrunde Prompt“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h55c9e99441d68041_0_108)
 
-Nach längerer Arbeit enthält ein Projekt Doppeltes und Überholtes. Hier lernst du, es aufräumen zu lassen, ohne dabei Wissen zu verlieren. Im Dienstplan-Projekt liegen dann etwa zwei Wissensdokumente, die beide die Schichtarten beschreiben, eine alte Testseite und Gestaltungsregeln im CSS, die keine Seite mehr verwendet.
+Hier lernst du, ein gewachsenes Projekt aufräumen zu lassen, ohne dabei Wissen zu verlieren. Nach längerer Arbeit enthält ein Projekt Doppeltes und Überholtes. Im Dienstplan-Projekt liegen dann etwa zwei Wissensdokumente, die beide die Schichtarten beschreiben, eine alte Testseite und Gestaltungsregeln im CSS, die keine Seite mehr verwendet.
 
-Die Folie nennt zwei Ziele einer solchen Runde, Redundanzen auflösen und Dateien löschen. Claude verteilt die Analyse auf Subagents und liest zuerst nur. Erst wenn du die begründete Liste gesehen und freigegeben hast, ändert es etwas. So entscheidest du über jede Löschung und jede Zusammenführung selbst.
+Eine solche Runde hat zwei Ziele, Redundanzen auflösen und Dateien löschen. Claude verteilt die Analyse auf Subagents und liest zuerst nur. Erst wenn du die begründete Liste gesehen und freigegeben hast, ändert es etwas.
 
-1. Ist dein Projekt schon mit Git versioniert, halte den aktuellen Stand vorher mit einem Commit fest. Dann kannst du jeden Schritt der Aufräumarbeit mit dem Stand davor vergleichen und notfalls zurücknehmen.
+1. Ist dein Projekt schon mit Git versioniert, halt den aktuellen Stand vorher mit einem Commit fest. Dann kannst du jede Änderung mit dem Stand davor vergleichen und notfalls zurücknehmen.
 2. Schick den Prompt ab.
-3. Lies die Liste. Prüfe bei jedem Dokument, das zusammengeführt werden soll, wo jede seiner Aussagen danach steht.
-4. Gib frei, was du übernehmen willst, und streiche den Rest.
-5. Öffne danach die Übersicht im Browser und prüfe, ob sie wie vorher funktioniert.
+3. Lies die Liste. Prüf bei jedem Dokument, das zusammengeführt werden soll, wo jede seiner Aussagen danach steht.
+4. Gib frei, was du übernehmen willst, und streich den Rest.
+5. Öffne danach die Übersicht im Browser und prüf, ob sie wie vorher funktioniert.
 
 ```
 Wir machen eine kontrollierte Aufräumrunde in diesem gewachsenen Projekt. Orchestriere dafür Subagents und analysiere zuerst nur lesend:
@@ -108,7 +94,7 @@ Wir machen eine kontrollierte Aufräumrunde in diesem gewachsenen Projekt. Orche
 Lege mir die Ergebnisse als begründete Liste vor und warte auf meine Freigabe, bevor du etwas änderst. Stelle sicher, dass beim Löschen und Zusammenführen keine wichtigen Informationen verloren gehen.
 ```
 
-Derselbe Ablauf aus Analyse, begründeter Liste und Freigabe eignet sich für ein Refactoring. Refactoring heißt, Code umzubauen, ohne dass sich sein Verhalten ändert. Claude fasst etwa drei fast gleiche Funktionen, die je eine Schichtart einfärben, zu einer zusammen, und die Übersicht sieht danach genauso aus wie vorher. Der Beispiel-Prompt dafür lautet:
+Derselbe Ablauf aus Analyse, begründeter Liste und Freigabe eignet sich für ein *Refactoring*. Refactoring heißt, Code umzubauen, ohne dass sich sein Verhalten ändert. Claude fasst etwa drei fast gleiche Funktionen, die je eine Schichtart einfärben, zu einer zusammen, und die Übersicht sieht danach genauso aus wie vorher. Der Prompt dafür lautet:
 
 ```
 Refactore das HTML, CSS und JavaScript, ohne das Verhalten der Seite zu ändern. Liste und begründe jede geplante Änderung und warte auf meine Freigabe, bevor du etwas änderst.
@@ -118,13 +104,13 @@ Refactore das HTML, CSS und JavaScript, ohne das Verhalten der Seite zu ändern.
 
 [Zur Folie „Hands-on 5: GitHub einrichten“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.git3_slide)
 
-In diesem Hands-on bekommt dein Projekt eine Versionsgeschichte und eine Kopie in einem privaten Repository auf GitHub. Claude Code führt dich durch die Befehle. Konto, Passwort und Anmeldung erledigst du selbst. Anmeldedaten gibst du nie in den Chat ein, weil alles im Chat an den Anbieter des LLM geht. Git muss auf deinem Rechner installiert sein. Ist es das nicht, bittest du deine IT darum.
+Hier gibst du deinem Projekt eine Versionsgeschichte und eine Kopie in einem privaten Repository auf GitHub. Claude Code führt dich durch die Befehle. Konto, Passwort und Anmeldung erledigst du selbst. Anmeldedaten gibst du nie in den Chat ein, weil alles im Chat an den Anbieter des LLM geht. Git muss auf deinem Rechner installiert sein. Ist es das nicht, bittest du deine IT darum.
 
 1. Leg auf https://github.com/signup selbst ein Konto mit deiner Hochschuladresse an.
-2. Schick Prompt 1 ab. Claude prüft, ob Git installiert ist, und führt dich durch drei Schritte, ein neues Repository anlegen, dein Projekt damit verbinden und den ersten Commit machen.
-3. Leg das Repository auf github.com selbst an, wenn Claude dich dazu auffordert. Über das Plus-Symbol oben rechts wählst du New repository, gibst einen der vorgeschlagenen Namen ein und stellst die Sichtbarkeit auf privat. Die Optionen für README, `.gitignore` und Lizenz lässt du leer. Dann klickst du Create repository.
+2. Schick Prompt 1 ab. Claude prüft, ob Git installiert ist, und führt dich dann durch das Anlegen eines neuen Repositorys, die Verbindung deines Projekts damit und den ersten Commit.
+3. Leg das Repository auf github.com selbst an, wenn Claude dich dazu auffordert. Über das Plus-Symbol oben rechts wählst du „New repository“, gibst einen der vorgeschlagenen Namen ein und stellst die Sichtbarkeit auf privat. Die Optionen für README, `.gitignore` und Lizenz lässt du leer. Dann klickst du „Create repository“.
 4. Sieh dir die Liste der Dateien an, die Claude vor dem ersten Commit zeigt, und gib erst danach frei.
-5. Verlangt Git beim ersten Push eine Anmeldung bei GitHub, meldest du dich selbst an, im Browser und nie im Chat.
+5. Verlangt Git beim ersten Push eine Anmeldung bei GitHub, meldest du dich selbst im Browser an.
 6. Vereinbar mit Prompt 2 eine Regel, wann und wie künftig committet wird.
 
 Prompt 1:
@@ -145,106 +131,86 @@ Danach prüfst du:
 
 - In der Dateiliste des ersten Commits stehen weder Schlüssel noch echte Daten. Was einmal in einem Commit steht, bleibt in der Versionsgeschichte, auch wenn du die Datei später entfernst. Schlägt Claude eine Datei `.gitignore` vor, lass dir jeden Eintrag erklären. Diese Datei sagt Git, welche Dateien es übergehen soll.
 - Das Repository ist auf github.com als privat gekennzeichnet.
-- Der Hook deines abgesicherten Startordners sperrt Befehle, die aus deinem Arbeitsordner hinausführen, und kann dabei auch Git-Befehle treffen. Meldet Claude eine Sperre, lass dir erklären, welcher Befehl gesperrt wurde und warum. Claude kann die Sperre nicht selbst lockern, weil der Ordner `.claude` gesperrt ist. Für eine Anpassung wendest du dich an die Person, die deinen Startordner eingerichtet hat.
-- Die Commit-Regel steht in der CLAUDE.md, und der Rest der Datei, insbesondere der Abschnitt zu den Grenzen, ist unverändert.
+- Der Hook deines abgesicherten Arbeitsordners sperrt Befehle, die aus dem Ordner hinausführen, und kann dabei auch Git-Befehle treffen. Meldet Claude eine Sperre, lass dir erklären, welcher Befehl gesperrt wurde und warum. Die Sperre liegt im Ordner `.claude`, den die Einstellungen für Änderungen durch Claude sperren. Für eine Anpassung wendest du dich an die Person, die deinen Startordner eingerichtet hat.
+- Die Commit-Regel steht in der `CLAUDE.md`, und der Rest der Datei, insbesondere der Abschnitt zu den Grenzen, ist unverändert.
 
 ### GitHub Desktop
 
 [Zur Folie „GitHub Desktop“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h43dbed36a0029f98_0_202)
 
-GitHub Desktop ist ein Programm von GitHub, das Git-Vorgänge als Fenster und Schaltflächen zeigt. Hier lernst du, damit Commits zu machen, sie hochzuladen und die Versionsgeschichte anzusehen, ohne einen Befehl einzutippen. Dort siehst du vor dem Festhalten, was geändert wurde, von Claude Code oder von dir.
+Hier lernst du, Commits zu machen, sie hochzuladen und die Versionsgeschichte anzusehen, ohne einen Befehl einzutippen. GitHub Desktop ist ein Programm von GitHub, das Git-Vorgänge als Fenster und Schaltflächen zeigt. Dort siehst du vor dem Festhalten, was geändert wurde, von Claude Code oder von dir.
 
-Bei GitHub Desktop meldest du dich selbst mit deinem GitHub-Konto an. Dein Projekt fügst du unter Windows über File > Add local repository hinzu, wählst mit Choose... den Ordner `kursprojekt` und bestätigst mit Add repository.[^k7-2]
+Bei GitHub Desktop meldest du dich selbst mit deinem GitHub-Konto an. Dein Projekt fügst du unter Windows über „File > Add local repository“ hinzu, wählst mit „Choose...“ den Ordner `kursprojekt` und bestätigst mit „Add repository“.[^k7-1]
 
-> Unter Changes stehen die geänderten Dateien, rechts die geänderten Zeilen.
+Unter „Changes“ stehen die geänderten Dateien, rechts die geänderten Zeilen. Hat Claude die Farben der Schichtarten geändert, siehst du etwa in der CSS-Datei, welche Zeilen weggefallen und welche hinzugekommen sind.
 
-Im Bereich Changes stehen links die geänderten Dateien. Rechts siehst du die geänderten Zeilen der ausgewählten Datei. Hat Claude die Farben der Schichtarten geändert, siehst du etwa in der CSS-Datei, welche Zeilen weggefallen und welche hinzugekommen sind.
+Für einen Commit heißt es Häkchen setzen, Nachricht schreiben, „Commit to main“. Das Häkchen setzt du bei den Dateien, die in den Commit sollen. Die kurze Nachricht schreibst du in das Feld „Summary“. `main` ist der Name des Hauptstrangs deiner Versionsgeschichte.
 
-> Häkchen setzen, Nachricht schreiben, Commit to main.
+„Push origin“ oben rechts lädt deine Commits auf GitHub. `origin` ist der übliche Name, unter dem Git in deinem Ordner das Repository auf GitHub führt.
 
-So machst du einen Commit. Du setzt bei den Dateien, die in den Commit sollen, ein Häkchen. In das Feld Summary schreibst du eine kurze Nachricht. Dann klickst du Commit to main. `main` ist der Name des Hauptstrangs deiner Versionsgeschichte.
-
-> Push origin oben rechts lädt deine Commits auf GitHub.
-
-`origin` ist der übliche Name, unter dem Git in deinem Ordner das Repository auf GitHub führt. Push origin lädt also deine Commits in dieses Repository.
-
-> Unter History stehen alle Commits. Ein Klick zeigt die Änderungen.
-
-Unter History stehen alle Commits mit Nachricht und Zeitpunkt, auch die, die Claude im Terminal gemacht hat. Ein Klick auf einen Commit zeigt die Änderungen, die er enthält. In der History liest du nach, was in deinem Projekt wann geschehen ist. Deshalb lohnt eine Nachricht, die sagt, was sich geändert hat. Eine Nachricht wie „Filter nach Wochentagen ergänzt“ verstehst du auch nach drei Wochen noch.
+Unter „History“ stehen alle Commits. Ein Klick zeigt die Änderungen. Dort stehen auch die Commits, die Claude im Terminal gemacht hat, jeweils mit Nachricht und Zeitpunkt. Deshalb lohnt eine Nachricht, die sagt, was sich geändert hat.
 
 ### Stände abgleichen und Konflikte lösen
 
 [Zur Folie „Abgleichen“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h43dbed36a0029f98_0_230)
 
-Sobald dein Repository auf GitHub liegt, kann sich dort etwas ändern, während dein Ordner auf dem alten Stand bleibt. Hier lernst du, beide Stände abzugleichen und mit einem Konflikt umzugehen.
+Hier lernst du, den Stand auf GitHub mit deinem Ordner abzugleichen und mit einem Konflikt umzugehen. Sobald dein Repository auf GitHub liegt, kann sich dort etwas ändern, während dein Ordner auf dem alten Stand bleibt.
 
-> Fetch origin fragt GitHub, ob es neue Commits gibt.
+„Fetch origin“ fragt GitHub, ob es neue Commits gibt. Ein *Fetch* ändert an deinen Dateien nichts. Hast du am Vorabend zu Hause an der Übersicht gearbeitet, zeigt dir „Fetch origin“ am Morgen im Büro, dass auf GitHub neue Commits liegen.
 
-Fetch heißt, bei GitHub nachzufragen, ob es neue Commits gibt. An deinen Dateien ändert Fetch dabei nichts.[^k7-3] Hast du am Vorabend zu Hause an der Übersicht gearbeitet, zeigt dir Fetch origin am Morgen im Büro, dass auf GitHub neue Commits liegen.
-
-> Gibt es welche, holt Pull origin sie in deinen Ordner.
-
-Erst Pull origin verändert deinen Ordner. Fetch und, wenn es neue Commits gibt, Pull vor dem Weiterarbeiten verhindern, dass du auf einem veralteten Stand aufbaust.
+Gibt es welche, holt „Pull origin“ sie in deinen Ordner. Machst du vor dem Weiterarbeiten einen Fetch und, wenn es neue Commits gibt, einen Pull, arbeitest du auf dem aktuellen Stand weiter.
 
 So spielst du das einmal nach:
 
-1. Öffne dein Repository auf github.com, bearbeite dort README.md und halte die Änderung mit einem Commit fest.
-2. Klick in GitHub Desktop auf Fetch origin.
-3. Klick auf Pull origin.
-4. Öffne README.md in deinem Ordner und prüfe, ob die Änderung angekommen ist.
+1. Öffne dein Repository auf github.com, bearbeite dort `README.md` und halt die Änderung mit einem Commit fest.
+2. Klick in GitHub Desktop auf „Fetch origin“.
+3. Klick auf „Pull origin“.
+4. Öffne `README.md` in deinem Ordner und prüf, ob die Änderung angekommen ist.
 
 Ein Konflikt entsteht, wenn zwei Änderungen sich nicht von selbst zusammenführen lassen.
 
-> Änderungen an verschiedenen Zeilen führt Git selbst zusammen.
+Änderungen an verschiedenen Zeilen führt Git selbst zusammen. Ändert deine Kollegin auf GitHub die Überschrift der Übersicht und du in deinem Ordner die Farbe einer Schichtart, liegen die Änderungen in verschiedenen Zeilen. Das gilt auch für Änderungen an verschiedenen Dateien.
 
-Ändert deine Kollegin auf GitHub die Überschrift der Übersicht und du in deinem Ordner die Farbe einer Schichtart, liegen die Änderungen in verschiedenen Zeilen. Git führt sie zusammen, ohne dich zu fragen. Das gilt auch für Änderungen an verschiedenen Dateien.
-
-> Ändern zwei Personen dieselbe Zeile, entscheidest du, welche Fassung bleibt, oder lässt Claude zusammenführen.
-
-Ändert deine Kollegin die Überschrift der Übersicht und du dieselbe Zeile anders, führt Git die beiden Fassungen nicht selbst zusammen. Dann entscheidest du. Meldet Git einen Konflikt, hilft dieser Prompt:
+Ändern zwei Personen dieselbe Zeile, entscheidest du, welche Fassung bleibt, oder lässt Claude zusammenführen. Ändert deine Kollegin die Überschrift der Übersicht und du dieselbe Zeile anders, meldet Git einen Konflikt. Dann hilft dieser Prompt:
 
 ```
 Git meldet einen Konflikt. Zeig mir für jede betroffene Stelle beide Fassungen nebeneinander und erklär mir in einfachen Worten, worin sie sich unterscheiden. Schlag mir eine zusammengeführte Fassung vor und warte auf meine Freigabe, bevor du etwas änderst oder committest.
 ```
 
-> Das passiert vor allem, wenn mehrere an einem Repository arbeiten.
-
-Wer allein an einem Rechner arbeitet, begegnet einem Konflikt selten.
+Das passiert vor allem, wenn mehrere an einem Repository arbeiten.
 
 ### Aufgaben als Issues festhalten
 
 [Zur Folie „Issues“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h43dbed36a0029f98_0_308)
 
-Hier lernst du, offene Aufgaben so festzuhalten, dass du und andere mit Zugriff auf das Repository neben dem Code sehen, was offen ist und was dazu besprochen wurde.
+Hier lernst du, offene Aufgaben so festzuhalten, dass alle mit Zugriff auf das Repository neben dem Code sehen, was offen ist und was dazu besprochen wurde.
 
-> Ein Issue ist eine Aufgabe im Repository, mit Beschreibung, Checkliste und Kommentaren.
-
-Für die Dienstplan-Übersicht wäre ein Issue etwa „Feiertage in der Übersicht markieren“. Die Checkliste enthält dann drei Punkte, Feiertagsliste anlegen, Feiertage farbig hervorheben und Ansicht prüfen. In den Kommentaren hältst du fest, was dazu besprochen wurde.
+Ein **Issue** ist eine Aufgabe im Repository, mit Beschreibung, Checkliste und Kommentaren. Für die Dienstplan-Übersicht wäre ein Issue etwa „Feiertage in der Übersicht markieren“. Die Checkliste enthält dann die Punkte Feiertagsliste anlegen, Feiertage farbig hervorheben und Ansicht prüfen.
 
 1. Lass Claude mit dem Prompt Vorschläge für Issues aus deinem Journal formulieren.
-2. Öffne dein Repository auf github.com, wähle den Reiter Issues und klicke New issue.
-3. Trag den Titel ein und füge die Beschreibung mit der Checkliste in das Textfeld ein. Ein Punkt der Checkliste beginnt mit `- [ ]` und wird auf GitHub zu einem Kästchen, das du abhaken kannst.
-4. Klick auf Submit new issue.
+2. Öffne dein Repository auf github.com, wähl den Reiter „Issues“ und klick „New issue“.
+3. Trag den Titel ein und füg die Beschreibung mit der Checkliste in das Textfeld ein. Ein Punkt der Checkliste beginnt mit `- [ ]` und wird auf GitHub zu einem Kästchen, das du abhaken kannst.
+4. Klick auf „Submit new issue“.
 
 ```
 Lies knowledge/journal.md und sammle die offenen Punkte. Formuliere für jeden einen Vorschlag für ein GitHub Issue mit kurzem Titel, einer Beschreibung in zwei bis drei Sätzen und einer Checkliste im Format - [ ]. Lass Namen und echte Daten weg. Die Issues lege ich selbst auf github.com an.
 ```
 
-Auch in einem privaten Repository gehören in ein Issue keine Namen und keine echten Daten, denn es liegt wie der Code auf den Servern von GitHub.
+Ein Issue liegt wie der Code auf den Servern von GitHub, auch in einem privaten Repository. Namen und echte Daten bleiben deshalb draußen.
 
 ### Quellen und Weiterführendes
 
 Die Links geben den Stand vom November 2026 wieder.
 
-- Blischak, John D., Emily R. Davenport und Greg Wilson (2016): A quick introduction to version control with Git and GitHub. PLoS Computational Biology 12(1), e1004668. https://doi.org/10.1371/journal.pcbi.1004668. Ein Überblicksartikel.
+- Blischak, John D., Emily R. Davenport und Greg Wilson (2016): A quick introduction to version control with Git and GitHub. https://doi.org/10.1371/journal.pcbi.1004668
 - Chacon, Scott und Ben Straub (2014): Pro Git. https://git-scm.com/book
-- openHPI: Let’s Git. Versionsverwaltung und OpenSource. https://open.hpi.de/courses/git2020. Ein niederschwelliger Onlinekurs für den Einstieg.
-- W3Schools: Git and GitHub Introduction. https://www.w3schools.com/git/git_intro.asp?remote=github. Ein Tutorial zum Nachklicken.
-- Amigoscode (2021): Git and GitHub Tutorial For Beginners. Full Course. https://www.youtube.com/watch?v=3fUbBnN_H2c. Eine Einführung auf YouTube, die sich an Programmiererinnen und Programmierer richtet.
+- openHPI (o. J.): Let’s Git. Versionsverwaltung und OpenSource. https://open.hpi.de/courses/git2020
+- W3Schools (o. J.): Git and GitHub Introduction. https://www.w3schools.com/git/git_intro.asp?remote=github
+- Amigoscode (2021): Git and GitHub Tutorial For Beginners. Full Course. https://www.youtube.com/watch?v=3fUbBnN_H2c
 
 ## 8. Mit echten Daten arbeiten
 
-Nach diesem Kapitel kannst du einen Prototyp mit echten Daten testen, ohne dass Claude Code diese Daten zu sehen bekommt. Du trennst dafür einen Entwicklungsordner von einem Produktivordner und startest die Anwendung über einen lokalen Webserver. Eine Regel in der CLAUDE.md sagt Claude, wo es nicht zugreift. Auffälligkeiten aus dem Test gibst du in Worten an Claude zurück, und die Runde wiederholt sich, bis die Anwendung mit den echten Daten so arbeitet, wie sie soll.
+Nach diesem Kapitel kannst du einen Prototyp mit echten Daten testen und hältst diese Daten dabei aus dem Context Window von Claude Code heraus, so weit es lokal möglich ist. Du trennst dafür einen Entwicklungsordner von einem Produktivordner, startest die Anwendung über einen lokalen Webserver und hältst eine Regel für echte Daten in der `CLAUDE.md` fest. Auffälligkeiten aus dem Test gibst du in Worten an Claude zurück, und die Runde wiederholt sich, bis die Anwendung mit den echten Daten so arbeitet, wie sie soll.
 
 ### Entwicklung und Produktivsystem
 
@@ -256,69 +222,41 @@ Ein Produktivsystem ist die Fassung einer Anwendung, mit der echte Arbeit läuft
 
 #### Umwege zu den echten Daten
 
-> Ein Hook oder eine Regel schützt nicht zu 100 %.
+Ein Hook oder eine Regel schützt nicht zu 100 %. Auf zwei Umwegen kann Claude Code trotzdem an echte Daten kommen.
 
-Die Folie nennt das Problem und zwei Umwege, auf denen Claude Code trotzdem an echte Daten kommen kann.
+Claude schreibt ein Python-Skript, das Dateien außerhalb des Arbeitsordners liest. Der Hook prüft in diesem Fall nur den Aufruf des Skripts. Welche Dateien das Skript danach öffnet, prüft er nicht.
 
-> Claude schreibt ein Python-Skript, das Dateien außerhalb des Arbeitsordners liest.
-
-Der Hook prüft in diesem Fall nur den Aufruf des Skripts. Welche Dateien das Skript danach öffnet, prüft er nicht.
-
-> Claude ruft localhost auf, während der Prototyp mit den echten Daten läuft.
-
-Localhost ist die Adresse deines eigenen Rechners. Läuft dort die Dienstplan-Übersicht mit der echten Liste, kann ein Aufruf dieser Adresse die echten Daten zurückgeben.
+Claude ruft *localhost* auf, während der Prototyp mit den echten Daten läuft. Localhost ist die Adresse deines eigenen Rechners. Läuft dort die Dienstplan-Übersicht mit der echten Liste, kann ein Aufruf dieser Adresse die echten Daten zurückgeben.
 
 #### Lösungen in drei Stufen
 
-> Minimum: Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen, Automatik-Modi abschalten (am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann).
+Minimum: Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen, Automatik-Modi abschalten (am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann). Die Regel in der `CLAUDE.md` sagt Claude, wo es nicht zugreift. Die Zugriffssperren in den Einstellungen setzen das technisch durch. Ohne Automatik-Modi fragt Claude vor heiklen Schritten nach. Eine neue Session beginnt allerdings im Modus Auto, und Lesebefehle im Terminal laufen in jedem Modus ohne Rückfrage. Verwaltete Einstellungen (*Managed Settings*) kann die IT deiner Hochschule zentral verteilen. Projekt- und Benutzereinstellungen können sie nicht überschreiben. Bei wenigen sicherheitsrelevanten Schlüsseln gilt der strengere Wert.[^k8-1]
 
-Das Minimum besteht aus drei Teilen. Die Regel in der CLAUDE.md sagt Claude, wo es nicht zugreift. Die Zugriffssperren in den Einstellungen setzen das technisch durch. Abgeschaltete Automatik-Modi wie Auto sorgen dafür, dass Claude vor heiklen Schritten fragt. Verwaltete Einstellungen (Managed Settings) kann die IT deiner Hochschule zentral verteilen. Sie lassen sich durch keine Projekt- oder Benutzereinstellung überschreiben.
+Besser: Echte Daten nur während des Tests einbinden (z. B. verschlüsseltes Laufwerk), danach aushängen und den Webserver beenden. Ein verschlüsseltes Laufwerk ist ein geschützter Speicherbereich, den du mit einem Passwort öffnest (einbindest) und danach wieder schließt (aushängst). Die echten Daten sind dann nur während des Tests erreichbar. Ein Umweg findet außerhalb des Tests nichts.
 
-> Besser: Echte Daten nur während des Tests einbinden (z. B. verschlüsseltes Laufwerk), danach aushängen und den Webserver beenden.
-
-Ein verschlüsseltes Laufwerk ist ein geschützter Speicherbereich, den du mit einem Passwort öffnest (einbindest) und danach wieder schließt (aushängst). Die echten Daten sind dann nur während des Tests erreichbar. Ein Umweg findet außerhalb des Tests nichts.
-
-> Sauber: Claude komplett einschließen, im Dev Container (Docker) oder in der Cloud. Dann existiert der Produktivordner für Claude gar nicht.
-
-Ein Dev Container ist eine abgeschottete Umgebung, die das Programm Docker auf deinem Rechner bereitstellt. Die Cloud meint eine Cloud-Session von Claude Code, in der der Agent in einer abgeschotteten Umgebung arbeitet. In beiden Fällen erreicht Claude Code nur, was in dieser Umgebung liegt.
+Sauber: Claude komplett einschließen, im Dev Container (Docker) oder in der Cloud. Dann existiert der Produktivordner für Claude gar nicht. Ein *Dev Container* ist eine abgeschottete Umgebung, die das Programm Docker auf deinem Rechner bereitstellt. Die Cloud meint eine Cloud-Session von Claude Code, in der der Agent in einer abgeschotteten Umgebung arbeitet.
 
 #### Grenzen
 
-> Unter Windows gibt es die eingebaute Sandbox nur über WSL2.
+Unter Windows gibt es die eingebaute Sandbox nur über WSL2. Eine Sandbox begrenzt die Datei- und Netzwerkzugriffe der Befehle, die Claude Code im Terminal ausführt. WSL2 ist das Windows-Subsystem für Linux. Unter macOS und Linux gibt es sie ebenfalls. Unter Windows ohne WSL2 führt Claude Code Befehle ohne Sandbox aus.
 
-WSL2 ist das Windows-Subsystem für Linux. Unter nativem Windows führt Claude Code Befehle ohne Sandbox aus.
+Was Claude einmal gelesen hat, ist an das LLM übertragen.
 
-> Was Claude einmal gelesen hat, ist an das LLM übertragen.
+Ruft der Prototyp selbst die API eines LLM auf, gehen die echten Daten dorthin, egal wie gut der Ordner gesperrt ist. Eine API ist eine Schnittstelle, über die ein Programm einen Dienst direkt anspricht. Die Sperre des Ordners richtet sich nur gegen Claude Code.
 
-Keine spätere Sperre holt es zurück.
-
-> Ruft der Prototyp selbst die API eines LLM auf, gehen die echten Daten dorthin, egal wie gut der Ordner gesperrt ist.
-
-Die Sperre des Ordners richtet sich gegen Claude Code. Schickt der Prototyp selbst Daten an einen Dienst, hält ihn diese Sperre nicht auf.
-
-> Fazit: Lokal gibt es keine hundertprozentige Sperre. Je sensibler die Daten, desto höher die Stufe. Claude Code in der Cloud ist eine Lösung.
-
-Für den Dienstplan mit Krankmeldungen heißt das, dass echte Daten den Entwicklungsordner nie betreten und an keinen Cloud-Dienst gehen, den deine Hochschule nicht freigegeben hat.
+Fazit: Lokal gibt es keine hundertprozentige Sperre. Je sensibler die Daten, desto höher die Stufe. Claude Code in der Cloud ist eine Lösung. Für den Dienstplan mit Krankmeldungen heißt das, dass echte Daten den Entwicklungsordner nie betreten und an keinen Cloud-Dienst gehen, den deine Hochschule nicht freigegeben hat.
 
 ### Fehler, die erst mit echten Daten auffielen
 
 [Zur Folie „Fehler, die erst mit echten Daten auffielen“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.prod_probe_slide)
 
-Beispieldaten erfindest du nach deiner Beschreibung der echten Daten, und diese Beschreibung weicht an manchen Stellen von der Wirklichkeit ab. Hier lernst du zwei Fehlerarten kennen, die erst im Test mit echten Daten sichtbar werden, und wie du sie zurückmeldest.
+Hier lernst du zwei Fehlerarten kennen, die erst im Test mit echten Daten sichtbar werden, und wie du sie zurückmeldest. Beispieldaten erfindest du nach deiner Beschreibung der echten Daten, und diese Beschreibung weicht an manchen Stellen von der Wirklichkeit ab.
 
-> Claude schrieb Inhalte ab und zu fest in die Seite, statt sie aus den Daten zu lesen. Mit den Beispieldaten fiel das nicht auf.
+Claude schrieb Inhalte ab und zu fest in die Seite, statt sie aus den Daten zu lesen. Mit den Beispieldaten fiel das nicht auf. Enthält die Beispielliste drei erfundene Personen, stehen in der Personenauswahl der Übersicht vielleicht genau diese drei Namen im Code. Mit der echten Liste fehlen dann alle anderen.
 
-Enthält die Beispielliste drei erfundene Personen, stehen in der Personenauswahl der Übersicht vielleicht genau diese drei Namen im Code. Mit den Beispieldaten sieht alles richtig aus. Mit der echten Liste fehlen alle anderen.
+Erfundene und echte Daten waren ab und zu unterschiedlich aufgebaut. Die Beispielliste hat etwa eine Zeile je Dienst und die echte eine Spalte je Tag.
 
-> Erfundene und echte Daten waren ab und zu unterschiedlich aufgebaut.
-
-Die Beispielliste hat etwa eine Zeile je Dienst und die echte eine Spalte je Tag. Oder das Datum steht einmal als 2026-12-02 und einmal als 02.12.
-
-> In beiden Fällen brauchte es nach dem Test mit echten Daten eine weitere Feedback-Runde im Entwicklungsordner.
-
-> Das Feedback an Claude beschreibt den Fehler in Worten, ohne echte Werte.
-
-Ohne echte Werte heißt ohne Namen, Zahlen oder Screenshots aus der echten Liste. „Die Personenauswahl zeigt nur die Personen aus den Beispieldaten, in der echten Liste stehen mehr“ reicht Claude, um den Fehler an den Beispieldaten nachzustellen und zu beheben.
+In beiden Fällen brauchte es nach dem Test mit echten Daten eine weitere Feedback-Runde im Entwicklungsordner. Das Feedback an Claude beschreibt den Fehler in Worten, ohne echte Werte. Ohne echte Werte heißt ohne Namen, Zahlen oder Screenshots aus der echten Liste. „Die Personenauswahl zeigt nur die Personen aus den Beispieldaten, in der echten Liste stehen mehr“ reicht Claude, um den Fehler an den Beispieldaten nachzustellen und zu beheben.
 
 Ein solcher Fehler zeigt meist auch eine Lücke in deinem aufgeschriebenen Wissen. Lass deshalb zusammen mit der Korrektur die Beschreibung der Daten in `data.md` und die Beispieldaten anpassen. Dann geht die nächste Runde vom richtigen Aufbau aus.
 
@@ -326,31 +264,21 @@ Ein solcher Fehler zeigt meist auch eine Lücke in deinem aufgeschriebenen Wisse
 
 [Zur Folie „Lokaler Webserver und start.bat“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.lws_slide)
 
-Deine Prototypen sind Webseiten, die du im Browser öffnest. Hier lernst du, wie ein lokaler Webserver sie ausliefert und wie du ihn mit einem Doppelklick startest und wieder beendest.
+Hier lernst du, wie ein lokaler Webserver deine Prototypen ausliefert und wie du ihn mit einem Doppelklick startest und wieder beendest. Deine Prototypen sind Webseiten, die du im Browser öffnest.
 
-> Ein Webserver ist ein Programm, das die Dateien eines Ordners an den Browser gibt. Für die Prototypen läuft er auf dem eigenen Rechner unter einer Adresse wie http://127.0.0.1:8100.
+Ein **Webserver** ist ein Programm, das die Dateien eines Ordners an den Browser gibt. Für die Prototypen läuft er auf dem eigenen Rechner unter einer Adresse wie http://127.0.0.1:8100. Die Dienstplan-Übersicht erscheint dann im Browser unter dieser Adresse.
 
-Die Dienstplan-Übersicht erscheint dann im Browser unter dieser Adresse.
+127.0.0.1 steht für den eigenen Rechner, die Zahl nach dem Doppelpunkt ist der Port. Über den Port unterscheidet der Rechner mehrere Programme.
 
-> 127.0.0.1 steht für den eigenen Rechner, die Zahl nach dem Doppelpunkt ist der Port. Über den Port unterscheidet der Rechner mehrere Programme.
+`start.bat` ist eine Textdatei mit Befehlen, die Windows nach einem Doppelklick ausführt. Sie startet den Webserver und öffnet die Seite im Browser. Wer ihr Fenster schließt, beendet den Server.
 
-In der Adresse http://127.0.0.1:8100 ist 8100 also der Port. Laufen zwei Webserver, braucht jeder seinen eigenen Port.
+Mit der Angabe `--bind 127.0.0.1` antwortet der Server nur dem eigenen Rechner. Ohne sie ist er an alle Netzwerkadressen des Rechners gebunden. Dann könnten andere Geräte im selben Netz die Seite abrufen.
 
-> start.bat ist eine Textdatei mit Befehlen, die Windows nach einem Doppelklick ausführt. Sie startet den Webserver und öffnet die Seite im Browser. Wer ihr Fenster schließt, beendet den Server.
-
-Du startest die Übersicht also mit einem Doppelklick auf `start.bat`. Solange ihr Fenster offen ist, läuft der Server.
-
-> Mit der Angabe --bind 127.0.0.1 antwortet der Server nur dem eigenen Rechner. Ohne sie ist er an alle Netzwerkadressen des Rechners gebunden.
-
-Ohne diese Angabe könnten andere Geräte im selben Netz die Seite abrufen.[^k7-4]
-
-> Windows startet einen zweiten Server auf einem belegten Port ohne Fehlermeldung, und welcher der beiden antwortet, ist nicht festgelegt. Deshalb hat jeder Ordner seinen eigenen Port, und es läuft immer nur ein Server.
-
-Startest du einen zweiten Server auf demselben Port, kann also der falsche Ordner antworten.[^k7-5]
+Windows startet einen zweiten Server auf einem belegten Port ohne Fehlermeldung, und welcher der beiden antwortet, ist nicht festgelegt. Deshalb hat jeder Ordner seinen eigenen Port, und es läuft immer nur ein Server.
 
 #### Die Startdatei
 
-Die Folie zeigt eine Startdatei mit dem festen Port 8100. In einem Test startete ein zweiter Server auf demselben Port ohne Fehlermeldung, und die Startdatei des Entwicklungsordners öffnete die Seite des Produktivordners. Deshalb steht hier eine geänderte Fassung, die getestet ist:
+Mit dem festen Port 8100 öffnete in einem Test die Startdatei des Entwicklungsordners die Seite des Produktivordners. Die folgende Fassung ist getestet und verwendet einen eigenen Port je Ordner. Sie startet den Webserver mit Python, das deshalb auf deinem Rechner installiert sein muss. Ist es das nicht, bittest du deine IT darum.
 
 ```
 @echo off
@@ -369,12 +297,11 @@ python -m http.server %PORT% --bind 127.0.0.1 --directory app
 ```
 
 - Der Port steht in `port.txt`, einer Datei mit nur einer Zahl, die Git nicht versioniert. So hat jeder Ordner seinen eigenen Port, etwa 8100 im Entwicklungsordner und 8101 im Produktivordner, und eine neue Fassung aus Git überschreibt ihn nicht. Fehlt die Datei, gilt 8151.
-- `title` zeigt Ordner und Port im Fenstertitel. `echo %CD%> app\ordner.txt` schreibt den Ordnerpfad in eine Datei, die die Seite anzeigt.
-- `--bind 127.0.0.1` sorgt dafür, dass nur dein eigener Rechner die Seite abrufen kann.
-- `--directory app` liefert nur den Ordner `app` aus. Ohne diese Angabe gibt der Server den ganzen Projektordner heraus, samt `data/` und CLAUDE.md.
+- `title` zeigt Ordner und Port im Fenstertitel. `echo %CD%> app\ordner.txt` schreibt den Ordnerpfad in eine Datei, die die Seite anzeigt. Dieser Pfad enthält meist deinen Windows-Benutzernamen.
+- `--directory app` liefert nur den Ordner `app` aus. Ohne diese Angabe gibt der Server den ganzen Projektordner heraus, samt `data/` und `CLAUDE.md`.
 - Weil der Browser vor dem Server startet, erscheint die Seite manchmal erst nach einem Neuladen.
 
-Das Risiko bleibt, dass zwei Ordner dieselbe Zahl in `port.txt` haben oder ein vergessener Server noch läuft. Dann zeigt die Seite ohne Warnung den falschen Ordner. Prüfe deshalb vor jedem Test Fenstertitel und Ordneranzeige, und lass immer nur einen Server laufen.
+Haben zwei Ordner dieselbe Zahl in `port.txt` oder läuft ein vergessener Server noch, zeigt die Seite ohne Warnung den falschen Ordner. Prüf deshalb vor jedem Test Fenstertitel und Ordneranzeige.
 
 ### Entwicklung und Produktiv trennen
 
@@ -382,25 +309,17 @@ Das Risiko bleibt, dass zwei Ordner dieselbe Zahl in `port.txt` haben oder ein v
 
 Hier richtest du die Trennung von Entwicklungsordner und Produktivordner ein.
 
-> Im Entwicklungsordner arbeitet Claude Code mit Beispieldaten. Der Produktivordner ist eine zweite Kopie der Anwendung für die echten Daten, und Claude Code öffnet ihn nie.
+Im Entwicklungsordner arbeitet Claude Code mit Beispieldaten. Der Produktivordner ist eine zweite Kopie der Anwendung für die echten Daten, und Claude Code öffnet ihn nie. Dort arbeitest nur du.
 
-Für die Dienstplan-Übersicht heißt das, dass im Entwicklungsordner nur die Liste mit erfundenen Namen liegt. Die echte Liste liegt im Produktivordner, und dort arbeitest nur du.
+Die Anwendung liegt in `app/`, die Daten in `data/`. Die Seite zeigt an, in welchem der beiden Ordner sie läuft. Weil beide Ordner gleich aufgebaut sind, erkennst du an dieser Anzeige, welche Fassung du vor dir hast.
 
-> Die Anwendung liegt in app/, die Daten in data/. Die Seite zeigt an, in welchem der beiden Ordner sie läuft.
+`data/` steht in `.gitignore`, bevor der Produktivordner entsteht. Git lässt den Ordner dann aus, und die Daten kommen nicht ins Repository.
 
-Beide Ordner sind gleich aufgebaut. An der Anzeige auf der Seite erkennst du, ob du gerade die Entwicklungsfassung oder die Produktivfassung vor dir hast.
+Der Produktivordner ist ein zweiter Klon des Repositorys, angelegt mit GitHub Desktop. Den Ordner `data/` legt man dort selbst an. Ein Klon ist eine Kopie des Repositorys, die mit demselben Repository auf GitHub verbunden ist. Leg den zweiten Klon unter einem anderen Ordnernamen und außerhalb deines Arbeitsordners an, weil echte Daten außerhalb des Arbeitsordners von Claude Code liegen.
 
-> data/ steht in .gitignore, bevor der Produktivordner entsteht. Git lässt den Ordner dann aus, und die Daten kommen nicht ins Repository.
+„Pull origin“ bringt eine neue Fassung der Anwendung in den Produktivordner und lässt die Daten unberührt. Commit und Push finden nur im Entwicklungsordner statt. Verbessert Claude dort die Übersicht, machst du Commit und Push und holst die neue Fassung im Produktivordner mit „Pull origin“.
 
-> Der Produktivordner ist ein zweiter Klon des Repositorys, angelegt mit GitHub Desktop. Den Ordner data/ legt man dort selbst an.
-
-Ein Klon ist eine Kopie des Repositorys, die mit demselben Repository auf GitHub verbunden ist. Den zweiten Klon legst du mit GitHub Desktop an. Darin legst du den Ordner `data/` selbst an.
-
-> „Pull origin“ bringt eine neue Fassung der Anwendung in den Produktivordner und lässt die Daten unberührt. Commit und Push finden nur im Entwicklungsordner statt.
-
-Verbessert Claude die Übersicht im Entwicklungsordner, machst du dort Commit und Push. Im Produktivordner holst du die neue Fassung dann mit Pull origin.
-
-Die Seite lädt ihre Daten über eine Dateiauswahl. Du klickst auf der Seite auf die Schaltfläche zur Dateiauswahl, wählst die Liste in `data/`, und der Browser liest sie auf deinem Rechner. Diesen Weg brauchst du, weil der Server nur `app/` ausliefert und `data/` deshalb nicht erreicht. Vermutlich liefert damit auch ein Aufruf von localhost keine echten Daten aus, weil sie nur in deinem Browserfenster geladen sind.
+Die Seite lädt ihre Daten über eine Dateiauswahl. Du klickst auf der Seite auf die Schaltfläche zur Dateiauswahl, wählst die Liste in `data/`, und der Browser liest sie auf deinem Rechner. Diesen Weg brauchst du, weil der Server nur `app/` ausliefert und `data/` deshalb nicht erreicht. Vermutlich liefert damit auch ein Aufruf von localhost keine echten Daten aus, weil sie nur in deinem Browserfenster geladen sind. Das gilt nur, solange keine echten Daten in `app/` liegen. Legt ein Skript sie dort als Datei ab, liefert der Server sie aus, und Git erfasst sie als Änderung. Im Produktivordner schreibt deshalb kein Skript echte Daten nach `app/`.
 
 Den Umbau des Entwicklungsordners übernimmt Claude mit diesem Prompt:
 
@@ -412,25 +331,20 @@ Danach prüfst du:
 
 - Aus der Versionierung genommen heißt, dass Git die Beispieldaten nicht mehr erfasst. Sie bleiben im Entwicklungsordner liegen.
 - Lies den Änderungsplan, bevor du zustimmst, vor allem, welche Dateien nach `app/` wandern.
-- Leg in Entwicklungs- und Produktivordner je eine `port.txt` mit einer eigenen Zahl an.
+- Schreibt `start.bat` den Ordnerpfad in eine Datei wie `app\ordner.txt`, steht auch diese Datei in `.gitignore`. Fehlt der Eintrag, kommt dein Pfad mit dem nächsten Commit auf GitHub, und im Produktivordner ist nach jedem Start eine versionierte Datei geändert. Bitte Claude dann, den Eintrag zu ergänzen.
+- Leg in Entwicklungs- und Produktivordner je eine `port.txt` mit einer eigenen Zahl an. Achte darauf, dass die Datei wirklich `port.txt` heißt. Blendet der Explorer Dateiendungen aus, entsteht leicht `port.txt.txt`, und die Startdatei nimmt dann ohne Meldung 8151.
 
 ### Regel für echte Daten in der CLAUDE.md
 
 [Zur Folie „Regel für echte Daten in der CLAUDE.md“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.regel_slide)
 
-Zur Trennung der Ordner kommt eine Regel in der CLAUDE.md. Hier lernst du, was sie Claude sagt und wo ihre Grenze liegt.
+Hier lernst du, was die Regel für echte Daten in der `CLAUDE.md` festhält und wo ihre Grenze liegt. Sie kommt zur Trennung der Ordner hinzu.
 
-> Die Regel steht in der CLAUDE.md des Entwicklungsordners. Sie sagt Claude Code, dass echte Daten außerhalb des Arbeitsordners liegen und dass es dort nicht zugreift.
+Die Regel steht in der CLAUDE.md des Entwicklungsordners. Sie sagt Claude Code, dass echte Daten außerhalb des Arbeitsordners liegen und dass es dort nicht zugreift. Die Regel nennt auch die Umwege ausdrücklich, Skripte und einen laufenden Webserver.
 
-Die Regel nennt auch die Umwege ausdrücklich. Claude greift weder über Skripte noch über einen laufenden Webserver auf die echten Daten zu.
+Der Platzhalter `<PFAD>` steht für den Ort des Produktivordners.
 
-> Der Platzhalter <PFAD> steht für den Ort des Produktivordners.
-
-An dieser Stelle steht in deiner Regel der Pfad zu deinem Produktivordner.
-
-> Eine Regel in der CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch.
-
-Die Regel steht als Anweisung im Context Window, eine Deny-Regel oder der Hook deines Startordners wirkt dagegen außerhalb des LLM. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen. Prompt und Regel gibst du zusammen ein.
+Eine Regel in der CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch. Die Regel steht als Anweisung im Context Window. Eine Deny-Regel, also ein Eintrag in den Einstellungen, der einen Zugriff sperrt, wirkt dagegen außerhalb des LLM. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen. Prompt und Regel gibst du zusammen ein.
 
 ```
 Bitte nimm die Regel unten in die CLAUDE.md dieses Projekts auf und passe sie an. Lies dafür nur die CLAUDE.md und die Projektdoku, keine Datendateien. Wo echte Daten liegen und an welche Adressen der Code Daten schicken darf, entnimm der Doku. Steht es dort nicht, frag mich, statt zu raten. Ergänze, welche echten Werte hier besonders heikel sind, und führe die Regel mit Bestehendem zusammen, ohne etwas zu doppeln. Zeig mir die Fassung, bevor du die Datei änderst. Probier nicht aus, ob die Regel oder eine technische Sperre hält, und sag mir, falls im Projekt keine technische Sperre (Hook, Einstellungen) eingerichtet ist.
@@ -445,24 +359,22 @@ Danach prüfst du:
 - Dass Claude nicht ausprobieren soll, ob die Sperre hält, ist Absicht. Ein solcher Test würde genau den Zugriff versuchen, den die Regel verhindern soll.
 - Die Adressen, an die Code Daten schicken darf, betreffen vor allem Prototypen, die selbst die API eines LLM aufrufen. Für eine Dienstplan-Übersicht, die nur im Browser läuft, bleibt die Liste leer.
 - Als heikle Werte nennst du für den Dienstplan etwa Namen, Krankmeldungen und Gründe für Abwesenheiten.
-- Meldet Claude, dass keine technische Sperre eingerichtet ist, holst du das mit Deny-Regeln oder einem Hook nach. Im abgesicherten Startordner sind beide schon vorhanden.
+- Meldet Claude, dass keine technische Sperre eingerichtet ist, holst du das mit Deny-Regeln oder einem Hook nach. Im abgesicherten Arbeitsordner sind beide schon vorhanden.
 
 ### Eine Testrunde mit echten Daten
 
 [Zur Folie „Eine Testrunde mit echten Daten“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.test_slide)
 
-Eine Testrunde läuft im Produktivordner, und Claude Code bleibt dabei außen vor. Nur das Feedback gibst du am Ende im Entwicklungsordner an Claude. Hier lernst du den Ablauf einer Runde.
+Hier lernst du den Ablauf einer Testrunde mit echten Daten. Sie läuft im Produktivordner, und Claude Code bleibt dabei außen vor.
 
-> Das Feedback geht im Entwicklungsordner an Claude. Die nächste Runde beginnt wieder mit dem Pull.
-
-Die Runde wiederholt sich, bis die Anwendung mit den echten Daten so arbeitet, wie sie soll. Kleine Runden mit wenigen Änderungen halten dabei den Überblick.
+Das Feedback geht im Entwicklungsordner an Claude. Die nächste Runde beginnt wieder mit dem Pull. Die Runde wiederholt sich, bis die Anwendung mit den echten Daten so arbeitet, wie sie soll. Mit kleinen Runden und wenigen Änderungen behältst du den Überblick.
 
 1. Hol im Produktivordner mit „Pull origin“ in GitHub Desktop die aktuelle Fassung.
 2. Arbeitest du mit einem verschlüsselten Laufwerk, häng es jetzt ein.
 3. Öffne die Anwendung mit einem Doppelklick auf `start.bat`.
 4. Prüf im Fenstertitel und auf der Seite, dass der Produktivordner antwortet.
-5. Lade die echten Daten über die Dateiauswahl und geh die Anwendung einmal ganz durch.
-6. Notiere Auffälligkeiten in Worten, ohne echte Werte.
+5. Lad die echten Daten über die Dateiauswahl und geh die Anwendung einmal ganz durch.
+6. Notier Auffälligkeiten in Worten, ohne echte Werte.
 7. Schließ das Fenster von `start.bat` und häng das verschlüsselte Laufwerk wieder aus.
 8. Gib das Feedback im Entwicklungsordner an Claude, etwa mit dem folgenden Prompt.
 
@@ -470,7 +382,7 @@ Die Runde wiederholt sich, bis die Anwendung mit den echten Daten so arbeitet, w
 Im Test mit echten Daten ist mir Folgendes aufgefallen, beschrieben ohne echte Werte: [hier deine Beschreibung]. Stell den Fehler mit den Beispieldaten nach und erklär mir die Ursache, bevor du etwas änderst. Weicht der Aufbau der Beispieldaten vom beschriebenen ab, schlag mir eine Ergänzung für data.md und die Beispieldaten vor.
 ```
 
-Schritt 7 ist wichtig. Lädt die Seite ihre Daten über den Server statt über die Dateiauswahl, ist ein laufender Server genau der Umweg über localhost. Ein beendeter Server liefert gar nichts mehr aus.
+Schritt 7 beendet den Server. Lädt die Seite ihre Daten über den Server statt über die Dateiauswahl, könnte ein Aufruf von localhost sie sonst abrufen, solange der Server läuft.
 
 ### Quellen und Weiterführendes
 
@@ -479,12 +391,6 @@ Die Links geben den Stand vom November 2026 wieder.
 - Microsoft (2025): Using SO_REUSEADDR and SO_EXCLUSIVEADDRUSE. https://learn.microsoft.com/en-us/windows/win32/winsock/using-so-reuseaddr-and-so-exclusiveaddruse
 - Python Software Foundation (2026): http.server. https://docs.python.org/3/library/http.server.html
 
-[^k7-1]: Chacon, Scott und Ben Straub (2014): Pro Git.
+[^k7-1]: Die Namen der Bereiche und Schaltflächen geben den Stand vom November 2026 wieder. Spätere Versionen von GitHub Desktop können sie anders benennen.
 
-[^k7-2]: Die Namen der Bereiche und Schaltflächen geben den Stand vom November 2026 wieder. Spätere Versionen von GitHub Desktop können sie anders benennen.
-
-[^k7-3]: Chacon, Scott und Ben Straub (2014): Pro Git.
-
-[^k7-4]: Python Software Foundation (2026): http.server.
-
-[^k7-5]: Microsoft (2025): Using SO_REUSEADDR and SO_EXCLUSIVEADDRUSE.
+[^k8-1]: Anthropic (2026): Settings files and precedence. Claude Code Docs. https://code.claude.com/docs/en/settings

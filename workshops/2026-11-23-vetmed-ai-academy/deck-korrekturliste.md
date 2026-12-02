@@ -56,6 +56,10 @@ Die Überschriften des Skriptums sind seit 2. Dezember 2026 maßgeblich, die Fol
 
 1. Die Empfehlung, nach der Schulung mit Claude Code in der Cloud zu arbeiten, steht im Skriptum im Abschnitt „Claude Code starten“ und auf keiner Folie.
 2. Knowledge Engineering steht im Titel der Materialien und kommt in der Tabelle „Agentic Engineering“ nicht als eigene Zeile vor. Ob es dort eine bekommt, entscheidet der Autor.
+3. Die Folie zur Vorlage Second Brain Vault sagt „für eine Person oder ein Team“. Die README der Vorlage (https://github.com/chpollin/second-brain-vault, gelesen am 2. Dezember 2026 über eine zusammenfassende Abfrage) beschreibt sie für eine Person und sagt, dass die Arbeit im Team nicht beschrieben ist.
+4. Die Tabelle „Agentic Engineering“ zeigt die Zeile „Projektdateien (.md)“. Das Skriptum sagt darunter „die Anweisungsdatei und die Wissensdokumente“.
+5. Die Folien nennen „Kimi K3“ und „Kimi K3.1 Pro“ sowie „GPT-6.1 Sol“ und „GPT-6.2 Sol“. Alle vier Namen stehen auf den Seiten der Anbieter als verschiedene Versionen, die Folien widersprechen sich hier also nicht. Dass Mistral Large 4 im Chatbot des Anbieters fehlt, ließ sich an den Seiten von Mistral nicht bestätigen.
+6. Die Adresse der Playlist auf der Folie „Wo du alles findest“ ist vollständig. Sie führt zur Playlist „Knowledge, Context and Agentic Engineering for Knowledge Work“.
 
 ## Voraussetzung für die Folienlinks
 
