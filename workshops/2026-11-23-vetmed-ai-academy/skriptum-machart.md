@@ -17,11 +17,11 @@ Das durchgehende Beispiel ist eine Mitarbeiterin der Verwaltung, die den Dienstp
 
 ## Aufbau
 
-Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, keine Woche und keine einzelne Hochschule. Der Text verweist nicht auf andere Abschnitte. Sätze wie „das kennst du aus dem Abschnitt …“ oder „mehr dazu im Abschnitt …“ entfallen, ebenso „Tag 1“ oder „gestern“. Die Orientierung gibt ein kompaktes Inhaltsverzeichnis am Anfang des Skriptums. Eine Ausnahme gilt nur, wo ein Schritt ohne einen früheren nicht ausführbar ist. Dann nennt der Satz die Voraussetzung selbst („Dafür brauchst du ein Repository bei GitHub“). Was nur im Kurs galt, entfällt. Dass es eine Schulung gab, sagt der Text nur dort, wo es eine Empfehlung begründet, etwa im Abschnitt „Claude Code starten“.
+Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, keine Woche und keine einzelne Hochschule. Der Text verweist nicht auf andere Abschnitte. Sätze wie „das kennst du aus dem Abschnitt …“ oder „mehr dazu im Abschnitt …“ entfallen, ebenso „Tag 1“ oder „gestern“. Die Orientierung gibt ein kompaktes Inhaltsverzeichnis am Anfang des Skriptums. Eine Ausnahme gilt nur, wo ein Schritt ohne einen früheren nicht ausführbar ist. Dann nennt der Satz die Voraussetzung selbst („Dafür brauchst du ein Repository bei GitHub“). Was nur im Kurs galt, entfällt. Dass es eine Schulung gab, sagt der Text nur dort, wo es eine Empfehlung begründet, etwa im Abschnitt „Claude Code starten“. Die Fassung für die AI Academy 2026 heißt im Titel und im ersten Absatz des Einstiegs „AI Academy 2026“ (Entscheidung des Autors vom 2. Dezember 2026). Eine Fassung für eine andere Veranstaltung ändert nur diese beiden Stellen.
 
 Jedes Kapitel beginnt mit `## <Kapiteltitel>` und einem kurzen Absatz dazu, was die Leserin danach kann.
 
-Jede Folie bekommt genau einen Abschnitt `### <Titel>`. Der Titel steht in der Titelliste unten. Direkt darunter steht die Linkzeile in dieser Form:
+Jede Folie bekommt genau einen Abschnitt `### <Titel>`. Der Titel steht in der Titelliste unten. Direkt darunter steht in der Markdown-Datei die Linkzeile in dieser Form. Der Bau des Dokuments setzt sie als kleines „Folie ↗“ hinter den Titel des Abschnitts, eine eigene Zeile bekommt sie im Dokument nicht:
 
 `[Zur Folie „<Folientitel>“](<Link aus der bestehenden Datei>)`
 
@@ -30,9 +30,9 @@ Zwischenüberschriften `####` sind nur in langen Abschnitten erlaubt.
 ## Ein Abschnitt
 
 1. Ein bis zwei Sätze, was die Leserin hier lernt.
-2. Jeder definierende oder zentrale Satz der Folie steht wörtlich als Blockzitat (`> …`). Darunter folgt die Erklärung in kurzen Sätzen und ein Beispiel.
+2. Jeder definierende oder zentrale Satz der Folie steht wörtlich im Fließtext, als gewöhnlicher Satz ohne Kasten und ohne Anführungszeichen. Die Erklärung und ein Beispiel schließen direkt an. Ein Satz, der nur umschreibt, was der Foliensatz schon sagt, entfällt. Listen der Folie stehen als gewöhnliche Liste. Blockzitate (`> …`) gibt es im Skriptum nicht mehr (Entscheidung des Autors vom 2. Dezember 2026, damit der Text kompakter und direkter wird).
 3. Tabellen der Folie bleiben als Tabelle stehen und werden danach Zeile für Zeile erklärt. Wörter, die nur Spaltenüberschrift sind („Baustein“), tauchen im Fließtext nicht auf.
-4. Hands-ons bleiben nummerierte Schritte, Prompts stehen im Wortlaut in Codeblöcken, danach kommt, was zu prüfen ist.
+4. Hands-ons bleiben nummerierte Schritte, Prompts stehen im Wortlaut in Codeblöcken, danach kommt, was zu prüfen ist. Codeblöcke sind die einzigen Kästen des Textes.
 5. Der Abschnitt endet mit seiner letzten sachlichen Aussage.
 
 ## Begriffe
@@ -59,7 +59,17 @@ Eine Quelle wird nur für das zitiert, was im gelesenen Text steht. Eine Aussage
 
 ## Stil
 
-Es gelten die Regeln des Skills `writing-style`. Kein Gedankenstrich und kein Doppelpunkt als Satzverbinder, kein Semikolon im Fließtext, kein Mittelpunkt als Trenner, keine Zuspitzung durch Verneinung, kein „tragen“ im übertragenen Sinn, kein Fettdruck außer in ausdrücklich genannten Fällen.
+Es gelten die Regeln des Skills `writing-style`. Kein Gedankenstrich und kein Doppelpunkt als Satzverbinder, kein Semikolon im Fließtext, kein Mittelpunkt als Trenner, keine Zuspitzung durch Verneinung, kein „tragen“ im übertragenen Sinn. Fett und kursiv folgen dem Abschnitt „Auszeichnung“.
+
+## Auszeichnung
+
+Der Autor hat am 2. Dezember 2026 festgelegt, was fett und was kursiv steht.
+
+- Fett steht ein Kernbegriff genau einmal im ganzen Skriptum, in dem Satz, der ihn definiert (`Ein **Hook** ist ein kleines Programm …`). Kernbegriffe sind die Begriffe des Glossars. An allen anderen Stellen steht der Begriff ohne Auszeichnung.
+- Fett darf außerdem eine einzelne kompakte Aussage stehen, die die Leserin behalten soll, höchstens eine je Abschnitt und nie ein ganzer Absatz. Die meisten Abschnitte haben keine. Die Empfehlung im Abschnitt „Claude Code starten“ bleibt fett.
+- Kursiv steht ein englischer Fachbegriff, der kein Kernbegriff ist, beim ersten Auftreten in jedem Kapitel (`*Tool Call*`, `*Next Token Prediction*`, `*Knowledge Cut-Off*`). Danach steht er ohne Auszeichnung. Eingebürgerte Wörter wie Prompt, Chat, Browser, App, Link und Server bleiben ohne Auszeichnung, ebenso Produktnamen, Dateinamen und Befehle.
+- In Überschriften, Tabellen, Codeblöcken, Linkzeilen, Fußnoten und Quellenlisten gibt es weder Fett noch Kursiv. Im Glossar steht der Begriff als Überschrift und bekommt keine weitere Auszeichnung.
+- Es bleibt bei wenig Auszeichnung. Im Zweifel steht ein Wort ohne.
 
 ## Kursfassungen für Studierende
 
@@ -232,7 +242,7 @@ Der Abschnitt nennt zuerst, was Claude Code ist und worin es sich von einem Chat
 
 Es folgen drei Gründe (nichts installieren, läuft weiter, die Grenze ist eingebaut), die Schritte zum Start einer Cloud-Session (Browser claude.ai/code, in der Desktop App im Bereich Code die erste Einstellung unter dem Eingabefeld und dort eine Umgebung unter „Cloud“, Repository statt Ordner wählen und beim ersten Mal das GitHub-Konto verbinden, Aufgabe abschicken, zwischendurch im Browser, in der App oder am Telefon nachsehen, am Ende die Änderungen ansehen und zustimmen) und zwei Einschränkungen (eine Cloud-Session braucht ein Repository bei GitHub, bis dahin lokal arbeiten, und ins Repository kommen nur Beispieldaten). Quellen sind die Seiten „Use Claude Code in the cloud“, „Use Claude Code Desktop“ und „Get started with Claude Code in the cloud“ der Dokumentation, Stand Dezember 2026. Die Schnellstart-Seite ist am 2. Dezember 2026 im Volltext gelesen, auf ihr beruhen die Schritte zum Verbinden von GitHub.
 
-Dann kommt der lokale Teil mit dem Governance-Beispiel. Die Folie zur AI Governance unterscheidet beim Zugriff drei Stufen, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner. Claude Code in VS Code erreicht ohne weitere Einstellungen auch Dateien außerhalb des geöffneten Ordners und liegt damit auf der Stufe „weitreichend“, für die die Folie sagt: Schon Lesen ist sensibel, Zugriff reduzieren, keine pauschale Freigabe. Beispiel: Claude öffnet auf der Suche nach Daten eine Datei im Nachbarordner mit Krankenständen, ändert nichts, und doch ist der Inhalt an den Anbieter des LLM gegangen. Deshalb zuerst den Arbeitsordner technisch begrenzen, dann die erste Aufgabe stellen. Danach folgen Terminal, die drei Befehle, VS Code und die Extension mit den Sätzen der Folie als Blockzitat.
+Dann kommt der lokale Teil mit dem Governance-Beispiel. Die Folie zur AI Governance unterscheidet beim Zugriff drei Stufen, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner. Claude Code in VS Code erreicht ohne weitere Einstellungen auch Dateien außerhalb des geöffneten Ordners und liegt damit auf der Stufe „weitreichend“, für die die Folie sagt: Schon Lesen ist sensibel, Zugriff reduzieren, keine pauschale Freigabe. Beispiel: Claude öffnet auf der Suche nach Daten eine Datei im Nachbarordner mit Krankenständen, ändert nichts, und doch ist der Inhalt an den Anbieter des LLM gegangen. Deshalb zuerst den Arbeitsordner technisch begrenzen, dann die erste Aufgabe stellen. Danach folgen Terminal, die drei Befehle, VS Code und die Extension mit den Sätzen der Folie wörtlich im Fließtext.
 
 Der Abschnitt „Desktop App und Cloud im Vergleich“ ist danach kurz und wiederholt die Empfehlung nicht.
 

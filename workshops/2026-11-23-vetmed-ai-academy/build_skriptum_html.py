@@ -20,16 +20,18 @@ import sys
 import markdown
 
 INK, SOFT, LINK, ACCENT, BAND, LINE = "#1e2749", "#576078", "#5b3a78", "#8a4fa3", "#f6f4ec", "#dedce4"
-TEXT = f"font-family:Instrument Sans;font-size:11pt;color:{INK};line-height:1.5"
+TEXT = f"font-family:Instrument Sans;font-size:11pt;color:{INK};line-height:1.35"
 DISPLAY = "font-family:Sora"
 MONO = "font-family:Consolas"
 STYLES = {
     "h1": f"{DISPLAY};font-size:26pt;font-weight:700;color:{INK};margin-top:0;margin-bottom:14pt",
     "h2": f"{DISPLAY};font-size:20pt;font-weight:600;color:{LINK};margin-top:0;margin-bottom:8pt;page-break-before:always",
-    "h3": f"{DISPLAY};font-size:14pt;font-weight:600;color:{INK};margin-top:20pt;margin-bottom:4pt",
-    "h4": f"{DISPLAY};font-size:11.5pt;font-weight:600;color:{SOFT};margin-top:14pt;margin-bottom:2pt",
+    "h3": f"{DISPLAY};font-size:14pt;font-weight:600;color:{INK};margin-top:20pt;margin-bottom:6pt;page-break-after:avoid",
+    "h4": f"{DISPLAY};font-size:11.5pt;font-weight:600;color:{SOFT};margin-top:14pt;margin-bottom:3pt;page-break-after:avoid",
+    "ul": "margin-top:0;margin-bottom:7pt",
+    "ol": "margin-top:0;margin-bottom:7pt",
     "p": f"{TEXT};margin-top:0;margin-bottom:7pt",
-    "li": f"{TEXT};margin-bottom:3pt",
+    "li": f"{TEXT};margin-top:0;margin-bottom:3pt",
     "a": f"color:{LINK}",
     "code": f"{MONO};font-size:10pt;background-color:{BAND}",
     "th": f"{TEXT};font-size:9.5pt;font-weight:600;color:#ffffff;background-color:{INK};border:1pt solid {INK};padding:4pt 6pt;text-align:left",
@@ -58,14 +60,22 @@ for path in files:
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     lines, in_code = [], False
-    for line in text.strip().split("\n"):
+    source = text.strip().split("\n")
+    for number, line in enumerate(source):
+        if re.match(r"\[Zur Folie[^\]]*\]\([^)]+\)$", line) and not in_code:
+            continue
         lines.append(line)
         if line.startswith("```"):
             in_code = not in_code
         match = re.match(r"#{2,4} (.+)$", line)
-        if match and not in_code and match.group(1) in unused:
-            unused.discard(match.group(1))
-            lines += ["", placeholders[match.group(1)]]
+        if match and not in_code:
+            following = next((s for s in source[number + 1:number + 3] if s.strip()), "")
+            slide = re.match(r"\[Zur Folie[^\]]*\]\(([^)]+)\)$", following)
+            if slide:
+                lines[-1] = line + f" [[FOLIE:{slide.group(1)}]]"
+            if match.group(1) in unused:
+                unused.discard(match.group(1))
+                lines += ["", placeholders[match.group(1)]]
     text = "\n".join(lines)
     words += len(text.split())
     html = markdown.markdown(text, extensions=["tables", "fenced_code", "footnotes", "sane_lists"])
@@ -88,6 +98,7 @@ for line in "\n".join(texts).split("\n"):
         in_code = not in_code
     if in_code:
         continue
+    line = re.sub(r" \[\[FOLIE:[^\]]+\]\]$", "", line)
     if line.startswith("## ") and line[3:] != "Einstieg":
         chapters.append([line[3:], []])
     elif line.startswith("### ") and chapters and chapters[-1][0] != "Glossar" and line[4:] != "Quellen und Weiterführendes":
@@ -113,10 +124,18 @@ html = re.sub(
     html,
     flags=re.S,
 )
-html = re.sub(r"<p>(<a [^>]*>Zur Folie[^<]*</a>)</p>", rf'<p style="{TEXT};font-size:9pt;color:{SOFT};margin:0 0 8pt 0">\1</p>', html)
+html = re.sub(
+    r" ?\[\[FOLIE:([^\]]+)\]\]",
+    rf'&nbsp;&nbsp;<a href="\1" style="font-family:Instrument Sans;font-size:9pt;font-weight:400;color:{SOFT};text-decoration:none">Folie ↗</a>',
+    html,
+)
+# Text directly below a box keeps a distance from it.
+html = re.sub(r"(</table>\s*<(?:p|ul|ol))(?![^>]*style=)", r'\1 data-after-box="1"', html)
 html = html.replace("<table>", '<table style="border-collapse:collapse;width:100%">')
 for tag, style in STYLES.items():
     html = re.sub(rf"<{tag}(?=[ >])(?![^>]*\bstyle=)(?![^>]*data-box)", f'<{tag} style="{style}"', html)
+html = re.sub(r'(style="[^"]*?)margin-top:0([^"]*") data-after-box="1"', r"\1margin-top:7pt\2", html)
+html = html.replace(' data-after-box="1"', "")
 # The first chapter heading follows the title on the same page.
 html = html.replace(";page-break-before:always", "", 1)
 

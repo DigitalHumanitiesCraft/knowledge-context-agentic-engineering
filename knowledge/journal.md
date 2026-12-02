@@ -59,7 +59,7 @@ This journal is the curated retrospective provenance index of the project. Curre
   - Two samples were put to him on 2 December and are unanswered: chapter 3, section „Was es heißt, dass ein LLM ‚versteht‘“, and chapter 5, section „Was technisch gilt und was nur geschrieben steht“.
   - The questions in `skriptum-platzhalter.json`, which the build shows as yellow boxes below their headings.
   - A paragraph on how the Skriptum came about, to replace the removed note on the working version. It was proposed on 2 December and not adopted, so it is not in the text.
-  - Removal candidates, each needing his word: the superseded drafts `skriptum-entwurf.md` and `skriptum-hochschulen-*.md` (replaced by the version by topic), and in his Drive the four documents from the builds of 2 December, among them „AI Academy 2026 Skriptum“, which the text in his own document replaces, and the outline drafts that lie in the root folder.
+  - Removal candidates, each needing his word: the superseded drafts `skriptum-entwurf.md` and `skriptum-hochschulen-*.md` (replaced by the version by topic), and in his Drive the four documents from the builds of 2 December, among them „AI Academy 2026 Skriptum“, which the text in his own document replaces. On his instruction to clean up they were moved on 2 December into one Drive folder whose name marks it for deletion, because the connector cannot trash files. Deleting that folder is his step. The outline drafts still lie in the root folder.
   - The tag of the taught state `2026-11-23-vetmed-ai-academy`, which joins RD-016. The folder stays in the tree while the Skriptum is written in it.
   - Whether the Skriptum becomes a registered `lecture_notes` surface of the instance, and with which sharing of the Google Doc.
 - Skriptum of the AI Academy, next steps for the session that continues it (handed over 2026-12-02). Start from `lecture-notes.md` in the workshop folder, then `skriptum-machart.md`, whose rules bind every change to the text.
@@ -70,6 +70,14 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The course versions for students described at the end of `skriptum-machart.md` follow later.
 
 ## Entries
+
+### 2026-12-02 Skriptum of the AI Academy handed to the VetMedUni
+
+- Trigger: the author sent his mail to the VetMedUni with the links to his Google Doc „AI Academy 2026“ and to the deck of the week, and asked for everything to be cleaned up.
+- Decided by the author on the same evening: sentences of the slides stand verbatim in running text and no longer in quote boxes, boxes remain for prompts and code, core terms of the glossary are bold once in their defining sentence, English technical terms are italic at first use per chapter, the slide link sits behind the section title, and the line spacing is tighter.
+- Changed: `skriptum-machart.md` (sections Ein Abschnitt and Auszeichnung), `build_skriptum_html.py` (slide link merged into the heading, list and box spacing, headings kept with their text), `lecture-notes.md`, and the new files `skriptum-pruefbefunde-2026-12-02.md` and `skriptum-auftrag-ueberarbeitung.md`.
+- Evidence: the build runs on the committed chapter files without unstyled tags and sets the slide mark at every section that has a link line; `python scripts/build_glossary.py --check` passes.
+- Open at this commit: the rework of the eight chapter files after the brief is running and is not part of it, so the Doc still shows the version with quote boxes.
 
 ### 2026-12-02 corrected | The Skriptum stands in the author's own Google Doc
 
