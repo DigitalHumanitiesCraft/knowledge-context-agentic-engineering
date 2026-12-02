@@ -1,0 +1,239 @@
+---
+title: "Machart des Skriptums Agentic Engineering für Hochschulen"
+created: 2026-12-02
+language: de
+status: draft
+---
+
+# Machart des Skriptums
+
+Dieses Blatt legt fest, wie das Skriptum geschrieben ist. Es gilt für jede Fassung, auch für spätere Kursfassungen an anderen Hochschulen. Es ersetzt die Regeln 1 bis 4 des Begriffsblatts.
+
+## Leserin und Ton
+
+Die Leserin arbeitet an einer Hochschule, etwa in der Verwaltung, und hat keine Programmiererfahrung. Sie wird geduzt. Der Text ist ein einführendes Tutorial. Jeder Satz hat einen Gedanken. Ein Fachwort wird beim ersten Auftreten in einem eigenen kurzen Satz erklärt. Lieber ein erklärender Satz mehr als ein dichter Satz.
+
+Das durchgehende Beispiel ist eine Mitarbeiterin der Verwaltung, die den Dienstplan ihrer Abteilung in einer Excel-Liste führt und daraus eine Übersicht im Browser haben möchte. Wo die Folie ein eigenes Beispiel hat, gilt das der Folie.
+
+## Aufbau
+
+Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, keine Woche und keine einzelne Hochschule. Verweise gehen auf Abschnittstitel („im Abschnitt ‚Hands-on 0‘“), nie auf „Tag 1“ oder „gestern“. Was nur im Kurs galt („im Kurs hat die IT …“), steht in einer Fußnote.
+
+Jedes Kapitel beginnt mit `## <Kapiteltitel>` und einem kurzen Absatz dazu, was die Leserin danach kann.
+
+Jede Folie bekommt genau einen Abschnitt `### <Titel>`. Der Titel steht in der Titelliste unten. Direkt darunter steht die Linkzeile in dieser Form:
+
+`[Zur Folie „<Folientitel>“](<Link aus der bestehenden Datei>)`
+
+Zwischenüberschriften `####` sind nur in langen Abschnitten erlaubt.
+
+## Ein Abschnitt
+
+1. Ein bis zwei Sätze, was die Leserin hier lernt.
+2. Jeder definierende oder zentrale Satz der Folie steht wörtlich als Blockzitat (`> …`). Darunter folgt die Erklärung in kurzen Sätzen und ein Beispiel.
+3. Tabellen der Folie bleiben als Tabelle stehen und werden danach Zeile für Zeile erklärt. Wörter, die nur Spaltenüberschrift sind („Baustein“), tauchen im Fließtext nicht auf.
+4. Hands-ons bleiben nummerierte Schritte, Prompts stehen im Wortlaut in Codeblöcken, danach kommt, was zu prüfen ist.
+5. Der Abschnitt endet mit seiner letzten sachlichen Aussage.
+
+## Begriffe
+
+Es gelten die Begriffe der Folien, im Wortlaut der Folien. Das Skriptum erklärt sie und ersetzt sie nicht durch eine eigene Vereinfachung. Eine Erklärung darf weglassen, aber nichts Falsches sagen.
+
+Wo eine Folie einen Begriff nur nennt und nicht definiert, erklärt das Skriptum ihn in eigenen Worten, und eine Fußnote sagt, dass die Erläuterung vom Skriptum stammt.
+
+Diese Begriffe stehen auf keiner Folie und werden im Skriptum nicht verwendet: Promptotype, Verification, Agentic Review, fachliches Urteil, Scholarly Validation, Critical Expert in the Loop, Agentic Coding, Informed Vibe Coding. Die Prüfungen heißen wie auf der Folie Test, Datenprüfung und Abnahmetest. Die Prüfung durch einen zweiten Agent heißt „Prüfung durch einen Subagent“.
+
+Drei Wortlaute der Folien werden nicht übernommen, weil sie auf der Korrekturliste stehen. Promptotyping ist eine Arbeitspraxis und nie eine Methode. Das Context Window ist der begrenzte Arbeitsbereich des LLM und nie ein „Textumfang“. Ein prüfender Subagent wird nicht „LLM-as-a-Judge“ genannt, eine Fußnote nennt den Folientitel.
+
+Englische Fachbegriffe bleiben englisch. Es heißt durchgehend LLM und nie „Modell“ für das Sprachmodell. Das LLM fordert Werkzeuge an, der Harness führt sie aus.
+
+Agentic Engineering wird so eingeführt, wie die Folie „Agentic Engineering“ es zeigt, als Oberbegriff der Disziplinen Context Engineering, Harness Engineering und Loop Engineering. Kein eigener Definitionssatz, kein Zitat von Willison.
+
+## Fußnoten
+
+Der Haupttext bleibt ruhig. In Fußnoten stehen Quellen, Herkunft einer Aussage, Einschränkungen, Querverweise, Hinweise aus dem Kurs und was ungeprüft ist. Fußnoten sind Markdown-Fußnoten mit einem Kürzel je Datei, etwa `[^k4-1]`, damit sie beim Zusammenführen eindeutig bleiben. Die Fußnotentexte stehen am Ende der Datei. Einen Abschnitt „Quellen und Weiterführendes“ gibt es je Kapitel weiterhin, er sammelt die Quellen der Folien.
+
+Eine Quelle wird nur für das zitiert, was im gelesenen Text steht. Was nur die Folie einer Quelle zuschreibt, wird so gesagt („Die Folie stützt das auf …“).
+
+## Stil
+
+Es gelten die Regeln des Skills `writing-style`. Kein Gedankenstrich und kein Doppelpunkt als Satzverbinder, kein Semikolon im Fließtext, kein Mittelpunkt als Trenner, keine Zuspitzung durch Verneinung, kein „tragen“ im übertragenen Sinn, kein Fettdruck außer in ausdrücklich genannten Fällen.
+
+## Kursfassungen für Studierende
+
+Die Machart oben gilt für die Schulungsfassung. Für die Lehrveranstaltungen in Graz und Klagenfurt hat der Autor am 2. Dezember 2026 die Form des klassischen Uni-Skriptums gewählt und an einem Musterkapitel Ton und Aufbau für gut befunden. Es ist nach dem Stoff gegliedert und durchnummeriert, schreibt in der Sie-Form, setzt Definition, Beispiel und Merksatz als gezählte Elemente ab und schließt jedes Kapitel mit Zusammenfassung, Kontrollfragen, Übung und Literatur. Eigene Bestimmungen stehen als Arbeitsdefinition.
+
+Der Inhalt eines solchen Kapitels entsteht aus zwei Dingen, die vor dem Schreiben vorliegen müssen. Der Stoffkern nennt je Thema, was unabhängig vom Publikum gilt. Das Profil nennt je Publikum Vorwissen, Ziel, Schwerpunkt, Beispiel und Textsorte. Eine einzelne Folie reicht als Grundlage nicht. Für Agentic Engineering umfasst der Stoffkern den Gegenstand (AI Agent, AI Harness, Tool Use), den Ablauf (Verstehen, Planen, Ausführen, Testen, Validieren), die Rolle des Menschen, das Beschreiben der Aufgabe, die drei Disziplinen, das Prüfen, die Grenzen und die Abgrenzung zu Vibe Coding. Stoffkern und Profile sind noch zu schreiben und vom Autor zu entscheiden.
+
+## Titelliste
+
+Die Klammer nennt den Folientitel.
+
+### 1. Einrichten und absichern
+
+- Was du am Ende kannst (Lernziele)
+- Wo du alles findest (Materialien)
+- Claude Code starten (Claude Code in VS Code)
+- Desktop App und Cloud im Vergleich (Claude Code Desktop App und in der Cloud)
+- Wer entscheidet, was ein Agent darf (AI Governance)
+- Die Oberfläche von Claude Code lesen (Claude Code in der Claude Desktop App)
+- Was ein AI Harness ist (AI Harnesses)
+- Hands-on 0: Arbeitsordner anlegen und absichern
+- Die Anweisungsdatei CLAUDE.md (CLAUDE.md)
+- Permission Modes (Permission Modes und Autonomie in Claude Code)
+
+### 2. Der eigene Anwendungsfall
+
+- Arbeitsregeln für die Hands-ons (So arbeiten wir diese Woche)
+- Hands-on 1: Claude erklärt dir deinen Use Case
+- Wissen sichern
+
+### 3. LLMs verstehen
+
+- Was es heißt, dass ein LLM „versteht“ (LLMs “verstehen”)
+- Das Context Window im Überblick (Context Window managen)
+- LLMs und Chatbots unterscheiden (Large Language Models (LLMs) und Chatbots)
+- Wie ein LLM Text erzeugt (Wie LLMs funktionieren)
+- Was die Nutzung kostet (Tokenkosten und Subscriptions)
+- Woher ein LLM sein Wissen hat (Pre-Training Wissen aus großen Datenmengen)
+- Das Context Window managen
+- Wo LLMs stark sind und wo sie scheitern (LLMs bzw. AI Agents als “Jagged Alien ‘Intelligences’”)
+- Hands-on 2: Webrecherche zu deinem Use Case
+
+### 4. Mit dem Agent arbeiten
+
+- Wie man heute promptet (“Prompt Engineering ist so 2025!”)
+- System Prompts von Claude (Veröffentlichte System Prompts von Claude)
+- Agentic Engineering
+- Was ein Agent aus einem einzigen Prompt baut (“Few-shotted for Breakfast”), Titel am Folieninhalt prüfen
+- Beispiele für Forschungswerkzeuge (fancy (research) tools & workflows)
+- Promptotyping im Überblick (Translating Research Data into Research Artefacts through Knowledge, Context, and Agentic Engineering)
+- Follow-up-Prompts (Live Demo: Follow-up-Prompts)
+- Epics und User Stories
+- Den Projektordner aufbauen (So baust du einen Projektordner auf)
+- Subagents
+- Subagents in Claude Code
+- AI Agent und Tool Use (AI Agent & Tool Use)
+- Markdown und Tokens
+- AGENTS.md und CLAUDE.md (AGENTS.md / CLAUDE.md)
+
+### 5. Grenzen setzen und Abläufe festhalten
+
+- Computer Use (Computer Use: Claude bedient Bildschirm, Maus und Tastatur)
+- Was technisch gilt und was nur geschrieben steht
+- Promptotyping
+- Den Promptotyping-Skill installieren
+- Skills
+- Vibe Coding und Agentic Engineering (Vibe Coding)
+
+### 6. Prüfen und dokumentieren
+
+- Hands-on 3: Projekt prüfen, testen und dokumentieren
+- Programm, Daten und Bedienung prüfen
+- Frontend und Backend
+- HTML
+- CSS
+- JavaScript
+- JSON
+- Python
+- Was in eine README gehört (README.md)
+- Hands-on 4: README nach der Vorlage schreiben
+
+### 7. Versionieren
+
+- Datei und Version
+- Git und GitHub
+- Ein Projekt aufräumen (Aufräumrunde Prompt)
+- Hands-on 5: GitHub einrichten
+- GitHub Desktop
+- Stände abgleichen und Konflikte lösen (Abgleichen)
+- Aufgaben als Issues festhalten (Issues)
+
+### 8. Mit echten Daten arbeiten
+
+- Entwicklung und Produktivsystem
+- Fehler, die erst mit echten Daten auffielen
+- Lokaler Webserver und start.bat
+- Entwicklung und Produktiv trennen
+- Regel für echte Daten in der CLAUDE.md
+- Eine Testrunde mit echten Daten
+
+### 9. Wissen organisieren
+
+- Agent Teams und Workflows (Subagents)
+- Model Context Protocol (MCP)
+- Obsidian
+- Wissensmodellierung
+- Agentisches Wissensmanagement
+- Wie Steph Ango Obsidian nutzt (How Steph Ango uses Obsidian)
+- Hands-on 6: Obsidian einrichten
+- Die Vorlage Second Brain Vault (Second Brain Vault)
+- Ein Wissensdokument im Vault
+- Aufbau des Vaults
+
+### Anhang
+
+- Weiterführendes Material
+- Mails anonymisieren
+- PDF zu Markdown
+- Sprache zu Text
+- Ausblick auf die Wissensarbeit (Frontier-LLMs amplifizieren computergestützte Wissensarbeit)
+- Glossar
+
+## Muster
+
+Dieser Abschnitt ist vom Autor gehört und für gut befunden. Er zeigt Länge, Ton und Aufbau.
+
+### Wie ein LLM Text erzeugt
+
+[Zur Folie „Wie LLMs funktionieren“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit)
+
+Hier lernst du, was ein LLM tut, wenn es dir antwortet. Das hilft dir später bei jeder Entscheidung, ob du einer Antwort trauen kannst. Die Folie sagt es in vier Sätzen.
+
+> LLMs betreiben Next Token Prediction.
+
+LLM steht für Large Language Model. Ein LLM hat eine einzige Grundfähigkeit. Es bekommt einen Text und sagt vorher, wie er weitergeht. Dabei rechnet es mit Tokens. Ein Token ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil.[^m-1] Das Wort „Dienstplan“ kann zum Beispiel aus zwei Tokens bestehen, „Dienst“ und „plan“.
+
+Next Token Prediction heißt also, das nächste Token vorherzusagen. Schreibst du „Der Dienstplan für nächste“, dann ist „Woche“ ein sehr wahrscheinliches nächstes Token. „Banane“ ist sehr unwahrscheinlich. Das LLM wählt unter den wahrscheinlichen Fortsetzungen aus.
+
+> Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus.
+
+Woher weiß das LLM, was wahrscheinlich ist? Aus dem Training. Dafür wurden ihm sehr große Mengen Text vorgelegt, etwa Bücher, Webseiten und Programmcode. An diesen Texten hat es gelernt, welche Tokens üblicherweise aufeinander folgen. Niemand hat ihm einzelne Antworten einprogrammiert. Es hat Muster gelernt, und aus diesen Mustern setzt es fort.
+
+Das hat eine wichtige Folge. Ein LLM schlägt beim Antworten nirgends nach.[^m-2] Fragst du, welche Ruhezeit zwischen zwei Diensten an deiner Hochschule gilt, bekommst du eine flüssige Antwort. Das LLM hat die Dienstvereinbarung deiner Hochschule aber nie gesehen. Es schreibt, was bei solchen Fragen üblicherweise steht. Die Antwort kann stimmen, sie kann auch falsch sein, und sie klingt in beiden Fällen gleich sicher.
+
+> Jedes vorhergesagte Token wird Teil des Kontexts für die nächste Vorhersage (autoregressiv).
+
+Ein LLM schreibt seine Antwort Token für Token. Es sagt ein Token vorher und hängt es an den Text an. Dann liest es den ganzen Text samt dem neuen Token und sagt das nächste vorher. Dieses Vorgehen heißt autoregressiv. Du siehst es, wenn die Antwort im Chat Wort für Wort erscheint.
+
+Auch das hat eine Folge. Was das LLM einmal geschrieben hat, bestimmt mit, was danach kommt. Beginnt eine Antwort mit einer falschen Annahme, baut der Rest oft darauf auf.
+
+> Durch massive Skalierung entstehen aus diesem einfachen Mechanismus die beobachteten “schwach emergenten” Eigenschaften.
+
+Der Mechanismus ist einfach, die Größe macht den Unterschied. Heutige LLMs sind mit enormen Textmengen und enormer Rechenleistung trainiert. Dabei zeigen sich Fähigkeiten, die niemand einzeln eingebaut hat. Ein LLM kann zusammenfassen, übersetzen, einen Plan gliedern und Programmcode schreiben. Solche Fähigkeiten nennt man emergent, sie entstehen aus dem Zusammenspiel und stehen in keinem einzelnen Teil.[^m-3]
+
+Für deine Arbeit heißt das zweierlei. Ein LLM kann aus deiner Excel-Liste eine brauchbare Übersicht für den Browser bauen, obwohl es nur Text fortsetzt. Und du prüfst trotzdem, was es abliefert, weil es nichts nachschlägt und sich nicht selbst kontrolliert.
+
+[^m-1]: Die Definition steht auf der Folie zu Markdown und Tokens. Kosten und Platz im Context Window werden in Tokens gemessen.
+
+[^m-2]: Das gilt für das LLM allein. Sobald ein LLM Werkzeuge bekommt, etwa eine Websuche oder Zugriff auf deine Dateien, kann es nachsehen. Davon handelt der Abschnitt „AI Agent und Tool Use“.
+
+[^m-3]: „Schwach“ bedeutet hier, dass sich diese Fähigkeiten grundsätzlich aus dem Mechanismus erklären lassen, auch wenn sie überraschen. Die Folie setzt den Ausdruck in Anführungszeichen, weil er in der Forschung nicht einheitlich verwendet wird.
+
+## Festgelegte Inhalte einzelner Abschnitte
+
+### Claude Code starten
+
+Der Abschnitt nennt zuerst, was Claude Code ist und worin es sich von einem Chatbot unterscheidet. Dann sagt er, dass in der Schulung mit VS Code lokal gearbeitet wurde und dass das für das gemeinsame Lernen richtig war. Danach steht die Empfehlung des Autors, als einzige fett gesetzte Stelle des Skriptums:
+
+**Meine Empfehlung für die Arbeit danach: Arbeite mit Claude Code in der Cloud. Du startest es in der Claude Desktop App oder direkt im Browser unter claude.ai/code. Der Agent arbeitet dann in einer abgeschotteten Umgebung und kommt an deinen Computer und deine Laufwerke gar nicht heran.**
+
+Es folgen drei Gründe (nichts installieren, läuft weiter, die Grenze ist eingebaut), die Schritte zum Start einer Cloud-Session (Browser claude.ai/code, in der Desktop App im Bereich Code die erste Einstellung unter dem Eingabefeld und dort eine Umgebung unter „Cloud“, Repository statt Ordner wählen und beim ersten Mal das GitHub-Konto verbinden, Aufgabe abschicken, zwischendurch im Browser, in der App oder am Telefon nachsehen, am Ende die Änderungen ansehen und zustimmen) und zwei Einschränkungen (eine Cloud-Session braucht ein Repository bei GitHub, bis dahin lokal arbeiten, und ins Repository kommen nur Beispieldaten). Quellen sind die Seiten „Use Claude Code in the cloud“ und „Use Claude Code Desktop“ der Dokumentation, Stand Dezember 2026. Die Schnellstart-Seite ist noch ungelesen, die Klicks zum Verbinden von GitHub bleiben deshalb allgemein.
+
+Dann kommt der lokale Teil mit dem Governance-Beispiel. Die Folie zur AI Governance unterscheidet beim Zugriff drei Stufen, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner. Claude Code in VS Code erreicht ohne weitere Einstellungen auch Dateien außerhalb des geöffneten Ordners und liegt damit auf der Stufe „weitreichend“, für die die Folie sagt: Schon Lesen ist sensibel, Zugriff reduzieren, keine pauschale Freigabe. Beispiel: Claude öffnet auf der Suche nach Daten eine Datei im Nachbarordner mit Krankenständen, ändert nichts, und doch ist der Inhalt an den Anbieter des LLM gegangen. Deshalb zuerst den Arbeitsordner technisch begrenzen (Abschnitt „Hands-on 0“), dann die erste Aufgabe stellen. Danach folgen Terminal, die drei Befehle, VS Code und die Extension mit den Sätzen der Folie als Blockzitat.
+
+Der Abschnitt „Desktop App und Cloud im Vergleich“ ist danach kurz und verweist zurück.
+
+### Agentic Engineering
+
+Die Tabelle der Folie bleibt stehen. Danach folgen drei Zwischenüberschriften `####` für Context Engineering, Harness Engineering und Loop Engineering. Jede Zeile der Tabelle steht als Blockzitat und wird mit einem Beispiel erklärt. Die Einleitungen lauten sinngemäß: „Context Engineering fragt, was der Agent vor sich hat. Dazu gehören Projektdateien, Memory und Skills.“ „Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Konnektoren, Subagents und Hooks.“ „Loop Engineering betrifft Arbeit, die ohne dich läuft, also Loops und Workflows.“ Der Abschnitt erklärt den Unterschied zwischen einer Regel in der CLAUDE.md, die im Context Window liegt, und einem Hook, der außerhalb des LLM läuft, und schließt mit drei Alltagsbeispielen, an welcher der Fragen ein Problem liegt.

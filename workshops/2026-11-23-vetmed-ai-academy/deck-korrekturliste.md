@@ -31,6 +31,17 @@ Die Liste sammelt, was beim Schreiben und Prüfen des Skriptums am Deck „Agent
 2. Der Link zur Playlist auf „Materialien“ ist abgeschnitten.
 3. Fünf Folien haben keinen Titel, darunter die Governance-Matrix und die zweite Folie zum Context Window. Das Skriptum führt sie unter den Arbeitstiteln „AI Governance“ und „Das Context Window managen“.
 4. Die Folie zum Context Window kommt zweimal vor. Ob das Absicht ist, ist offen.
+5. Auf „Datei und Version“ schließt Version 2 der XML-Datei mit `<q>` statt mit `</q>`.
+6. Der Prompt auf „Hands-on 4“ verweist mit „vorherige Folie“ auf etwas, das Claude nicht sieht.
+
+## Folientitel
+
+Die Überschriften des Skriptums sind seit 2. Dezember 2026 maßgeblich, die Folientitel werden an sie herangezogen. Die Liste steht in `skriptum-machart.md` unter „Titelliste“. Die Folien werden erst umbenannt, wenn der Autor die Überschriften im Skriptum gelesen hat.
+
+## Vorschläge aus der Arbeit am Skriptum
+
+1. Die Empfehlung, nach der Schulung mit Claude Code in der Cloud zu arbeiten, steht im Skriptum im Abschnitt „Claude Code starten“ und auf keiner Folie.
+2. Knowledge Engineering steht im Titel der Materialien und kommt in der Tabelle „Agentic Engineering“ nicht als eigene Zeile vor. Ob es dort eine bekommt, entscheidet der Autor.
 
 ## Voraussetzung für die Folienlinks
 

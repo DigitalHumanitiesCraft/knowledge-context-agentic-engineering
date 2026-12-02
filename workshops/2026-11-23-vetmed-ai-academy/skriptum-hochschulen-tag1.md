@@ -13,7 +13,7 @@ Nach diesem Tag hast du Claude Code eingerichtet, einen Arbeitsordner mit techni
 
 [Zur Folie](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.acad_goals)
 
-AI Literacy ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Agentic Engineering ist die Praxis, eine Aufgabe von einem AI Agent umsetzen zu lassen, einem System, in dem ein LLM die nächsten Schritte plant und Werkzeuge nutzt, um ein vorgegebenes Ziel mit einem gewissen Maß an Autonomie zu verfolgen. Claude Code von Anthropic ist ein solcher Agent.
+AI Literacy ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Agentic Engineering heißt, Software mit Hilfe von Coding Agents zu entwickeln (Willison 2025). Du gibst vor, was gebaut wird und was der Agent darf, und du prüfst, was er abliefert. Ein AI Agent ist ein LLM, das in einer Schleife Werkzeuge benutzt, um ein Ziel zu erreichen (Willison 2025). Du sagst etwa „Baue mir aus der Liste eine Übersicht“, und der Agent öffnet die Datei, schreibt eine Seite, startet sie und sieht nach, ob sie läuft. Ein Chat antwortet, ein Agent handelt, und deshalb achtest du bei ihm auf anderes. Claude Code von Anthropic ist ein solcher Agent.
 
 Nach der Woche kannst du im Bereich AI Literacy
 
@@ -219,7 +219,7 @@ Je seltener du gefragt wirst, desto wichtiger werden die Grenzen, die in jedem M
 
 [Zur Folie](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_500)
 
-Die Hands-ons bauen Schritt für Schritt deinen eigenen Use Case auf. Hier lernst du die Arbeitsweise dahinter und die Vereinbarungen dafür. Promptotyping ist eine Arbeitspraxis, in der Forschungsdaten und ihre Kontexte mit frontier LLM-Agents in Forschungsartefakte übersetzt werden, die den Zwecken und Arbeitsweisen der Forschenden entsprechen. Für eine Büroaufgabe heißt das, dass du deine Daten, etwa eine Excel-Liste von Raumbuchungen, und ihren Zweck so beschreibst, dass ein AI Agent daraus ein passendes Werkzeug baut.
+Die Hands-ons bauen Schritt für Schritt deinen eigenen Use Case auf. Hier lernst du die Arbeitsweise dahinter und die Vereinbarungen dafür. Promptotyping ist eine Arbeitspraxis, in der du zuerst aufschreibst, was du über deine Aufgabe und deine Daten weißt, und ein Agent daraus etwas baut, das du prüfst. Der Begriff kommt aus der Forschung, und dort lautet die genaue Fassung, dass Forschungsdaten und ihre Kontexte in Forschungsartefakte übersetzt werden, die zu den Fragen und Arbeitsweisen der Forschenden passen. Für eine Büroaufgabe heißt das, dass du deine Daten, etwa eine Excel-Liste von Raumbuchungen, und ihren Zweck so beschreibst, dass ein AI Agent daraus ein passendes Werkzeug baut.
 
 Für alle Hands-ons gilt:
 
@@ -274,7 +274,7 @@ Was haben wir alles gelernt? Liste und begründe. Wie können wir das gesamte Wi
 ```
 
 ```
-Arbeite nach der Promptotyping Methode. https://dhcraft.org/Promptotyping
+Arbeite nach Promptotyping. https://dhcraft.org/Promptotyping
 ```
 
 ```
@@ -366,7 +366,7 @@ Ein LLM schreibt ein gut gegliedertes Protokoll und verzählt sich bei der Zahl 
 
 Einige Eigenschaften liegen im LLM selbst. Es arbeitet probabilistisch, sodass dieselbe Frage verschiedene Antworten ergeben kann. Es kann konfabulieren, also plausibel klingende, erfundene Inhalte erzeugen, und es übernimmt Bias, Verzerrungen aus den Trainingsdaten. Seine internen Berechnungen bleiben als Blackbox kaum einsehbar. Rechenaufgaben übergibst du besser an ausführbaren Code. Sycophancy ist die Neigung, sich den Erwartungen der fragenden Person anzupassen, und auf „Das stimmt doch so, oder?“ folgt leicht eine Bestätigung. Schließlich deckt sich das „Weltmodell“ eines LLM nur teilweise mit menschlichem Weltwissen (Summerfield 2025).
 
-Andere Eigenschaften entstehen in der Interaktion. Tool Use wie Websuche oder Programmieren erweitert, was ein Agent kann, und das Context Window wirkt als „Aufmerksamkeitsspanne“. Das Trainingswissen endet am Knowledge Cut-Off, und im Gebrauch lernt das LLM nichts dauerhaft dazu, Aktuelles kommt nur über Websuche oder Dateien in den Kontext. „Reasoning“ besteht aus „Thinking“ Tokens, die das LLM vor der Antwort zusätzlich erzeugt und deren Umfang der Effort steuert.
+Andere Eigenschaften entstehen in der Interaktion. Tool Use wie Websuche oder Programmieren erweitert, was ein Agent kann, und das Context Window wirkt als „Aufmerksamkeitsspanne“. Das ist ein Bild dafür, dass ein LLM Inhalte in langen Kontexten schlechter nutzt, es ermüdet nicht wie ein Mensch. Das Trainingswissen endet am Knowledge Cut-Off, und im Gebrauch lernt das LLM nichts dauerhaft dazu, Aktuelles kommt nur über Websuche oder Dateien in den Kontext. „Reasoning“ besteht aus „Thinking“ Tokens, die das LLM vor der Antwort zusätzlich erzeugt und deren Umfang der Effort steuert.
 
 Für deine Arbeit heißt das, dass du ein Ergebnis dort prüfst, wo es für deine Aufgabe zählt, und Zahlen, Daten und Zitate an ihrer Quelle.
 
