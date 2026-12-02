@@ -318,8 +318,68 @@ Ein Ordner mit einer `SKILL.md`, die einen wiederkehrenden Arbeitsablauf festhä
 13. Verhältnis der drei Literacy-Modelle (C3.1)
 14. Jagged Intelligence, Jagged Capability oder Jagged Alien Intelligences (D1.2)
 
+## Fassungen des Promptotyping-Papers
+
+Das Google-Dokument des Papers enthält am 2. Dezember 2026 keinen Reiter 1.4. Es gibt drei Stände. „Freigegeben“ ist der am 16. November 2026 vom Autor abgenommene Text, eingefroren im Repository des Papers und im Vault-Master. „Reiter 1.3“ ist derselbe Reiter im heutigen, nach der Freigabe geänderten Stand. „1.5“ ist der Arbeitsentwurf vom 29. November 2026, der auf dem geänderten Reiter aufbaut. Wo nichts vermerkt ist, sind alle drei wortgleich. Die Wortlaute stammen aus einem Vergleich vom 2. Dezember 2026 und sind noch nicht einzeln nachgeprüft.
+
+#### Promptotyping
+
+„Promptotyping is a working practice for translating research data and their contexts, with frontier LLM agents, into research artefacts that fit the researchers' purposes and ways of working. I call it a working practice, since it has not been evaluated as a method, against a benchmark or in a study of its users.“
+
+- Der Text fährt fort: „It rests on three kinds of engineering, which concern the project's knowledge, the agents' context, and the organisation of their work, and proceeds in four recurrent forms of work.“
+- Das Abstract von 1.5 sagt: „Promptotyping is a working practice in which researchers and large language model agents translate research data and their contexts into artefacts for a scholarly purpose. A research question guides what is modelled.“
+- Eine Fußnote hält fest: „The three terms name kinds of work here and claim no engineering discipline.“
+
+#### Promptotype
+
+„An iteration ends with a Promptotype, a prototype that can be used and inspected, taken together with the project knowledge base and the research data from which it was built, so that each such state can be versioned as a whole. The prototype is a means of knowing.“
+
+- Zur Passung heißt es: „An artefact fits when it is warranted by the sources and adequate to the research purpose and to the way the researchers work, and the researchers judge this on the prototype.“
+
+#### Research artefact
+
+„Digital research artefacts are the forms in which models of the domain and its data become operational and through which researchers work with research data for a defined scholarly purpose. Examples are digital editions, interactive visualisations, data workflows, project-specific schemas or ontologies, and tools.“
+
+- Nur 1.5 ergänzt: „A data workflow can itself be the research artefact in this account.“
+
+#### Project knowledge base und knowledge documents
+
+„The resulting project knowledge base consists of natural-language documents that record how the data are understood, which decisions were taken, and which questions remain open.“
+
+- Die drei Typen sind declarative knowledge documents, die sagen, was gilt, process knowledge documents, die sagen, was offen ist und wie das Verständnis entstand, und agent instruction documents, die sagen, wie Agenten arbeiten sollen. Der Text nennt sie Funktionen ohne vorgeschriebene Dateistruktur.
+- Distillation ist bestimmt als „condenses what the work has shown into the knowledge documents from which building and checking proceed“, knowledge curation als „the revision of the project knowledge in light of what the sources, checking, and work with the artefacts reveal“.
+- Die Ausdrücke Promptotyping Documents und document chain kommen in keinem Stand vor.
+
+#### Context Engineering
+
+„Context Engineering brings this knowledge into a form an LLM can process and decides what an agent receives for a task, so that the right text reaches the context window at the right time and in the right amount.“
+
+#### Agentic Engineering
+
+„Agentic Engineering denotes the organisation of this work, how tasks are divided among agents, how state is preserved across steps, how researchers guide the work, and how results are checked. It differs from agentic coding, the mode of development in which agents plan, write, run, and revise code over many steps.“
+
+- Die freigegebene Fassung sagt im Mittelteil „how state carries across steps, where researchers enter“.
+
+#### Vibe coding, spec-driven development und Promptotyping
+
+„In vibe coding, what decides is how the running software behaves. Spec-driven development treats a specification as the source of truth, so that what decides is the document. In Promptotyping, what decides lies outside both, in the researchers' judgement of the artefact against the sources and the research purpose.“
+
+#### Verification, agentic review, scholarly validation
+
+- Verification lautet im Reiter 1.3 und in 1.5 „Verification checks whether a result meets conditions the project has specified“, freigegeben „Verification establishes whether a result conforms to a standard the project has accepted“.
+- Agentic review lautet „the examination of code, data, or knowledge documents by an LLM agent, often with a fresh context, that searches, compares with the sources, runs executable checks, and reports findings and suspected errors“. Die freigegebene Fassung ergänzt, dass keine Studie zeigt, wie weit ein solcher Review unabhängig ist.
+- Scholarly validation lautet „the judgement of people with knowledge of the sources and the field on whether a result is warranted by the sources and adequate to the research purpose“.
+- Die drei Fragen an einen Promptotype sind „Does it do what it claims?“, „Is it warranted by the sources?“ und „Is it adequate to the purpose?“.
+- Nur die freigegebene Fassung kennt drei Status eines Ergebnisses, proposal, doubted und confirmed. Reiter 1.3 und 1.5 haben den Absatz gestrichen und verweisen an zwei späteren Stellen noch auf ihn.
+
+#### Rollen
+
+„Agents can propose a model, and the researchers decide what it should represent and answer for it.“
+
+- Critical Expert in the Loop steht nur in einer Fußnote zur Begriffsgeschichte als frühere Bezeichnung. Epistemic infrastructure kommt in keinem der drei Stände vor.
+- Asymmetric amplification ist bestimmt als „the expectation that the benefits of these systems will be unevenly distributed, towards those with greater domain knowledge, technical fluency, time, funding, and freedom to experiment“.
+
 ## Noch nicht erfasst
 
-- die Fassungen 1.3 und 1.4 des Papers zu Promptotyping, Promptotype, Forschungsartefakt, Wissensdokument, Context Engineering, epistemischer Infrastruktur, den drei Prüfformen und den Rollen
-- eine Definition von Forschungsartefakt
+- eine Definition von Knowledge Engineering
 - unstrittige Begriffe des Skriptums wie Use Case, Destillieren, Kuratieren, Permission Mode, Tool Use, Epic und User Story

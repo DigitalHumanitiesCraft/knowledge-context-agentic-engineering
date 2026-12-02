@@ -1,0 +1,37 @@
+---
+title: "Korrekturliste zum Deck Agentic Engineering für Hochschulen"
+created: 2026-12-02
+status: draft
+---
+
+# Korrekturliste zum Deck Agentic Engineering für Hochschulen
+
+Die Liste sammelt, was beim Schreiben und Prüfen des Skriptums am Deck „Agentic Engineering für Hochschulen. Materialien der Schulungswoche“ aufgefallen ist. Das Deck ist abgenommen und wird nur auf ausdrücklichen Auftrag geändert. Jeder Punkt nennt die Folie über ihren Titel und die Grundlage des Befunds.
+
+## Sachliche Korrekturen
+
+1. „Permission Modes und Autonomie in Claude Code“ geht davon aus, dass eine Session im Modus Manual beginnt. Laut Dokumentation von Claude Code beginnen aktuelle Versionen im Modus Auto. Die Dokumentation nennt außerdem einen sechsten Modus `dontAsk`, und die Bezeichnungen der Oberfläche lauten in VS Code „Edit automatically“ und überall „Bypass permissions“. Grundlage ist die Prüfung gegen die Dokumentation vom 2. Dezember 2026, bei der die Seite zu den Permission Modes zum Teil nur über zusammenfassende Antworten gelesen wurde.
+2. „Hands-on 0: Arbeitsordner anlegen und absichern“ nennt keine Vertrauensabfrage. VS Code öffnet einen neuen Ordner im eingeschränkten Modus, in dem die Extension nicht läuft, und Claude Code stellt eine eigene Abfrage. Die Schutzeinstellungen des Startordners setzen eine aktuelle Version von Claude Code voraus. Grundlage ist dieselbe Prüfung.
+3. Die Folie mit `start.bat` verwendet einen festen Port. Im Test vom 2. Dezember 2026 startete ein zweiter Server auf demselben Port ohne Fehlermeldung, und die Startdatei des Entwicklungsordners öffnete die Seite des Produktivordners. Getestet ist eine Fassung, die den Port aus einer unversionierten Datei `port.txt` liest und den Ordner im Fenstertitel zeigt.
+4. Die Folien zum Datenpfad passen nicht zusammen. Mit `--directory app` kann die Seite den Ordner `data/` nicht lesen, während die Vorlagen des Kurses ihre Daten mit `fetch('../data/…')` laden. Im Test funktionierte nur die Auswahl der Datei im Browser zuverlässig. Welcher Weg gilt, ist eine offene Entscheidung.
+5. Der Refactoring-Prompt bricht nach „Liste und begründe“ ab.
+6. Die Jahreszahl zu Sapkota et al. lautet auf der Folie 2025 und im Skriptum 2026. Welche stimmt, ist am Original zu prüfen.
+7. Der Satz „Tools führt das LLM aus“ widerspricht der Erklärung des Harness auf anderen Folien. Werkzeuge führt der Harness aus.
+
+## Begriffe
+
+1. Promptotyping heißt an zwei Stellen „Methode“. In Manuskript, Vault und Glossar der Lehrlinie gilt seit 28. Oktober 2026 Arbeitspraxis.
+2. Das Context Window wird auf drei Folien verschieden bestimmt, als begrenzter Arbeitsbereich, als Textumfang und als Aufmerksamkeitsspanne.
+3. Eine Folie sagt „Helfer“ für Subagent.
+4. Der Folientitel „Subagent als LLM-as-a-Judge“ setzt zwei Dinge gleich, die das Glossar der Lehrlinie trennt. Ein Judge bewertet vorgelegte Ausgaben, ein agentischer Review untersucht.
+
+## Form
+
+1. Tippfehler „Promptotpying“ und „vorvorgegebenes“.
+2. Der Link zur Playlist auf „Materialien“ ist abgeschnitten.
+3. Fünf Folien haben keinen Titel, darunter die Governance-Matrix und die zweite Folie zum Context Window. Das Skriptum führt sie unter den Arbeitstiteln „AI Governance“ und „Das Context Window managen“.
+4. Die Folie zum Context Window kommt zweimal vor. Ob das Absicht ist, ist offen.
+
+## Voraussetzung für die Folienlinks
+
+Das Skriptum verlinkt jeden Abschnitt mit seiner Folie. Die Links funktionieren für Leserinnen nur, wenn das Deck für sie lesbar ist. Die Freigabe liegt beim Autor.
