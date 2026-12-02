@@ -27,18 +27,18 @@ The Skriptum is written in eight Markdown files and joined in this order.
 7. [`skriptum-kapitel-9.md`](skriptum-kapitel-9.md)
 8. [`skriptum-anhang-glossar.md`](skriptum-anhang-glossar.md)
 
-The reading copy for the author is the Google Doc [AI Academy 2026 Skriptum](https://docs.google.com/document/d/1EKI8TrWTNshRALs_H1XS9VE3ZgR1sBuTl3QN-uAyWD8/edit). It is private, built from the files above and replaced by a new document on every rebuild, so this link changes with each build. The Markdown files are the source of truth.
+The reading copy is the author's Google Doc [AI Academy 2026](https://docs.google.com/document/d/19GK-L-_rCM-du4ZglYihHIMDLDo5eyQO-pHpBZbjSP0/edit?tab=t.cgv5b3m9e30v), tab „AI Academy 2026“. The author decided on 2 December 2026 that this is the only document of the Skriptum, so its link stays the same across builds. The Markdown files are the source of truth, and a build replaces the whole text of the tab.
 
 ## Building the reading copy
 
 The steps and the import behaviour below were observed on 2 December 2026 with the Google Drive and Google Docs connectors of the agent environment.
 
 1. Run `python build_skriptum_html.py <output.html> skriptum-platzhalter.json` followed by the eight files in the order above. The script needs the Python package `markdown`. It reports the placeholders it could not place and the elements left without a style, and both lists have to be empty.
-2. Create a new Google Doc from the HTML file through the Drive connector with the content type `text/html`, so Drive converts it into a native document. The connector cannot replace the content of an existing document, so every build is a new document. Enter its link above and in the first line of the author's document „AI Academy 2026“, which points readers to the current build.
-3. Set a page break before each chapter heading through the Docs connector, because the import ignores page breaks from the style rules.
+2. Serve the folder of the HTML file on localhost, open the page in the browser, select and copy all of it, then select all in the tab of the author's document and paste. The document is editable through its link in the browser profile the agent uses. The Drive connector can only create a new document from the HTML file and cannot replace the content of an existing one, which is why the text goes in through the browser.
+3. Set a page break before each chapter heading through the Docs connector, because neither the paste nor an import keeps page breaks from the style rules.
 4. Check fonts, boxes and page breaks on the structure the Docs connector returns. A screenshot of the whole document timed out.
 
-What the import keeps and drops:
+What the paste and an import through Drive keep and drop:
 
 - Styles written onto the element are kept, a style sheet is not relied on.
 - A font is kept when the element names exactly one family. A list with fallbacks arrives as Arial.

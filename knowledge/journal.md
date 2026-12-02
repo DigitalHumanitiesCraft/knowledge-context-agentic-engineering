@@ -55,11 +55,11 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The address of the German video on superagents that triggered the section on always-on agents. It enters `data/videos.json` and a module group only with its address and a classification.
 - Lecture notes and slide-text export, for the next session of this repository (handed over 2026-11-18). No session currently works on the general Google deck or on the Google Doc of the German notes, so this step no longer waits for another session. Once the author has decided the role of the Google Doc and the headword question above, carry the Doc's sections into the chosen Markdown source as the point on the Google Doc describes, then revise `script/full-lecture-notes-en.md`, and export `slides/full-slide-deck.md` anew from the Google deck as the last item of the active sequence in `plan.md` describes. Source state: the Doc snapshot in `script/drafts/google-doc-lecture-notes-de-2026-11-10.md` and the deck as read through the Slides connector at the time of the work. Google files are written only with the author's go-ahead.
 
-- Skriptum of the AI Academy, waiting on the author (state of 2026-12-02). Source: the eight files named in `workshops/2026-11-23-vetmed-ai-academy/lecture-notes.md` at the commit of this handoff, and the private Google Doc linked there. He accepts the text section by section by listening, so a sample goes to him as plain text and names document, chapter and section.
+- Skriptum of the AI Academy, waiting on the author (state of 2026-12-02). Source: the eight files named in `workshops/2026-11-23-vetmed-ai-academy/lecture-notes.md` at the commit of this handoff, and the tab of his Google Doc „AI Academy 2026“ linked there, which holds the build of 2 December since his decision that it is the only document of the Skriptum. He accepts the text section by section by listening, so a sample goes to him as plain text and names document, chapter and section.
   - Two samples were put to him on 2 December and are unanswered: chapter 3, section „Was es heißt, dass ein LLM ‚versteht‘“, and chapter 5, section „Was technisch gilt und was nur geschrieben steht“.
   - The questions in `skriptum-platzhalter.json`, which the build shows as yellow boxes below their headings.
   - A paragraph on how the Skriptum came about, to replace the removed note on the working version. It was proposed on 2 December and not adopted, so it is not in the text.
-  - Removal candidates, each needing his word: the superseded drafts `skriptum-entwurf.md` and `skriptum-hochschulen-*.md` (replaced by the version by topic), and in his Drive the three earlier builds of the reading copy and the outline drafts that lie in the root folder.
+  - Removal candidates, each needing his word: the superseded drafts `skriptum-entwurf.md` and `skriptum-hochschulen-*.md` (replaced by the version by topic), and in his Drive the four documents from the builds of 2 December, among them „AI Academy 2026 Skriptum“, which the text in his own document replaces, and the outline drafts that lie in the root folder.
   - The tag of the taught state `2026-11-23-vetmed-ai-academy`, which joins RD-016. The folder stays in the tree while the Skriptum is written in it.
   - Whether the Skriptum becomes a registered `lecture_notes` surface of the instance, and with which sharing of the Google Doc.
 - Skriptum of the AI Academy, next steps for the session that continues it (handed over 2026-12-02). Start from `lecture-notes.md` in the workshop folder, then `skriptum-machart.md`, whose rules bind every change to the text.
@@ -70,6 +70,13 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The course versions for students described at the end of `skriptum-machart.md` follow later.
 
 ## Entries
+
+### 2026-12-02 corrected | The Skriptum stands in the author's own Google Doc
+
+- **Trigger:** the author asked why a second document existed and decided that his document „AI Academy 2026“ is the only one.
+- **Found:** the Drive connector creates a document from the built HTML file and cannot replace the content of an existing one; the separate document was a workaround.
+- **Changed:** the built page was served on localhost, copied in the browser and pasted over the whole text of the tab „AI Academy 2026“; page breaks before the chapter headings were set through the Docs connector. `lecture-notes.md` names his document and this way of building.
+- **Evidence:** the structure returned by the Docs connector after the paste shows the title and chapter headings of the build, the fonts Sora, Instrument Sans and Consolas, and the boxes of quotes, code and questions in the numbers the build reports; the request for the page breaks returned without errors and was not read back. The earlier text of the tab remains in the version history of the document.
 
 ### 2026-12-02 curated and handed over | Skriptum strand, register and profile of the AI Academy
 
