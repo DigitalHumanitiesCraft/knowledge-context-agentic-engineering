@@ -29,6 +29,24 @@ The Skriptum is written in eight Markdown files and joined in this order.
 
 The reading copy for the author is the Google Doc [AI Academy 2026 Skriptum](https://docs.google.com/document/d/1EKI8TrWTNshRALs_H1XS9VE3ZgR1sBuTl3QN-uAyWD8/edit). It is private, built from the files above and replaced by a new document on every rebuild, so this link changes with each build. The Markdown files are the source of truth.
 
+## Building the reading copy
+
+The steps and the import behaviour below were observed on 2 December 2026 with the Google Drive and Google Docs connectors of the agent environment.
+
+1. Run `python build_skriptum_html.py <output.html> skriptum-platzhalter.json` followed by the eight files in the order above. The script needs the Python package `markdown`. It reports the placeholders it could not place and the elements left without a style, and both lists have to be empty.
+2. Create a new Google Doc from the HTML file through the Drive connector with the content type `text/html`, so Drive converts it into a native document. The connector cannot replace the content of an existing document, so every build is a new document. Enter its link above and in the first line of the author's document „AI Academy 2026“, which points readers to the current build.
+3. Set a page break before each chapter heading through the Docs connector, because the import ignores page breaks from the style rules.
+4. Check fonts, boxes and page breaks on the structure the Docs connector returns. A screenshot of the whole document timed out.
+
+What the import keeps and drops:
+
+- Styles written onto the element are kept, a style sheet is not relied on.
+- A font is kept when the element names exactly one family. A list with fallbacks arrives as Arial.
+- Borders and backgrounds of plain blocks are dropped, so quotes, code and the questions to the author are one-cell tables.
+- Footnotes arrive as a numbered list headed „Anmerkungen“ at the end of each file's part and are no native footnotes.
+
+The colours and fonts follow the DHCraft design tokens named in the docstring of the script.
+
 ## Working files
 
 - [`skriptum-machart.md`](skriptum-machart.md) holds the binding rules of the text (structure, terms, footnotes, the title list and the fixed content of single sections).

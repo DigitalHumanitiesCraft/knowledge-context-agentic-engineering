@@ -7,10 +7,10 @@ workshop:
   event: Veterinärmedizinische Universität Wien
   audience: administration and research staff
   language: de
-  status: planned
+  status: delivered
 status: in preparation
 created: 2026-08-20
-updated: 2026-11-10
+updated: 2026-12-02
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Fable 5)
@@ -21,7 +21,7 @@ related: [../../knowledge/project.md, ../../knowledge/drafts/module-map.md]
 
 ## Profile
 
-This instance is the five-day block week registered for 2026-11-23 to 2026-11-27 at the Veterinärmedizinische Universität Wien, taught in German for administration and research staff. The register describes it as two teaching days and three hackathon days on the participants' own cases, drawing on all five modules. It is a follow-up format to the VetMedAI programme, whose first workshop was held in German at the same institution as staff AI-competence building. According to the teaching concept in the author's research vault, last revised on 2026-10-26 and marked there as a draft for coordination, the week divides into two teaching days and three hackathon days. Day 1 covers the foundations of generative AI and the setup, day 2 Promptotyping on a shared synthetic example, and days 3 to 5 the participants' own pre-scoped cases, alone or in teams, with supplementary inputs and a closing demonstration of an own change, its check and its maintained knowledge. The group is heterogeneous in prior knowledge, role and field, from researchers with experience to clinicians and administration staff without programming knowledge; programming experience is not required. The applications are static and run locally in the browser under the data principle of the academy. The operator set the display title *AI Academy* on 2026-09-11, replacing the provisional *VetMed Winter School*, and moved the instance from 2026-11-30 to 2026-11-23. The register in `data/workshops.json` holds the entry and currently carries no deck or script surface. This profile states the planned shape of the instance; a settled content state will exist once the slides and notes for the week are written.
+This instance is the five-day block week registered for 2026-11-23 to 2026-11-27 at the Veterinärmedizinische Universität Wien, taught in German for administration and research staff. The register describes it as two teaching days and three hackathon days on the participants' own cases, drawing on all five modules. It is a follow-up format to the VetMedAI programme, whose first workshop was held in German at the same institution as staff AI-competence building. According to the teaching concept in the author's research vault, last revised on 2026-10-26 and marked there as a draft for coordination, the week divides into two teaching days and three hackathon days. Day 1 covers the foundations of generative AI and the setup, day 2 Promptotyping on a shared synthetic example, and days 3 to 5 the participants' own pre-scoped cases, alone or in teams, with supplementary inputs and a closing demonstration of an own change, its check and its maintained knowledge. The group is heterogeneous in prior knowledge, role and field, from researchers with experience to clinicians and administration staff without programming knowledge; programming experience is not required. The applications are static and run locally in the browser under the data principle of the academy. The operator set the display title *AI Academy* on 2026-09-11, replacing the provisional *VetMed Winter School*, and moved the instance from 2026-11-30 to 2026-11-23. The register in `data/workshops.json` holds the entry and currently carries no deck or script surface. The week was taught from 2026-11-23 to 2026-11-27. The paragraph above and the module selection below were written before the week and state its planned shape; they have not been reconciled with the taught state. The Skriptum of the instance is being written after the week, and [`lecture-notes.md`](lecture-notes.md) says where it stands.
 
 ## Planned module selection
 
@@ -41,11 +41,11 @@ The predecessor instance of the VetMedAI series is the workshop *Grundlagen Gene
 
 | Artefact | Location | State |
 | --- | --- | --- |
-| Live deck | to be linked from `data/workshops.json`, register field currently null | in preparation |
-| Workshop script | this folder | in preparation |
+| Live deck | the deck of the week and its generalised version live in the author's Google Drive; the register field stays null until he releases a link | taught, not registered |
+| Workshop script | the Skriptum, see [`lecture-notes.md`](lecture-notes.md) | written, the author's acceptance runs section by section |
 | PPTX export per taught state | this folder | in preparation |
 | Cover | retired from the published tree on 2026-11-04, preserved in git history at `e66901b` | not used |
 
 ## Delivery notes
 
-Filled after the workshop is taught.
+The week was taught from 2026-11-23 to 2026-11-27. A delivery report by the author has not yet been written into this section.

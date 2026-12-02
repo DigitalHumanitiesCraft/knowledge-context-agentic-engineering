@@ -13,7 +13,7 @@ template:
   alias: https://dhcraft.org/Promptotyping/#promptotyping-document-journal
 status: active
 created: 2026-08-20
-updated: 2026-11-18
+updated: 2026-12-02
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code and Codex
@@ -55,7 +55,36 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The address of the German video on superagents that triggered the section on always-on agents. It enters `data/videos.json` and a module group only with its address and a classification.
 - Lecture notes and slide-text export, for the next session of this repository (handed over 2026-11-18). No session currently works on the general Google deck or on the Google Doc of the German notes, so this step no longer waits for another session. Once the author has decided the role of the Google Doc and the headword question above, carry the Doc's sections into the chosen Markdown source as the point on the Google Doc describes, then revise `script/full-lecture-notes-en.md`, and export `slides/full-slide-deck.md` anew from the Google deck as the last item of the active sequence in `plan.md` describes. Source state: the Doc snapshot in `script/drafts/google-doc-lecture-notes-de-2026-11-10.md` and the deck as read through the Slides connector at the time of the work. Google files are written only with the author's go-ahead.
 
+- Skriptum of the AI Academy, waiting on the author (state of 2026-12-02). Source: the eight files named in `workshops/2026-11-23-vetmed-ai-academy/lecture-notes.md` at the commit of this handoff, and the private Google Doc linked there. He accepts the text section by section by listening, so a sample goes to him as plain text and names document, chapter and section.
+  - Two samples were put to him on 2 December and are unanswered: chapter 3, section „Was es heißt, dass ein LLM ‚versteht‘“, and chapter 5, section „Was technisch gilt und was nur geschrieben steht“.
+  - The questions in `skriptum-platzhalter.json`, which the build shows as yellow boxes below their headings.
+  - A paragraph on how the Skriptum came about, to replace the removed note on the working version. It was proposed on 2 December and not adopted, so it is not in the text.
+  - Removal candidates, each needing his word: the superseded drafts `skriptum-entwurf.md` and `skriptum-hochschulen-*.md` (replaced by the version by topic), and in his Drive the three earlier builds of the reading copy and the outline drafts that lie in the root folder.
+  - The tag of the taught state `2026-11-23-vetmed-ai-academy`, which joins RD-016. The folder stays in the tree while the Skriptum is written in it.
+  - Whether the Skriptum becomes a registered `lecture_notes` surface of the instance, and with which sharing of the Google Doc.
+- Skriptum of the AI Academy, next steps for the session that continues it (handed over 2026-12-02). Start from `lecture-notes.md` in the workshop folder, then `skriptum-machart.md`, whose rules bind every change to the text.
+  - After further accepted samples, go through the slide deck of the week slide by slide including its images, sharpen the text against it and rebuild the reading copy. This pass was commissioned by the author on 2 December and has not begun. The Skriptum currently follows the generalised deck that its section links name.
+  - Run `curate review` on the revised Skriptum with a fresh context. Two independent readers reviewed the version before the last revision, none the version after it.
+  - Check the statements about software listed in `skriptum-quellenstand.md` in a real session of Claude Code and against the documentation, first among them that Claude Code in VS Code reads files outside the opened folder without further settings, because the reasoning of Hands-on 0 rests on it.
+  - Slide titles are aligned to the headings of the Skriptum only after the author has read the headings; the slides are changed by him or on his explicit instruction, and findings go to `deck-korrekturliste.md`.
+  - The course versions for students described at the end of `skriptum-machart.md` follow later.
+
 ## Entries
+
+### 2026-12-02 curated and handed over | Skriptum strand, register and profile of the AI Academy
+
+- **Trigger:** end of the session that rewrote the Skriptum; the author asked for curation, distillation and handoff.
+- **Found:** the register and the profile still described the AI Academy as planned although the week was taught from 23 to 27 November 2026; the journal entry of the rewrite stood at the end of the file instead of at the head of the entries; how the reading copy in Google Docs is built was recorded only in the docstring of the build script and in the session.
+- **Corrected:** `data/workshops.json` and `profile.md` name the instance as delivered, the profile's materials table points to the Skriptum files, and its module selection is marked as written before the week. The entry of the rewrite moved to its place.
+- **Changed:** `lecture-notes.md` gained the section on building the reading copy, with the import behaviour observed on 2 December 2026; `plan.md` gained the Skriptum in its active sequence; `## Open` gained the two points on the Skriptum.
+- **Evidence:** `python scripts/build_glossary.py --check` exits with 0. Curation ran against the project only (agent, Claude Code). No review by a fresh context read the revised Skriptum, and no statement was grounded against outside sources beyond those named in `skriptum-quellenstand.md`.
+
+### 2026-12-02 rewritten | Skriptum of the VetMed AI Academy by topic
+
+- **Source:** the generalised slide deck of the week, the author's instructions of 2 December 2026 on structure, terms, footnotes and cross references, and two independent reader reviews of the previous version.
+- **Target:** `workshops/2026-11-23-vetmed-ai-academy/`, with the eight Skriptum files, `skriptum-machart.md`, `skriptum-platzhalter.json`, `build_skriptum_html.py`, `deck-korrekturliste.md`, `skriptum-quellenstand.md` and `lecture-notes.md`.
+- **Result:** the Skriptum is structured by topic with one section per slide, carries a table of contents instead of cross references, resolves anthropomorphic verbs and keeps footnotes only for sources read in full. The two earlier versions by course days are marked `superseded`. `lecture-notes.md` points to the current files and to the private Google Doc built from them.
+- **Verification:** the build reports no unused placeholders and no unstyled elements; fonts, boxes and page breaks of the Google Doc were checked on its exported structure. Sources not read in full and unchecked statements about software are listed in `skriptum-quellenstand.md`. The author's acceptance of the text, the reconciliation with the deck of the week including its images, the event status in `data/workshops.json` and the release remain open.
 
 ### 2026-11-18 verified | Live site matches ee2bbce, session handed over
 
@@ -293,10 +322,3 @@ The operator requested a connection between the research starter and the Agentic
 - **Target:** `workshops/2026-09-16-kug-m3gim/`, the controlled Drive prompt file and this provenance index.
 - **Result:** the generic mobility exercise was replaced by a source-critical cast workflow based on daily programmes, season lists, biographies and object metadata. The exercise now models occurrences and participations, separates functions from stage roles, preserves multiple roles in one participation and keeps source-type differences visible. The repository contains the complete 63-slide English Markdown deck. The earlier Google Slides presentation remains unchanged as a visual reference.
 - **Verification:** the Drive prompt file was reloaded after replacement; the deck contains 63 slide-level headings and 64 Marp separators including the metadata boundary. The supplied PDFs and reference workbook were previously inspected. The exact Gemini prompt chain, validated JSON export, full teaching rehearsal, source-reuse permission and user acceptance remain open.
-
-### 2026-12-02 rewritten | Skriptum of the VetMed AI Academy by topic
-
-- **Source:** the generalised slide deck of the week, the author's instructions of 2 December 2026 on structure, terms, footnotes and cross references, and two independent reader reviews of the previous version.
-- **Target:** `workshops/2026-11-23-vetmed-ai-academy/`, with the eight Skriptum files, `skriptum-machart.md`, `skriptum-platzhalter.json`, `build_skriptum_html.py`, `deck-korrekturliste.md`, `skriptum-quellenstand.md` and `lecture-notes.md`.
-- **Result:** the Skriptum is structured by topic with one section per slide, carries a table of contents instead of cross references, resolves anthropomorphic verbs and keeps footnotes only for sources read in full. The two earlier versions by course days are marked `superseded`. `lecture-notes.md` points to the current files and to the private Google Doc built from them.
-- **Verification:** the build reports no unused placeholders and no unstyled elements; fonts, boxes and page breaks of the Google Doc were checked on its exported structure. Sources not read in full and unchecked statements about software are listed in `skriptum-quellenstand.md`. The author's acceptance of the text, the reconciliation with the deck of the week including its images, the event status in `data/workshops.json` and the release remain open.
