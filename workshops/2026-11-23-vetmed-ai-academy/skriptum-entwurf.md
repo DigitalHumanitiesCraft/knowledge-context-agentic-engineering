@@ -6,7 +6,8 @@ updated: 2026-11-28
 language: de
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Fable 5.2, Schreibagenten Claude Opus 5.5)
-status: draft
+status: superseded
+superseded-by: lecture-notes.md
 ---
 
 # Skriptum AI Academy 2026

@@ -7,7 +7,7 @@ status: draft
 
 # Begriffsblatt für das Skriptum Agentic Engineering für Hochschulen
 
-Dieses Blatt legt fest, wie das Skriptum seine Begriffe verwendet. Es fasst die Begriffsrunde vom 2. Dezember 2026 zusammen, also die Liste der unstrittigen Begriffe, die Rückmeldung des Autors dazu und die Durchsicht seiner Foliensätze aus 2026. Die genauen Wortlaute und ihre Quellen stehen in `begriffsmodell-entwurf.md`. Maßgeblich für die Lehrlinie bleibt `knowledge/terms.md`, in das die entschiedenen Fassungen später übernommen werden.
+Dieses Blatt legt fest, wie das Skriptum seine Begriffe verwendet. Es fasst die Begriffsrunde vom 2. Dezember 2026 zusammen, also die Liste der unstrittigen Begriffe, die Rückmeldung des Autors dazu und die Durchsicht seiner Foliensätze aus 2026. Die genauen Wortlaute und ihre Quellen stehen in `begriffsmodell-entwurf.md`. Maßgeblich für die Lehrlinie bleibt `knowledge/terms.md`, in das die entschiedenen Fassungen später übernommen werden. Für den Text des Skriptums gilt `skriptum-machart.md`. Wo dieses Blatt davon abweicht, etwa bei Verweisen zwischen Abschnitten, bei Fußnoten und bei vermenschlichenden Verben, gilt die Machart.
 
 ## Regeln
 

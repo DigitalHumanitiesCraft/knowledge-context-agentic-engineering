@@ -33,6 +33,20 @@ Die Liste sammelt, was beim Schreiben und Prüfen des Skriptums am Deck „Agent
 4. Die Folie zum Context Window kommt zweimal vor. Ob das Absicht ist, ist offen.
 5. Auf „Datei und Version“ schließt Version 2 der XML-Datei mit `<q>` statt mit `</q>`.
 6. Der Prompt auf „Hands-on 4“ verweist mit „vorherige Folie“ auf etwas, das Claude nicht sieht.
+7. Die Liste der LLMs nennt „Kimi K3.1 Pro“ und „GPT-6.2 Sol“, der Satz zu Artificial Analysis „Kimi K3“, das Kostenbeispiel und sein Link „GPT-6.1 Sol“. Ob das verschiedene Versionen oder Versehen sind, ist offen.
+8. Im Link zu Karpathys „Intro to Large Language Models“ fehlt vermutlich `watch?v=`.
+9. „Second Brain Vault“ sagt „für eine Person oder ein Team“. Die Website der Vorlage beschreibt den Vault für eine Person. Grundlage ist eine zusammenfassende Abfrage der Startseite vom 2. Dezember 2026.
+10. Auf „Follow-up-Prompts“ endet der README-Prompt mit „Lege es an“ ohne Punkt.
+
+## Stellen, an denen das Skriptum von den Folien abweicht
+
+Diese Abweichungen sind im Skriptum gewollt. Ob die Folien nachgezogen werden, entscheidet der Autor.
+
+1. Die Startdatei auf „Lokaler Webserver und start.bat“ hat den festen Port 8100. Im Test startete ein zweiter Server auf demselben Port ohne Fehlermeldung, und die Startdatei des Entwicklungsordners öffnete die Seite des Produktivordners. Das Skriptum zeigt deshalb eine geänderte, getestete Fassung, die den Port aus `port.txt` liest.
+2. Für den Weg zu den Daten nennt das Skriptum die Auswahl der Datei im Browser, weil im Test nur sie zuverlässig funktionierte. Die Folie legt das Laden aus dem Ordner `data` nahe.
+3. Sätze der Folien, die nur in der Schulung galten, übernimmt das Skriptum nicht, darunter „Nach der Woche kannst du …“ und zwei Zeilen zum Ablauf im Kurs.
+4. Der Prompt zum Refactoring ist im Skriptum zu einem vollständigen Satz ergänzt.
+5. Welche Teile der Folie zur Ordnerstruktur in Petrol hervorgehoben sind, ist im Folienexport nicht erkennbar. Das Skriptum nennt die Farbe nicht.
 
 ## Folientitel
 

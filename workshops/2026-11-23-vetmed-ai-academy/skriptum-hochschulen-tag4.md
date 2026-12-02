@@ -2,7 +2,8 @@
 title: "Agentic Engineering für Hochschulen. Skriptum, Tag 4"
 created: 2026-12-02
 language: de
-status: draft
+status: superseded
+superseded-by: lecture-notes.md
 ---
 
 ## Tag 4

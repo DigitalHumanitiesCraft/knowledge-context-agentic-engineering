@@ -17,7 +17,7 @@ Das durchgehende Beispiel ist eine Mitarbeiterin der Verwaltung, die den Dienstp
 
 ## Aufbau
 
-Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, keine Woche und keine einzelne Hochschule. Verweise gehen auf Abschnittstitel („im Abschnitt ‚Hands-on 0‘“), nie auf „Tag 1“ oder „gestern“. Was nur im Kurs galt („im Kurs hat die IT …“), steht in einer Fußnote.
+Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, keine Woche und keine einzelne Hochschule. Der Text verweist nicht auf andere Abschnitte. Sätze wie „das kennst du aus dem Abschnitt …“ oder „mehr dazu im Abschnitt …“ entfallen, ebenso „Tag 1“ oder „gestern“. Die Orientierung gibt ein kompaktes Inhaltsverzeichnis am Anfang des Skriptums. Eine Ausnahme gilt nur, wo ein Schritt ohne einen früheren nicht ausführbar ist. Dann nennt der Satz die Voraussetzung selbst („Dafür brauchst du ein Repository bei GitHub“). Was nur im Kurs galt, entfällt. Dass es eine Schulung gab, sagt der Text nur dort, wo es eine Empfehlung begründet, etwa im Abschnitt „Claude Code starten“.
 
 Jedes Kapitel beginnt mit `## <Kapiteltitel>` und einem kurzen Absatz dazu, was die Leserin danach kann.
 
@@ -39,7 +39,9 @@ Zwischenüberschriften `####` sind nur in langen Abschnitten erlaubt.
 
 Es gelten die Begriffe der Folien, im Wortlaut der Folien. Das Skriptum erklärt sie und ersetzt sie nicht durch eine eigene Vereinfachung. Eine Erklärung darf weglassen, aber nichts Falsches sagen.
 
-Wo eine Folie einen Begriff nur nennt und nicht definiert, erklärt das Skriptum ihn in eigenen Worten, und eine Fußnote sagt, dass die Erläuterung vom Skriptum stammt.
+Wo eine Folie einen Begriff nur nennt und nicht definiert, erklärt das Skriptum ihn in eigenen Worten. Eine Fußnote dazu gibt es nicht.
+
+Vermenschlichende Wörter werden im erklärenden Text aufgelöst. Ein LLM oder Agent „weiß“, „versteht“, „denkt“, „will“, „merkt sich“, „vergisst“, „übersieht“ oder „entscheidet“ nicht. Der Text sagt stattdessen, was technisch geschieht. Statt „was der Agent weiß“ steht „was dem Agent im Context Window vorliegt“. Statt „er merkt sich“ steht „Claude Code legt eine Notiz an“. Statt „er vergisst“ steht „es steht nicht mehr im Context Window“. Statt „er übersieht“ steht „das LLM berücksichtigt es nicht“. Wörtliche Folienzitate und die Fragen der Tabelle „Agentic Engineering“ bleiben, wie sie sind. Wo ein solches Zitat ein vermenschlichendes Wort enthält, löst der nächste Satz es auf. Tätigkeiten, die ein Werkzeug wirklich ausführt, bleiben („Claude Code liest die Datei“, „schreibt“, „führt aus“).
 
 Diese Begriffe stehen auf keiner Folie und werden im Skriptum nicht verwendet: Promptotype, Verification, Agentic Review, fachliches Urteil, Scholarly Validation, Critical Expert in the Loop, Agentic Coding, Informed Vibe Coding. Die Prüfungen heißen wie auf der Folie Test, Datenprüfung und Abnahmetest. Die Prüfung durch einen zweiten Agent heißt „Prüfung durch einen Subagent“.
 
@@ -51,9 +53,9 @@ Agentic Engineering wird so eingeführt, wie die Folie „Agentic Engineering“
 
 ## Fußnoten
 
-Der Haupttext bleibt ruhig. In Fußnoten stehen Quellen, Herkunft einer Aussage, Einschränkungen, Querverweise, Hinweise aus dem Kurs und was ungeprüft ist. Fußnoten sind Markdown-Fußnoten mit einem Kürzel je Datei, etwa `[^k4-1]`, damit sie beim Zusammenführen eindeutig bleiben. Die Fußnotentexte stehen am Ende der Datei. Einen Abschnitt „Quellen und Weiterführendes“ gibt es je Kapitel weiterhin, er sammelt die Quellen der Folien.
+Der Haupttext bleibt ruhig, und Fußnoten sind sparsam. Eine Fußnote steht nur in zwei Fällen. Sie nennt die Quelle einer Sachaussage, die jemand im Volltext gelesen hat, kurz als Autor oder Herausgeber, Jahr und Titel. Oder sie nennt eine Einschränkung, die die Leserin braucht, um richtig zu handeln. Nicht in Fußnoten gehören die Herkunft einer Erläuterung („stammt vom Skriptum“), Abweichungen von der Folie, Hinweise aus dem Kurs, Querverweise und Vermerke über Ungelesenes oder Ungeprüftes. Abweichungen von der Folie stehen in `deck-korrekturliste.md`, Ungelesenes und Ungeprüftes in `skriptum-quellenstand.md`. Als Richtwert hat ein Abschnitt höchstens zwei Fußnoten. Fußnoten sind Markdown-Fußnoten mit einem Kürzel je Datei, etwa `[^k4-1]`, damit sie beim Zusammenführen eindeutig bleiben. Die Fußnotentexte stehen am Ende der Datei. Einen Abschnitt „Quellen und Weiterführendes“ gibt es je Kapitel weiterhin, er sammelt die Quellen der Folien.
 
-Eine Quelle wird nur für das zitiert, was im gelesenen Text steht. Was nur die Folie einer Quelle zuschreibt, wird so gesagt („Die Folie stützt das auf …“).
+Eine Quelle wird nur für das zitiert, was im gelesenen Text steht. Eine Aussage, deren Quelle niemand gelesen hat, steht ohne Zuschreibung im Text oder entfällt, wenn sie ohne die Quelle nicht haltbar ist. Formeln wie „Die Folie stützt das auf …“ entfallen. Die Literatur der Folien bleibt in „Quellen und Weiterführendes“ als Leseliste stehen.
 
 ## Stil
 
@@ -105,7 +107,7 @@ Die Klammer nennt den Folientitel.
 - Wie man heute promptet (“Prompt Engineering ist so 2025!”)
 - System Prompts von Claude (Veröffentlichte System Prompts von Claude)
 - Agentic Engineering
-- Was ein Agent aus einem einzigen Prompt baut (“Few-shotted for Breakfast”), Titel am Folieninhalt prüfen
+- Software für die eigenen Arbeitsprozesse (“Few-shotted for Breakfast”)
 - Beispiele für Forschungswerkzeuge (fancy (research) tools & workflows)
 - Promptotyping im Überblick (Translating Research Data into Research Artefacts through Knowledge, Context, and Agentic Engineering)
 - Follow-up-Prompts (Live Demo: Follow-up-Prompts)
@@ -196,9 +198,9 @@ LLM steht für Large Language Model. Ein LLM hat eine einzige Grundfähigkeit. E
 
 Next Token Prediction heißt also, das nächste Token vorherzusagen. Schreibst du „Der Dienstplan für nächste“, dann ist „Woche“ ein sehr wahrscheinliches nächstes Token. „Banane“ ist sehr unwahrscheinlich. Das LLM wählt unter den wahrscheinlichen Fortsetzungen aus.
 
-> Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus.
+> Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus (~ Kontext).
 
-Woher weiß das LLM, was wahrscheinlich ist? Aus dem Training. Dafür wurden ihm sehr große Mengen Text vorgelegt, etwa Bücher, Webseiten und Programmcode. An diesen Texten hat es gelernt, welche Tokens üblicherweise aufeinander folgen. Niemand hat ihm einzelne Antworten einprogrammiert. Es hat Muster gelernt, und aus diesen Mustern setzt es fort.
+Woher kommen diese Wahrscheinlichkeiten? Aus dem Training. Dafür wurden ihm sehr große Mengen Text vorgelegt, etwa Bücher, Webseiten und Programmcode. An diesen Texten hat es gelernt, welche Tokens üblicherweise aufeinander folgen. Niemand hat ihm einzelne Antworten einprogrammiert. Es hat Muster gelernt, und aus diesen Mustern setzt es fort.
 
 Das hat eine wichtige Folge. Ein LLM schlägt beim Antworten nirgends nach.[^m-2] Fragst du, welche Ruhezeit zwischen zwei Diensten an deiner Hochschule gilt, bekommst du eine flüssige Antwort. Das LLM hat die Dienstvereinbarung deiner Hochschule aber nie gesehen. Es schreibt, was bei solchen Fragen üblicherweise steht. Die Antwort kann stimmen, sie kann auch falsch sein, und sie klingt in beiden Fällen gleich sicher.
 
@@ -228,12 +230,12 @@ Der Abschnitt nennt zuerst, was Claude Code ist und worin es sich von einem Chat
 
 **Meine Empfehlung für die Arbeit danach: Arbeite mit Claude Code in der Cloud. Du startest es in der Claude Desktop App oder direkt im Browser unter claude.ai/code. Der Agent arbeitet dann in einer abgeschotteten Umgebung und kommt an deinen Computer und deine Laufwerke gar nicht heran.**
 
-Es folgen drei Gründe (nichts installieren, läuft weiter, die Grenze ist eingebaut), die Schritte zum Start einer Cloud-Session (Browser claude.ai/code, in der Desktop App im Bereich Code die erste Einstellung unter dem Eingabefeld und dort eine Umgebung unter „Cloud“, Repository statt Ordner wählen und beim ersten Mal das GitHub-Konto verbinden, Aufgabe abschicken, zwischendurch im Browser, in der App oder am Telefon nachsehen, am Ende die Änderungen ansehen und zustimmen) und zwei Einschränkungen (eine Cloud-Session braucht ein Repository bei GitHub, bis dahin lokal arbeiten, und ins Repository kommen nur Beispieldaten). Quellen sind die Seiten „Use Claude Code in the cloud“ und „Use Claude Code Desktop“ der Dokumentation, Stand Dezember 2026. Die Schnellstart-Seite ist noch ungelesen, die Klicks zum Verbinden von GitHub bleiben deshalb allgemein.
+Es folgen drei Gründe (nichts installieren, läuft weiter, die Grenze ist eingebaut), die Schritte zum Start einer Cloud-Session (Browser claude.ai/code, in der Desktop App im Bereich Code die erste Einstellung unter dem Eingabefeld und dort eine Umgebung unter „Cloud“, Repository statt Ordner wählen und beim ersten Mal das GitHub-Konto verbinden, Aufgabe abschicken, zwischendurch im Browser, in der App oder am Telefon nachsehen, am Ende die Änderungen ansehen und zustimmen) und zwei Einschränkungen (eine Cloud-Session braucht ein Repository bei GitHub, bis dahin lokal arbeiten, und ins Repository kommen nur Beispieldaten). Quellen sind die Seiten „Use Claude Code in the cloud“, „Use Claude Code Desktop“ und „Get started with Claude Code in the cloud“ der Dokumentation, Stand Dezember 2026. Die Schnellstart-Seite ist am 2. Dezember 2026 im Volltext gelesen, auf ihr beruhen die Schritte zum Verbinden von GitHub.
 
-Dann kommt der lokale Teil mit dem Governance-Beispiel. Die Folie zur AI Governance unterscheidet beim Zugriff drei Stufen, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner. Claude Code in VS Code erreicht ohne weitere Einstellungen auch Dateien außerhalb des geöffneten Ordners und liegt damit auf der Stufe „weitreichend“, für die die Folie sagt: Schon Lesen ist sensibel, Zugriff reduzieren, keine pauschale Freigabe. Beispiel: Claude öffnet auf der Suche nach Daten eine Datei im Nachbarordner mit Krankenständen, ändert nichts, und doch ist der Inhalt an den Anbieter des LLM gegangen. Deshalb zuerst den Arbeitsordner technisch begrenzen (Abschnitt „Hands-on 0“), dann die erste Aufgabe stellen. Danach folgen Terminal, die drei Befehle, VS Code und die Extension mit den Sätzen der Folie als Blockzitat.
+Dann kommt der lokale Teil mit dem Governance-Beispiel. Die Folie zur AI Governance unterscheidet beim Zugriff drei Stufen, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner. Claude Code in VS Code erreicht ohne weitere Einstellungen auch Dateien außerhalb des geöffneten Ordners und liegt damit auf der Stufe „weitreichend“, für die die Folie sagt: Schon Lesen ist sensibel, Zugriff reduzieren, keine pauschale Freigabe. Beispiel: Claude öffnet auf der Suche nach Daten eine Datei im Nachbarordner mit Krankenständen, ändert nichts, und doch ist der Inhalt an den Anbieter des LLM gegangen. Deshalb zuerst den Arbeitsordner technisch begrenzen, dann die erste Aufgabe stellen. Danach folgen Terminal, die drei Befehle, VS Code und die Extension mit den Sätzen der Folie als Blockzitat.
 
-Der Abschnitt „Desktop App und Cloud im Vergleich“ ist danach kurz und verweist zurück.
+Der Abschnitt „Desktop App und Cloud im Vergleich“ ist danach kurz und wiederholt die Empfehlung nicht.
 
 ### Agentic Engineering
 
-Die Tabelle der Folie bleibt stehen. Danach folgen drei Zwischenüberschriften `####` für Context Engineering, Harness Engineering und Loop Engineering. Jede Zeile der Tabelle steht als Blockzitat und wird mit einem Beispiel erklärt. Die Einleitungen lauten sinngemäß: „Context Engineering fragt, was der Agent vor sich hat. Dazu gehören Projektdateien, Memory und Skills.“ „Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Konnektoren, Subagents und Hooks.“ „Loop Engineering betrifft Arbeit, die ohne dich läuft, also Loops und Workflows.“ Der Abschnitt erklärt den Unterschied zwischen einer Regel in der CLAUDE.md, die im Context Window liegt, und einem Hook, der außerhalb des LLM läuft, und schließt mit drei Alltagsbeispielen, an welcher der Fragen ein Problem liegt.
+Die Tabelle der Folie bleibt stehen. Danach folgen drei Zwischenüberschriften `####` für Context Engineering, Harness Engineering und Loop Engineering. Jede Zeile der Tabelle wird unter ihrer Zwischenüberschrift mit einem Beispiel erklärt, ohne die Zeile als Zitat zu wiederholen. Die Einleitungen lauten sinngemäß: „Context Engineering fragt, was der Agent vor sich hat. Dazu gehören die Anweisungsdatei und die Wissensdokumente, Memory und Skills.“ „Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Konnektoren, Subagents und Hooks.“ „Loop Engineering betrifft Arbeit, die ohne dich läuft, also Loops und Workflows.“ Der Abschnitt erklärt den Unterschied zwischen einer Regel in der CLAUDE.md, die im Context Window liegt, und einem Hook, der außerhalb des LLM läuft, und schließt mit drei Alltagsbeispielen, an welcher der Fragen ein Problem liegt.
