@@ -7,7 +7,7 @@ status: draft
 
 ## 4. Mit dem Agent arbeiten
 
-Nach diesem Kapitel baust du einen Prompt so auf, dass Ziel, Rückfragen und Freigaben darin stehen, bevor Claude arbeitet. Du kennst die drei Disziplinen des Agentic Engineering und weißt, was davon im Context Window landet. Du schreibst User Stories mit Prüffällen, ordnest einen Projektordner und verbesserst einen ersten Prototyp mit gezielten *Follow-up-Prompts*. Du gibst Teilaufgaben an Subagents ab und verstehst, wie ein AI Agent über Tool Use Schritt für Schritt vorgeht. Außerdem weißt du, warum Wissensdokumente in Markdown stehen und was in eine `CLAUDE.md` gehört.
+Nach diesem Kapitel baust du einen Prompt so auf, dass Ziel, Rückfragen und Freigaben darin stehen, bevor Claude arbeitet. Du kennst die drei Disziplinen des Agentic Engineering und weißt, was davon im Context Window landet. Du schreibst User Stories mit Prüffällen, ordnest einen Projektordner und verbesserst einen ersten Prototyp mit gezielten *Follow-up-Prompts*. Du gibst Teilaufgaben an Subagents ab und verstehst, wie ein AI Agent über Tool Use Schritt für Schritt vorgeht. Außerdem weißt du, warum dein Projektwissen in Markdown steht und was in eine `CLAUDE.md` gehört.
 
 ### Wie man heute promptet
 
@@ -20,7 +20,7 @@ Hier lernst du, woraus ein brauchbarer Prompt heute besteht. *Prompt Engineering
 3. Erfolgskriterien festlegen und die Wirkung des Prompts an den Ergebnissen prüfen. Ein Erfolgskriterium sagt, woran du erkennst, dass das Ergebnis stimmt. Für die Dienstplan-Übersicht kann das heißen, dass jede Abwesenheit aus der Excel-Liste in der Übersicht erscheint. Trifft das nicht zu, änderst du den Prompt und prüfst noch einmal.
 4. Relevanten Kontext bereitstellen, Ergebnisse überprüfen lassen und kritische Perspektiven einholen. Kontext ist alles, was dem LLM für die Aufgabe vorliegen muss, etwa die Bedeutung der Kürzel in deiner Liste. Überprüfen lassen kannst du ein Ergebnis zum Beispiel durch einen Subagent, dem Claude die Prüfung überträgt. Eine kritische Perspektive holst du ein, indem du Claude fragst, was gegen seinen eigenen Vorschlag spricht.
 
-Wie das zusammen aussieht, zeigt ein Prompt, mit dem Claude eine Wissensbasis zu einem Thema recherchiert und aufbaut:
+Alle vier Grundsätze stecken in diesem Prompt, mit dem Claude eine Wissensbasis zu einem Thema recherchiert und aufbaut:
 
 ```
 Ich möchte eine Wissensbasis zu „Agentic Engineering und Governance“ aufbauen, zugeschnitten auf meine Arbeit und meine Organisation. Antworte kompakt, sachlich und ohne technische Vorkenntnisse verständlich.
@@ -43,7 +43,7 @@ Jeder Teil dieses Prompts erfüllt eine Funktion:
 4. „Warte auf meine Antworten“ und „warte auf mein OK“ steuern Prozess und Freigaben. Die Recherche beginnt erst, wenn du Aufteilung, Qualitätskriterien und geplante Dokumente gesehen hast.
 5. Die letzten Zeilen legen Vorgaben und Nachweise fest. Damit lässt sich jede Aussage bis zu ihrer Quelle zurückverfolgen.
 
-Die Länge eines Prompts ergibt sich aus diesen Funktionen. Für eine kleine Aufgabe in einem eingerichteten Projekt genügt oft ein Satz, weil Regeln und Wissen schon in der `CLAUDE.md` und in den Wissensdokumenten stehen. Für den Dienstplan reicht dann etwa „Zeig in der Übersicht auch die Feiertage an.“
+Die Länge eines Prompts ergibt sich aus diesen Funktionen. Für eine kleine Aufgabe in einem eingerichteten Projekt genügt oft ein Satz, weil Regeln und Wissen schon in der `CLAUDE.md` und in den Dateien in `knowledge/` stehen. Für den Dienstplan reicht dann etwa „Zeig in der Übersicht auch die Feiertage an.“
 
 ### System Prompts von Claude
 
@@ -51,7 +51,7 @@ Die Länge eines Prompts ergibt sich aus diesen Funktionen. Für eine kleine Auf
 
 Hier lernst du, was ein System Prompt ist und warum ein Chatbot nie allein mit deinem Prompt arbeitet. Ein **System Prompt** ist ein Text des Anbieters, den das LLM vor deiner ersten Nachricht erhält.
 
-Ein System Prompt steht am Anfang jeder Unterhaltung in claude.ai, in den Desktop-Apps und in den mobilen Apps. Du siehst diesen Text nicht. Fragst du in claude.ai, bis wann Claudes Trainingswissen reicht, stammt die Antwort vermutlich aus einem Abschnitt dieses Textes.
+Ein System Prompt steht am Anfang jeder Unterhaltung in claude.ai, in den Desktop-Apps und in den mobilen Apps. Du siehst diesen Text nicht. Fragst du in claude.ai, bis wann Claudes Trainingswissen reicht, kann die Antwort aus einem Abschnitt dieses Textes stammen.
 
 Er gibt Claude aktuelle Informationen, etwa zu den Modellen und Produkten von Anthropic, und fördert bestimmtes Verhalten, etwa sachliche und objektive Antworten. Mit „Modellen“ sind hier die LLMs von Anthropic gemeint. Die Trainingsdaten eines LLM enden zu einem bestimmten Zeitpunkt. Welche LLMs und Produkte es heute gibt, kommt deshalb erst über den System Prompt ins Context Window.
 
@@ -74,7 +74,7 @@ Ein Blick in diese Fassung zeigt, woher manche Eigenheit einer Antwort kommt. De
 
 [Zur Folie „Agentic Engineering“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h318710e0a9968ff0_6_319)
 
-Hier lernst du, womit du steuerst, was einem AI Agent im Context Window vorliegt, was er tun darf und was ohne dich läuft. **Agentic Engineering** steht auf der Folie als Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. Jede Zeile der Tabelle beantwortet eine Frage.
+Hier lernst du, womit du steuerst, was einem AI Agent im Context Window vorliegt, was er tun darf und was ohne dich läuft. **Agentic Engineering** steht auf der Folie als Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. In jeder Zeile der Tabelle steht eine Frage, auf die ein Baustein antwortet.
 
 | Disziplin | Baustein | Frage | Beispiel | Im Context Window |
 |---|---|---|---|---|
@@ -92,29 +92,27 @@ Die Angaben in Klammern sagen, woraus etwas besteht. „.md“ steht für eine M
 
 #### Context Engineering
 
-**Context Engineering** fragt, was der Agent vor sich hat. Dazu gehören die Anweisungsdatei und die Wissensdokumente, Memory und Skills.
+**Context Engineering** fragt, was der Agent vor sich hat. Dazu gehören die Anweisungsdatei und die Wissensdokumente, Memory und Skills. Ein **Wissensdokument** ist eine Markdown-Datei im Ordner `knowledge/`, die festhält, was du über Aufgabe, Daten und Anforderungen weißt, etwa `data.md` mit der Beschreibung der Excel-Spalten.
 
-Die Frage „Was weiß der Agent?“ meint, welche Projektdateien im Context Window liegen. Die Anweisungsdatei `CLAUDE.md` liest Claude Code zu Beginn jeder Session. Die Wissensdokumente im Ordner `knowledge/` liest es erst, wenn eine Aufgabe sie verlangt. Ein **Wissensdokument** ist eine Markdown-Datei in `knowledge/`, die festhält, was du über Aufgabe, Daten und Anforderungen weißt, etwa `data.md` mit der Beschreibung der Excel-Spalten. Soll Claude die Dienstplan-Übersicht um Urlaubstage erweitern, braucht es `data.md`. Das Protokoll der letzten Teamsitzung braucht es dafür nicht. Bei jeder Aufgabe fragst du also, was hineingehört und was draußen bleibt.
+Die Frage „Was weiß der Agent?“ meint, welche Projektdateien im Context Window liegen. Die Anweisungsdatei `CLAUDE.md` liest Claude Code zu Beginn jeder Session, die Wissensdokumente erst, wenn eine Aufgabe sie verlangt. Soll Claude die Dienstplan-Übersicht um Urlaubstage erweitern, braucht es `data.md`. Das Protokoll der letzten Teamsitzung braucht es dafür nicht. Bei jeder Aufgabe fragst du also, was hineingehört und was draußen bleibt.
 
-Die Frage „Was hat er sich gemerkt?“ meint Memory, also Notizen, die Claude Code selbst anlegt, etwa dass Wochen im Dienstplan am Montag beginnen. Von ihrer Indexdatei `MEMORY.md` lädt Claude Code zu Beginn jeder Session den Anfang, die Notizen selbst liest es bei Bedarf.[^k4-1]
+Die Frage „Was hat er sich gemerkt?“ meint Memory, also Notizen, die Claude Code selbst anlegt, etwa dass Wochen im Dienstplan am Montag beginnen, und in späteren Sessions bei Bedarf wieder liest.[^k4-1]
 
 Ein **Skill** ist ein aufgeschriebener Arbeitsablauf in einer Datei `SKILL.md`, den Claude Code bei Bedarf lädt. Er kann Skripte enthalten. Erstellst du jeden Monat aus dem Dienstplan dieselbe Übersicht für die Abteilungsleitung, kann ein Skill die Schritte dafür festhalten. Du erklärst den Ablauf dann nur einmal. Bis er gebraucht wird, belegt im Context Window nur seine kurze Beschreibung Platz.
 
 #### Harness Engineering
 
-**Harness Engineering** gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Konnektoren, Subagents und Hooks.
+**Harness Engineering** gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Connectors, Subagents und Hooks.
 
-Claude Code ist ein Harness, Codex ein weiterer. Jeder Harness legt dem LLM in jeder Session seinen eigenen System Prompt vor.
+Claude Code ist ein Harness, Codex ein weiterer. Im Context Window steht vom Harness sein System Prompt.
 
 Werkzeuge sind die Handlungen, die der Agent anfordern kann, etwa einen Befehl im Terminal ausführen, eine Datei lesen oder eine Datei schreiben. Das LLM fordert ein Werkzeug an, der Harness führt es aus. Der Harness legt dem LLM dafür eine Beschreibung jedes Werkzeugs vor. Diese Beschreibungen heißen Tool-Definitionen. Auch die Ergebnisse landen im Context Window. Liest Claude deine ganze Excel-Liste ein, steht danach ihr ganzer Inhalt dort.
 
-Ein Konnektor verbindet den Harness über MCP mit einem anderen Dienst, etwa mit Google Drive, dem Mailpostfach oder dem Kalender. Er bringt eigene Werkzeuge mit, deren Tool-Definitionen zum Teil erst bei Bedarf ins Context Window kommen. Mit einem Kalender-Konnektor könnte Claude etwa Abwesenheiten aus dem Abteilungskalender lesen.
+Ein Connector verbindet den Harness über MCP mit einem anderen Dienst, etwa mit Google Drive, dem Mailpostfach oder dem Kalender. Er bringt eigene Werkzeuge mit, deren Tool-Definitionen zum Teil erst bei Bedarf ins Context Window kommen. Mit einem Connector zum Kalender könnte Claude etwa Abwesenheiten aus dem Abteilungskalender lesen.
 
 Subagents sind weitere Agents, an die der Hauptagent abgegrenzte Aufgaben abgibt. Ins Context Window des Hauptagents kommt nur ihr Ergebnis.
 
-Ein Hook ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Er kann das LLM außerdem an etwas erinnern, indem er eine Rückmeldung in das Context Window gibt, und er kann loggen, also festhalten, was geschehen ist. Ein Hook für den Dienstplan könnte jeden Zugriff auf den Ordner mit den Krankenstandsmeldungen sperren.
-
-Weil ein Hook außerhalb des LLM läuft, sperrt er verlässlicher als eine Regel in der `CLAUDE.md`, und für Aktionen, die in jedem Fall blockiert werden sollen, empfiehlt die Dokumentation von Claude Code deshalb einen Hook.[^k4-2]
+Ein Hook kann eine Aktion vor ihrer Ausführung sperren, das LLM über eine Rückmeldung im Context Window an etwas erinnern und loggen, also festhalten, was geschehen ist. Ein Hook für den Dienstplan könnte jeden Zugriff auf den Ordner mit den Krankenstandsmeldungen sperren. Weil ein Hook außerhalb des LLM läuft, sperrt er verlässlicher als eine Regel in der `CLAUDE.md`, und für Aktionen, die in jedem Fall blockiert werden sollen, empfiehlt die Dokumentation von Claude Code deshalb einen Hook.[^k4-2]
 
 #### Loop Engineering
 
@@ -127,7 +125,7 @@ Ein Loop ist ein Ablauf, der sich wiederholt. Ein Workflow ist eine feste Folge 
 Mit den Fragen der Tabelle ordnest du ein Problem ein, etwa im Dienstplan:
 
 1. Die Übersicht zeigt das Kürzel „HO“ als unbekannten Dienst, obwohl es Homeoffice bedeutet. Das Problem liegt bei der Frage „Was weiß der Agent?“. Die Bedeutung des Kürzels steht in keiner Datei, die Claude vorliegt. Ein Satz in `data.md` löst es.
-2. Claude soll Abwesenheiten aus dem Abteilungskalender übernehmen, erreicht den Kalender aber nicht. Das Problem liegt bei der Frage „Was erreicht er anderswo?“. Dafür bräuchte es einen Konnektor, und zuerst die Entscheidung, ob Claude den Kalender lesen darf.
+2. Claude soll Abwesenheiten aus dem Abteilungskalender übernehmen, erreicht den Kalender aber nicht. Das Problem liegt bei der Frage „Was erreicht er anderswo?“. Dafür bräuchte es einen Connector, und zuerst die Entscheidung, ob Claude den Kalender lesen darf.
 3. Du startest die Prüfung der Liste jeden Montag von Hand und vergisst sie in Urlaubswochen. Das Problem liegt bei der Frage „Was läuft autonom?“ und gehört zum Loop Engineering.
 
 ### Software für die eigenen Arbeitsprozesse
@@ -156,7 +154,7 @@ Beispiele für den heutigen Stand sind zwei Beiträge eines KI-Forschers auf X, 
 
 Hier lernst du an Werkzeugen, die mit AI Agents für die Forschung entstanden sind, wie die Arbeit mit einem Agent im Alltag aussieht.
 
-Gemeinsam mit Forschenden entwickeln wir iterativ spezialisierte Forschungswerkzeuge und Workflows. „Wir“ meint hier Digital Humanities Craft. Iterativ heißt, in mehreren Runden. Nach jeder Runde sehen sich die Forschenden das Werkzeug an, und ihre Rückmeldung fließt in die nächste Runde ein. AI Agents im AI Harness ermöglichen eine schnelle Umsetzung, meist als statische Anwendungen im Browser. Eine statische Anwendung ist eine Seite, die ohne eigenen Server und ohne Datenbank im Browser läuft. Dazu gehören diese Beispiele:
+Gemeinsam mit Forschenden entwickeln wir iterativ spezialisierte Forschungswerkzeuge und Workflows. „Wir“ meint hier Digital Humanities Craft. Iterativ heißt, in mehreren Runden. Nach jeder Runde sehen sich die Forschenden das Werkzeug an, und ihre Rückmeldung fließt in die nächste Runde ein. AI Agents im AI Harness ermöglichen eine schnelle Umsetzung, meist als statische Anwendungen im Browser. Eine statische Anwendung ist eine Seite, die vollständig im Browser läuft. Sie braucht keinen eigenen Server, also keinen Rechner, der im Hintergrund Anfragen beantwortet, und keine Datenbank. Dazu gehören diese Beispiele:
 
 - Regesta Assertive Edition mit ihren Regesten, also kurzen Inhaltsangaben von Urkunden
 - teiCrafter
@@ -196,7 +194,7 @@ Am Ende einer Runde liegt mehr vor als die lauffähige Fassung. Für den Dienstp
 
 [Zur Folie „Live Demo: Follow-up-Prompts“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h484fb1073ddde943_6_15)
 
-Hier lernst du, wie du einen ersten Prototyp mit Follow-up-Prompts gezielt verbesserst. Ein Follow-up-Prompt ist ein Prompt, der auf ein vorhandenes Ergebnis antwortet. Die Prompts setzen voraus, dass Claude aus `knowledge/` und `data/` schon einen Prototyp gebaut hat, den du im Browser öffnen und ausprobieren kannst. Im Beispiel ist das die Dienstplan-Übersicht. Gibt es den Prototyp noch nicht, lässt du ihn zuerst bauen, etwa mit dem Prompt „Bau aus knowledge/ und data/ einen ersten Prototyp, den ich im Browser öffnen kann. Sag mir vorher, was du baust.“
+Hier lernst du, wie du einen ersten Prototyp mit Follow-up-Prompts gezielt verbesserst. Die Prompts setzen voraus, dass Claude aus `knowledge/` und `data/` schon einen Prototyp gebaut hat, den du im Browser öffnen und ausprobieren kannst. Im Beispiel ist das die Dienstplan-Übersicht. Gibt es den Prototyp noch nicht, lässt du ihn zuerst bauen, etwa mit dem Prompt „Bau aus knowledge/ und data/ einen ersten Prototyp, den ich im Browser öffnen kann. Sag mir vorher, was du baust.“
 
 Wähl den Prompt, der zu deiner Beobachtung passt, und prüf nach jeder Änderung dieselbe Stelle im Browser.
 
@@ -224,13 +222,13 @@ Wähl den Prompt, der zu deiner Beobachtung passt, und prüf nach jeder Änderun
    Lass einen Subagenten die Anwendung kritisch gegen knowledge/ prüfen. Ändere nichts, wir besprechen seine Befunde.
    ```
 
-5. Lass aus den Prüffällen Tests schreiben, also kleine Programme, die das Ergebnis automatisch prüfen, und danach Vorschläge für ein *Refactoring* machen, also zum Aufräumen des Codes.
+5. Lass aus den Prüffällen Tests schreiben, also kleine Programme, die das Ergebnis automatisch prüfen, und danach Vorschläge für ein *Refactoring* machen, also zum Aufräumen des Programmcodes.
 
    ```
    Schreib Tests aus den Prüffällen in specification.md. Was sollten wir danach refactoren? Liste und begründe.
    ```
 
-6. Bring die Wissensbasis auf den Stand, den die nächste Session oder eine Kollegin braucht. Der letzte Satz des Prompts lässt Claude den Stand committen, also mit Git als Version festhalten. Git ist ein Programm, das Stände eines Ordners als Versionen speichert. Lass den Satz weg, solange dein Ordner noch nicht mit Git arbeitet.
+6. Bring die Wissensbasis auf den Stand, den die nächste Session oder eine Kollegin braucht. Der letzte Satz des Prompts lässt Claude den Stand committen, also mit Git als Version festhalten. Lass den Satz weg, solange dein Ordner noch nicht mit Git arbeitet.
 
    ```
    Was muss jemand wissen, um das Projekt weiterzuführen? Bring knowledge/ auf den aktuellen Stand, ohne Belege und offene Fragen zu verlieren. Sag mir vorher, was du ändern willst. Committe danach den Stand.
@@ -349,7 +347,7 @@ Der erste Punkt ist wichtig, weil ein Subagent nur mit einem eigenen System Prom
 
 Ein Review durch einen Subagent garantiert keine Richtigkeit. Auch der Subagent arbeitet mit einem LLM, und seine Befunde können falsch sein. Prüf sie deshalb an der Anwendung und an `knowledge/`, bevor du sie umsetzen lässt.
 
-Sollen mehrere Sessions von Claude Code als Team zusammenarbeiten und sich gegenseitig Nachrichten schicken, gibt es dafür Agent Teams. Sie sind derzeit experimentell und standardmäßig ausgeschaltet.[^k4-4]
+Sollen mehrere Sessions von Claude Code als Team zusammenarbeiten und sich gegenseitig Nachrichten schicken, gibt es dafür Agent Teams. Sie sind experimentell und standardmäßig ausgeschaltet.[^k4-4]
 
 ### Subagents in Claude Code
 
@@ -357,11 +355,11 @@ Sollen mehrere Sessions von Claude Code als Team zusammenarbeiten und sich gegen
 
 Hier lernst du, worauf du achtest, während Subagents in Claude Code arbeiten.
 
-Jeder Subagent bekommt vom *Main Agent* einen eigenen Prompt mit Auftrag und Kontext. Main Agent ist das englische Wort für den Hauptagent.
+Jeder Subagent bekommt vom Hauptagent, englisch *Main Agent*, einen eigenen Prompt mit Auftrag und Kontext.
 
-Die *Agent Map* zeigt, wie der Main Agent die Arbeit aufteilt. Jeder Subagent arbeitet in einem eigenen Context Window und gibt nur sein Ergebnis zurück. Die Agent Map ist die Darstellung auf der Folie mit dem Hauptagent und seinen Subagents.
+Die *Agent Map* zeigt, wie der Hauptagent die Arbeit aufteilt, also welche Subagents er mit welchem Auftrag startet.
 
-Prüfe angeforderte Befehle vor der Freigabe. Die eingerichteten Ordnergrenzen und Hooks gelten auch für die Arbeit der Subagents. Prüf jeden Befehl auch dann, wenn viele Rückfragen hintereinander kommen, denn ein freigegebener Befehl kann durch die Lücken der Absicherung laufen und innerhalb des Ordners ohnehin alles ändern, etwa in `knowledge/`.
+Prüfe angeforderte Befehle vor der Freigabe. Die eingerichteten Ordnergrenzen und Hooks gelten auch für die Arbeit der Subagents. Prüf jeden Befehl auch dann, wenn viele Rückfragen hintereinander kommen. Innerhalb des Ordners kann ein freigegebener Befehl alles ändern, etwa in `knowledge/`.
 
 Willst du sehen, welchen Auftrag ein Subagent bekommt, bitte Claude, ihn vorher zu zeigen. Für den Dienstplan könnte das so lauten:
 
@@ -406,7 +404,7 @@ cat .\project.md
 | 4 | alles Bisherige, dazu die neue Liste | Werkzeugaufruf `cat .\project.md` | liest die Datei und gibt ihren Inhalt zurück |
 | 5 | alles Bisherige, dazu den Inhalt von `project.md` | Antwort mit der Zusammenfassung | zeigt dir die Antwort, die Schleife endet |
 
-Im ersten Durchgang steht im vorgelegten Text auch, dass es ein Werkzeug für Terminalbefehle gibt. Die wahrscheinlichste sinnvolle Fortsetzung ist ein Werkzeugaufruf, der nachsieht, was im Ordner liegt. Im zweiten Durchgang liegt dem LLM das Ergebnis vor. Weil zwischen den Aufrufen nichts im LLM erhalten bleibt, legt der Harness ihm dazu den ganzen bisherigen Verlauf noch einmal vor. Erst daraus ergibt sich, dass es einen Ordner `knowledge` gibt und dass der nächste Schritt dorthin führt.
+Im ersten Durchgang steht im vorgelegten Text auch, dass es ein Werkzeug für Terminalbefehle gibt. Die wahrscheinlichste sinnvolle Fortsetzung ist ein Werkzeugaufruf, der nachsieht, was im Ordner liegt. Im zweiten Durchgang liegt dem LLM mit dem ganzen bisherigen Verlauf auch das Ergebnis vor. Erst daraus ergibt sich, dass es einen Ordner `knowledge` gibt und dass der nächste Schritt dorthin führt.
 
 Bei Tool Use ruft der Agent externe Werkzeuge auf. Hier wählt er die Befehle selbst und berücksichtigt ihre Ergebnisse bei der nächsten Entscheidung. Technisch heißt „selbst wählen“, dass das LLM den nächsten Werkzeugaufruf als wahrscheinliche Fortsetzung des vorgelegten Textes erzeugt.
 

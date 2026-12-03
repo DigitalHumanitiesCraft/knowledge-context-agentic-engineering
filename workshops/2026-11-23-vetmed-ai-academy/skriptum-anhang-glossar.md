@@ -11,7 +11,7 @@ status: draft
 
 Mit drei lokalen Workflows verarbeitest du Daten, die deinen Rechner nicht verlassen sollen.
 
-Alles, was Claude Code liest, geht an den Anbieter des LLM. Für Mails mit Personenbezug, interne Dokumente oder Aufnahmen von Besprechungen verarbeiten die drei Workflows die Daten deshalb mit Code und einem lokalen LLM auf deinem Rechner. Erst ein geprüftes Ergebnis geht an einen Cloud-Agent weiter. Das lokale LLM läuft über Ollama. Das ist ein Programm, das LLMs auf den eigenen Rechner lädt und dort ausführt.
+Weil alles, was Claude Code liest, an den Anbieter des LLM geht, verarbeiten die drei Workflows Mails mit Personenbezug, interne Dokumente oder Aufnahmen von Besprechungen mit Code und einem lokalen LLM auf deinem Rechner. Erst ein geprüftes Ergebnis geht an einen Cloud-Agent weiter. Das lokale LLM läuft über Ollama. Das ist ein Programm, das LLMs auf den eigenen Rechner lädt und dort ausführt.
 
 Jeder Workflow ist eine *Pipeline*. Eine Pipeline ist eine Folge von Programmschritten, in der jeder Schritt das Ergebnis des vorigen weiterverarbeitet. Jeder Workflow liegt als Skill im Repository `knowledge-context-agentic-engineering` und läuft zuerst mit fiktiven Testdaten. Bevor Claude etwas installiert, erklärt es dir, was die Pipeline tut, was fehlt und wie viel Platz sie braucht. Installiert wird erst nach deiner Freigabe. Mit vertraulichen eigenen Daten führst du die Befehle selbst in deinem Terminal aus. Claude nennt dir dann nur Befehlszeilen und Pfade und liest ein Ergebnis erst, wenn du es ihm übergibst.
 
@@ -174,15 +174,15 @@ Die Links geben den Stand vom November 2026 wieder.
 
 ## Glossar
 
-Das Glossar führt die Begriffe der Folien und des Skriptums in alphabetischer Ordnung, jeweils mit der Bestimmung, die auch im Text gilt.
+Die Begriffe stehen in alphabetischer Ordnung, jeweils mit der Bestimmung, die auch im Text gilt.
 
 ### Abnahmetest
 
-Ein Abnahmetest ist eine Prüfung, bei der ein Agent nur Spezifikation und Seite kennt, Aufgaben im Browser erledigt und berichtet, wo es hakt. Von deinem Projekt liegen im Context Window des Agent dabei nur Spezifikation und Seite.
+Ein Abnahmetest ist eine Prüfung der Bedienung. Einem Agent liegen dabei nur Spezifikation und Seite vor, den Code liest er nicht. Er erledigt Aufgaben im Browser und berichtet, wo es hakt.
 
 ### Agent Team
 
-Ein Agent Team besteht aus einer Session als Team Lead und weiteren eigenständigen Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
+Ein Agent Team besteht aus einer Session als Team Lead, die die Arbeit verteilt, und weiteren eigenständigen Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
 
 ### Agentenschleife
 
@@ -190,7 +190,7 @@ Die Agentenschleife ist der wiederholte Ablauf, in dem das LLM eine Aktion anfor
 
 ### Agentic Engineering
 
-Agentic Engineering ist der Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. Die Tabelle der Folie ordnet jeder Disziplin Bausteine und Fragen zu.
+Agentic Engineering ist der Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. Mit ihnen steuerst du, was einem AI Agent im Context Window vorliegt, was er tun darf und was ohne dich läuft.
 
 ### AGENTS.md und CLAUDE.md
 
@@ -214,7 +214,7 @@ Ein Commit ist ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu jedem
 
 ### Connector
 
-Ein Connector, deutsch Konnektor, ist eine eingerichtete Anbindung, über die Claude Code einen anderen Dienst erreicht, etwa einen Kalender oder ein Mailpostfach. Die meisten Connectors nutzen dafür MCP.
+Ein Connector ist eine fertig eingerichtete Anbindung, über die Claude externe Dienste erreicht, etwa einen Kalender oder ein Mailpostfach. Connectors werden über MCP angeschlossen.
 
 ### Context Engineering
 
@@ -226,7 +226,7 @@ Context Rot beschreibt, wie die Fähigkeit des LLMs zum Abruf und zur Nutzung re
 
 ### Context Window
 
-Das Context Window ist der begrenzte Arbeitsbereich des LLMs. Es enthält die Eingabe und die bisher erzeugten Tokens.
+Das Context Window ist der begrenzte Arbeitsbereich des LLM. Es enthält alles, was dem LLM gerade vorliegt, also die Eingabe und die bisher erzeugten Tokens. Sein Platz wird in Tokens gemessen.
 
 ### Datenprüfung
 
@@ -242,11 +242,11 @@ Ein Frontier-LLM gehört zu den jeweils leistungsfähigsten LLMs. Was diese LLMs
 
 ### Harness Engineering
 
-Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Konnektoren, Subagents und Hooks.
+Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu gehören der Harness selbst, seine Werkzeuge, Connectors, Subagents und Hooks.
 
 ### Hook
 
-Ein Hook ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Er läuft außerhalb des LLM und wirkt deshalb immer, anders als eine Regel in der CLAUDE.md.
+Ein Hook ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Er läuft außerhalb des LLM, deshalb ändert der Inhalt des Context Window nichts an seinem Ergebnis, anders als bei einer Regel in der CLAUDE.md. Er prüft allerdings nur, was im Befehl ausdrücklich steht.
 
 ### Issue
 
@@ -258,11 +258,11 @@ Jaggedness heißt ein gezacktes Fähigkeitenprofil. Bei einem LLM liegen hohe Sp
 
 ### Knowledge Engineering
 
-Knowledge Engineering heißt, Projektwissen ausdrücklich aufzuschreiben und zu pflegen, sodass andere es lesen, kritisieren und fortführen können. Dazu gehören Begriffe, Regeln, Entscheidungen, Einschränkungen und Unsicherheiten. Aufgeschrieben wird, was der Zweck der Arbeit verlangt.
+Knowledge Engineering heißt, das Wissen über Daten und Aufgabe aufzuschreiben und zu pflegen, etwa welche Kürzel im Dienstplan für Urlaub stehen. Steht dieses Wissen in den Dateien, kann der Agent danach bauen und prüfen.
 
 ### Kuratieren
 
-Kuratieren umfasst Auswählen, Prüfen, Ordnen und Erschließen, Kontextualisieren, Korrigieren, Ergänzen, Aussortieren und Erhalten.
+Kuratieren heißt, die Wissensdokumente zu korrigieren und zu ergänzen, sobald Prüfung oder Arbeit etwas Neues zeigen. Es umfasst Auswählen, Prüfen, Ordnen und Erschließen, Kontextualisieren, Korrigieren, Ergänzen, Aussortieren und Erhalten.
 
 ### LLM (Large Language Model)
 
@@ -270,7 +270,7 @@ Ein LLM ist ein KI-Modell, das an sehr vielen Texten trainiert wurde und Text er
 
 ### Loop Engineering
 
-Loop Engineering betrifft Arbeit, die ohne dich läuft, also Loops und Workflows. Jeder Lauf beginnt dabei mit eigenem Kontext.
+Loop Engineering betrifft Arbeit, die ohne dich läuft, also Loops und Workflows. Jeder Lauf beginnt mit eigenem Kontext, vom vorigen Lauf liegt ihm nur vor, was in den Dateien steht.
 
 ### Map of Content (MOC)
 
@@ -278,11 +278,11 @@ Eine Map of Content (MOC) ist eine Notiz, die Links auf verwandte Notizen ordnet
 
 ### Markdown
 
-Markdown ist eine leichtgewichtige Auszeichnungssprache, die Dokumentstruktur in Klartext ausdrückt.
+Markdown ist eine leichtgewichtige Auszeichnungssprache, die Dokumentstruktur in Klartext ausdrückt. Mit wenigen Zeichen wie `#` für eine Überschrift hält es fest, was Überschrift und was Liste ist, und kostet ein LLM dadurch wenige Tokens.
 
 ### MCP
 
-MCP (Model Context Protocol) ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender.
+MCP (Model Context Protocol) ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender. Die Seite des Dienstes heißt MCP-Server, ein kleines Programm, das den Dienst nach diesem Standard zugänglich macht.
 
 ### Memory
 
@@ -296,13 +296,17 @@ Ein One-Pager ist ein kurzer Text von höchstens einer Seite, der sagt, für wen
 
 Der Permission Mode legt fest, welche Aktionen ein AI Agent ohne deine Freigabe ausführen darf.
 
+### Plugin
+
+Ein Plugin ist ein fertiges Paket, das Claude Code um Befehle, Arbeitsabläufe oder Anbindungen erweitert.
+
 ### Prompt Injection
 
-Eine Prompt Injection liegt vor, wenn Text aus einer Webseite oder einem Bild in dasselbe Context Window wie dein Auftrag gelangt und das LLM ihn wie einen Teil deines Auftrags behandelt. So kann solcher Text deine Anweisung überschreiben.
+Eine Prompt Injection ist Text auf einer Webseite, in einem Bild oder in einer Datei, den das LLM als Anweisung behandelt, obwohl er nicht von dir stammt. Sie gelingt, weil dieser Text in dasselbe Context Window kommt wie dein Auftrag.
 
 ### Promptotyping
 
-Promptotyping ist eine Arbeitspraxis, in der du zuerst aufschreibst, was du über deine Aufgabe und deine Daten weißt, und ein Agent daraus etwas baut, das du prüfst.
+Promptotyping ist eine Arbeitspraxis, in der du zuerst aufschreibst, was du über deine Aufgabe und deine Daten weißt, ein Agent daraus etwas baut und du es prüfst.
 
 ### Push und Pull
 
@@ -310,7 +314,7 @@ Push lädt deine Commits auf GitHub oder GitLab, Pull holt neue Stände.
 
 ### RAG (Retrieval-Augmented Generation)
 
-RAG gibt einem LLM Zugriff auf eigene Dokumente, etwa Word-, PowerPoint- oder Excel-Dateien, die einmal aufbereitet und in einem Suchspeicher abgelegt werden.
+RAG gibt einem LLM Zugriff auf eigene Dokumente, etwa Word-, PowerPoint- oder Excel-Dateien, die einmal aufbereitet und in einem Suchspeicher abgelegt werden. Bei einer Frage findet das System passende Textabschnitte, ergänzt damit den Prompt, und das LLM erzeugt daraus die Antwort samt Quellen.
 
 ### Repository
 
@@ -318,7 +322,7 @@ Ein Repository ist ein Projektordner, dessen Fassungen das Programm Git festhäl
 
 ### Sandbox
 
-Eine Sandbox begrenzt zusätzlich die Datei- und Netzwerkzugriffe von Shell-Befehlen, also von Befehlen, die der Agent im Terminal ausführt. Die eingebaute Sandbox von Claude Code ist unter nativem Windows nicht verfügbar.
+Eine Sandbox ist ein abgegrenzter Bereich, der die Datei- und Netzwerkzugriffe der Befehle begrenzt, die Claude Code im Terminal ausführt. Unter Windows gibt es die eingebaute Sandbox von Claude Code nur über WSL2, eine Linux-Umgebung innerhalb von Windows.
 
 ### Second Brain
 
@@ -332,9 +336,13 @@ Eine Session ist eine zusammenhängende Unterhaltung mit Claude Code, die mit ei
 
 Ein Skill ist ein aufgeschriebener Arbeitsablauf in einer Datei SKILL.md, den Claude Code bei Bedarf lädt.
 
+### Slash Command
+
+Ein Slash Command ist ein Befehl an Claude Code selbst, der mit einem Schrägstrich beginnt, etwa `/context`.
+
 ### Subagent
 
-Ein Subagent ist ein AI Agent, dem ein anderer Agent eine abgegrenzte Aufgabe überträgt. Er arbeitet in einem eigenen Context Window und gibt sein Ergebnis an den Hauptagent zurück.
+Ein Subagent ist ein AI Agent, dem der Hauptagent eine abgegrenzte Aufgabe überträgt. Er arbeitet in einem eigenen Context Window und gibt nur sein Ergebnis an den Hauptagent zurück.
 
 ### System Prompt
 
@@ -350,7 +358,7 @@ Ein Token ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder Wort
 
 ### Tool Use
 
-Bei Tool Use formuliert das LLM einen Werkzeugaufruf, etwa für eine Websuche oder das Lesen einer Datei. Der AI Harness führt den Aufruf aus und gibt das Ergebnis an das LLM zurück.
+Tool Use heißt, dass das LLM Werkzeuge wie eine Websuche oder das Programmieren anfordert. Der Harness führt sie aus und legt dem LLM das Ergebnis vor.
 
 ### User Story
 
@@ -374,4 +382,4 @@ Ein Werkzeugaufruf, englisch Tool Call, ist der Text, mit dem das LLM ein Werkze
 
 ### Wissensdokument
 
-Ein Wissensdokument ist eine kurze Markdown-Datei im Ordner `knowledge/`. Darin steht, was du über deine Aufgabe und deine Daten aufgeschrieben hast und was der Agent bei der Arbeit lesen soll.
+Ein Wissensdokument ist eine Markdown-Datei im Ordner `knowledge/`, die festhält, was du über Aufgabe, Daten und Anforderungen weißt, etwa `data.md` mit der Beschreibung der Excel-Spalten.

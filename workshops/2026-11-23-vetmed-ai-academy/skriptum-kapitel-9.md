@@ -17,11 +17,11 @@ Claude Code verteilt Arbeit auf drei Arten auf mehrere Agents, als Subagents, Ag
 
 #### Subagents
 
-Bei Subagents gibt ein Hauptagent Teilaufgaben ab, jeder Subagent arbeitet mit eigenem Context Window und gibt nur sein Ergebnis zurück, und nach jedem Ergebnis erzeugt das LLM des Hauptagent den nächsten Schritt.
+Bei Subagents gibt ein Hauptagent Teilaufgaben ab, jeder Subagent arbeitet mit eigenem Context Window und gibt nur sein Ergebnis zurück, und nach jedem Ergebnis erzeugt das LLM des Hauptagents den nächsten Schritt.
 
 #### Agent Teams
 
-Ein *Team Lead* verteilt die Arbeit an eigenständige Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Ein **Agent Team** besteht aus einer Session als Team Lead und weiteren eigenständigen Sessions. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
+Ein **Agent Team** besteht aus einer Session als *Team Lead*, die die Arbeit verteilt, und weiteren eigenständigen Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
 
 Ein Agent Team prüft zum Beispiel die fertige Dienstplan-Übersicht mit drei Teammitgliedern, eines aus Sicht der Abteilungsleitung, eines aus Sicht der Beschäftigten und eines aus Sicht des Datenschutzes. Danach prüfen sie ihre Befunde gegenseitig.
 
@@ -29,7 +29,7 @@ Das eignet sich für Review aus mehreren Blickwinkeln und konkurrierende Hypothe
 
 #### Dynamic Workflows
 
-Claude schreibt ein Skript, das den Ablauf vorab festlegt und viele Subagents steuert. Unterwegs entscheidet kein Agent mehr. Was nach einem Schritt läuft, legt also das Skript fest. Ein Beispiel sind alle Dienstanweisungen der Abteilung. Jede soll einzeln nach Regeln für den Dienstplan durchsucht werden, und danach werden die Funde gegeneinander abgeglichen. Workflows brauchst du für Aufgaben, die mehr Agents verlangen, als eine Unterhaltung Schritt für Schritt koordinieren kann.
+Claude schreibt ein Skript, das den Ablauf vorab festlegt und viele Subagents steuert. Ein Skript ist ein kleines Programm. Was nach einem Schritt läuft, legt hier das Skript fest, und unterwegs erzeugt kein LLM mehr den nächsten Schritt. Ein solcher Workflow kann etwa alle Dienstanweisungen der Abteilung einzeln nach Regeln für den Dienstplan durchsuchen lassen und die Funde danach gegeneinander abgleichen. Workflows brauchst du für Aufgaben, die mehr Agents verlangen, als eine Unterhaltung Schritt für Schritt koordinieren kann.
 
 Ultracode ist eine Stufe der Einstellung Effort. Mit ihr plant Claude für jede größere Aufgabe selbst einen solchen Workflow. Du schaltest sie ein, indem du im Eingabefeld von Claude Code `/effort ultracode` eingibst. Das verbraucht mehr Tokens und damit mehr von deinem Nutzungskontingent.[^k9-2]
 
@@ -41,9 +41,9 @@ Einem LLM liegt nur vor, was in seinem Context Window steht, und von einem Aufru
 
 #### MCP
 
-**MCP (Model Context Protocol)** ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender. Ein offener Standard ist eine öffentlich beschriebene Regel, nach der verschiedene Programme zusammenarbeiten können. Weil die Regel für alle gleich ist, kann jeder Harness, der MCP beherrscht, jeden Dienst nutzen, der MCP anbietet.
+**MCP (Model Context Protocol)** ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender. Ein offener Standard ist eine öffentlich beschriebene Regel, nach der verschiedene Programme zusammenarbeiten können. Weil die Regel für alle gleich ist, kann jeder Harness, der MCP unterstützt, jeden Dienst nutzen, der MCP anbietet.
 
-Die Seite des Dienstes heißt MCP-Server. Das ist ein kleines Programm, das einen Dienst wie den Kalender nach dieser Regel zugänglich macht. In Claude Code heißt eine solche fertig eingerichtete Anbindung auch Connector oder Konnektor. Läge der Dienstplan in einem gemeinsamen Kalender, könnte ein MCP-Server für diesen Kalender Claude die Einträge lesen lassen. Du müsstest dann keine Liste exportieren.
+Die Seite des Dienstes heißt MCP-Server. Das ist ein kleines Programm, das einen Dienst wie den Kalender nach dieser Regel zugänglich macht. Eine fertig eingerichtete Anbindung dieser Art heißt in Claude Code Connector. Läge der Dienstplan in einem gemeinsamen Kalender, könnte ein MCP-Server für diesen Kalender Claude die Einträge lesen lassen. Du müsstest dann keine Liste exportieren.
 
 Ein MCP-Server bietet drei Arten von Fähigkeiten an.
 
@@ -53,21 +53,21 @@ Ein MCP-Server bietet drei Arten von Fähigkeiten an.
 
 Am Kalender-Beispiel wäre ein Tool etwa „Termine eines Tages auflisten“, das Claude Code beim Bau der Übersicht selbst aufruft. Eine Resource wäre die Liste aller Kalender der Abteilung, die der Server zum Lesen bereitstellt. Ein Prompt wäre eine fertige Anfrage wie „Fasse die Abwesenheiten dieser Woche zusammen“, die du selbst auswählst. Für deine Arbeit sind die Tools am wichtigsten, weil Claude über sie etwas tut.
 
-Im abgesicherten Arbeitsordner sperrt eine Deny-Regel alle MCP-Werkzeuge. Eine Deny-Regel ist ein Eintrag unter `deny` in der `settings.json`, der eine Aktion grundsätzlich verbietet, hier mit dem Eintrag `mcp__*`. Über einen Konnektor erreicht der Agent Kalender, Mail oder Datenbanken, und was er dort liest, geht an den Anbieter des LLM. Einen Konnektor freizugeben ist deshalb eine Entscheidung über Zugriff im Sinne der AI Governance. Für den Kalender heißt das, vorher zu klären, ob Claude die Abwesenheiten deiner Kolleginnen lesen darf.
+Im abgesicherten Arbeitsordner sperrt die Deny-Regel `mcp__*` in der `settings.json` alle Werkzeuge der Connectors. Über einen Connector erreicht der Agent Kalender, Mail oder Datenbanken, und auch was er dort liest, geht an den Anbieter des LLM. Einen Connector freizugeben ist deshalb eine Entscheidung über Zugriff im Sinne der AI Governance. Für den Kalender heißt das, vorher zu klären, ob Claude die Abwesenheiten deiner Kolleginnen lesen darf.
 
 #### Retrieval-Augmented Generation (RAG)
 
 **RAG (Retrieval-Augmented Generation)** gibt einem LLM Zugriff auf eigene Dokumente, etwa Word-, PowerPoint- oder Excel-Dateien, die einmal aufbereitet und in einem Suchspeicher abgelegt werden. Bei einer Frage findet das System passende Textabschnitte (Retrieval), ergänzt damit den Prompt (Augmentation), und das LLM erzeugt daraus die Antwort samt Quellen (Generation). Fragst du etwa, wie viele Nachtdienste in Folge eine Dienstvereinbarung erlaubt, findet das System den passenden Absatz, und das LLM antwortet mit Verweis darauf.
 
-Wie gut die Dokumente aufbereitet sind, bestimmt, wie gut die Antworten werden. Findet die Suche den richtigen Absatz der Dienstvereinbarung nicht, kann auch das LLM nicht richtig antworten.
+Die Antworten werden deshalb nur so gut, wie die Dokumente aufbereitet sind. Findet die Suche den richtigen Absatz der Dienstvereinbarung nicht, kann auch das LLM nicht richtig antworten.
 
 #### Memory
 
-**Memory** gibt einem LLM ein „Gedächtnis“ über einzelne Gespräche hinaus. Das System speichert selbst Notizen zu Vorlieben, Korrekturen und Vorhaben, laufend oder nach Gesprächsende. Das „Gedächtnis“ besteht also aus Notizen, die das System anlegt und in späteren Sessions wieder einliest. Sagst du Claude, dass die Übersicht die Dienstarten ausschreiben soll statt sie abzukürzen, kann Claude Code das als Notiz speichern. In einer späteren Session musst du es dann nicht noch einmal sagen.
+**Memory** gibt einem LLM ein „Gedächtnis“ über einzelne Gespräche hinaus. Das System speichert selbst Notizen zu Vorlieben, Korrekturen und Vorhaben, laufend oder nach Gesprächsende, und liest sie in späteren Sessions wieder ein. Sagst du Claude, dass die Übersicht die Dienstarten ausschreiben soll statt sie abzukürzen, kann Claude Code das als Notiz speichern. In einer späteren Session musst du es dann nicht noch einmal sagen.
 
-Zu Beginn lädt Claude Code ein Inhaltsverzeichnis, einzelne Notizen holt es bei Bedarf, und auf Wunsch durchsucht es frühere Gespräche. Die Notizen legt es als Markdown-Dateien in einem Ordner je Projekt ab und lädt beim Start den Anfang der Datei `MEMORY.md`. Du kannst sie einsehen, ändern und löschen. Der Befehl `/memory` zeigt die Liste dieser Dateien und bietet an, den Ordner zu öffnen.[^k9-3]
+Claude Code legt die Notizen als Markdown-Dateien in einem Ordner je Projekt ab. Zu Beginn einer Session lädt es den Anfang der Datei `MEMORY.md`, die als Inhaltsverzeichnis dient, einzelne Notizen liest es bei Bedarf, und auf Wunsch durchsucht es frühere Gespräche. Du kannst die Notizen einsehen, ändern und löschen. Der Befehl `/memory` zeigt die Liste dieser Dateien und bietet an, den Ordner zu öffnen.[^k9-3]
 
-Memory wirkt als Kontext, sicher verhindern lässt sich etwas nur mit einem Hook. Eine Notiz liegt wie eine Anweisung in der CLAUDE.md im Context Window, und das LLM kann sie im Einzelfall unberücksichtigt lassen. Die Notizen liegen außerdem außerhalb deines Projektordners, sodass sie weder im Repository noch in deinem Vault auftauchen. Was über das Projekt gelten soll, etwa dass Dienstarten ausgeschrieben werden, schreibst du deshalb in ein Wissensdokument im Ordner `knowledge/`. Dort liest und prüfst du es selbst, und es wandert mit jedem Commit mit.
+Eine Notiz liegt wie eine Anweisung in der CLAUDE.md im Context Window, und das LLM berücksichtigt sie meistens, aber nicht immer. Die Notizen liegen außerdem außerhalb deines Projektordners, sodass sie weder im Repository noch in deinem Vault auftauchen. Was über das Projekt gelten soll, etwa dass Dienstarten ausgeschrieben werden, schreibst du deshalb in ein Wissensdokument im Ordner `knowledge/`. Dort liest und prüfst du es selbst, und es wandert mit jedem Commit mit.
 
 ### Obsidian
 
@@ -75,7 +75,7 @@ Memory wirkt als Kontext, sicher verhindern lässt sich etwas nur mit einem Hook
 
 Obsidian ist ein digitaler Zettelkasten, um Wissen zu organisieren. Ein Zettelkasten ist eine Sammlung kurzer Notizen, die aufeinander verweisen. Obsidian speichert jede Notiz als Markdown-Datei in einem gewöhnlichen Ordner auf deinem Rechner. Ein **Vault** ist der Ordner, den Obsidian als Sammlung deiner Notizen öffnet, samt seinen Unterordnern. Weil die Notizen einfache Textdateien sind, kann Claude Code sie direkt lesen und bearbeiten.
 
-Dein Projekt sammelt sein Wissen im Ordner `knowledge/`, und genau dieser Ordner wird dein Vault, mit `data.md`, `journal.md` und deinen Notizen. Je größer der Ordner wird, desto wichtiger ist, dass sich darin das Passende finden lässt, für dich und für Claude Code. Deine Notiz zum Gespräch mit der Abteilungsleitung über Wochenenddienste liegt als Markdown-Datei neben `data.md`, und Claude Code kann sie lesen. In Obsidian liest, verlinkst und ergänzt du dieselben Dateien selbst.
+Das Wissen deines Projekts liegt im Ordner `knowledge/`, und genau dieser Ordner wird dein Vault, mit `data.md`, `journal.md` und deinen Notizen. Je größer der Ordner wird, desto wichtiger ist, dass sich darin das Passende finden lässt, für dich und für Claude Code. Deine Notiz zum Gespräch mit der Abteilungsleitung über Wochenenddienste liegt als Markdown-Datei neben `data.md`, und Claude Code kann sie lesen. In Obsidian liest, verlinkst und ergänzt du dieselben Dateien selbst.
 
 ### Wissensmodellierung
 
@@ -126,7 +126,7 @@ Dein *Use Case* ist ein solches Vorhaben. Bei der Dienstplan-Übersicht ist die 
 
 [Zur Folie „Agentisches Wissensmanagement“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h66a494d156b51de8_0_22)
 
-Hier lernst du, wie Obsidian und Claude Code zusammen Wissensmodellierung, persönliches Informationssystem und Projektmanagement bedienen.
+Hier lernst du, wie Obsidian und Claude Code zusammen Wissensmodellierung, persönliches Informationssystem und Projektmanagement unterstützen.
 
 Für die Wissensmodellierung bilden Links, Tags und Ordnerhierarchien Relationen, die sich an das jeweilige Fachgebiet anpassen lassen und die Claude Code beim Arbeiten nutzen kann. Ein Link verbindet zwei Notizen. Ein Tag ist ein Schlagwort, das eine Notiz einem Thema zuordnet. Verlinkt dein Dokument zu den Ruhezeiten die Dienstvereinbarung, kann Claude Code diesem Link folgen und den Beleg lesen.
 
@@ -232,13 +232,13 @@ Permission Modes regeln …
 - [Hooks](hooks.md)
 ```
 
-Das Dokument hat fünf Teile, den Kopf in YAML, die Tags, den sprechenden Titel, den Fließtext und die Relationen. Auf der Folie heißt der Kopf *Header*.
+Das Dokument hat fünf Teile, den Kopf in YAML, die Tags, den sprechenden Titel, den Fließtext und die Relationen. YAML ist ein einfaches Textformat für Angaben der Form `name: wert`. Auf der Folie heißt der Kopf *Header*.
 
-Der Header steht ganz oben zwischen zwei Zeilen aus drei Strichen. Er hält in YAML fest, was für ein Dokument das ist, etwa Typ, Status und Datum. YAML ist ein einfaches Textformat für Angaben der Form `name: wert`. Im Beispiel sagt der Kopf, dass das Dokument ein Wissensdokument ist, im Entwurf steht und am 26. November 2026 zuletzt geändert wurde. Obsidian nennt diese Angaben *Properties*.
+Der Kopf steht ganz oben zwischen zwei Zeilen aus drei Strichen. Er hält fest, was für ein Dokument das ist, etwa Typ, Status und Datum. Im Beispiel sagt der Kopf, dass das Dokument ein Wissensdokument ist, im Entwurf steht und am 26. November 2026 zuletzt geändert wurde. Obsidian nennt diese Angaben *Properties*.
 
 Tags ordnen das Dokument Themen zu. Wenige feste Tags helfen beim Wiederfinden mehr als viele freie. Mit vielen freien Tags entstehen leicht Varianten wie `dienstplan` und `dienstplaene` nebeneinander. Dann findest du mit dem einen Tag nur die Hälfte der Dokumente.
 
-Über Header und Tags lässt sich der Vault filtern und durchsuchen, von dir in Obsidian und von Claude Code. Du kannst dir zum Beispiel alle Dokumente mit dem Status `draft` anzeigen lassen.
+Über Kopf und Tags lässt sich der Vault filtern und durchsuchen, von dir in Obsidian und von Claude Code. Du kannst dir zum Beispiel alle Dokumente mit dem Status `draft` anzeigen lassen.
 
 Der Fließtext darunter bleibt, wie er war. Jede Datei behandelt ein Thema. Der sprechende Titel sagt, welches Thema das ist, im Beispiel „Agent Governance“.
 
@@ -264,11 +264,11 @@ knowledge/
 
 Eine **Map of Content** (MOC) ist eine Notiz, die Links auf verwandte Notizen ordnet und beim Navigieren hilft. In deinem Projekt ist die Startseite die MOC, mit einer Zeile Erläuterung je Link. Die Startseite ist `index.md`. Eine Zeile darin lautet etwa „data.md, wie die Dienstplanliste aufgebaut ist“.
 
-Für Agents ist die MOC ein Wegweiser. Das Context Window fasst einen größeren Vault nicht vollständig, der Agent startet an einem Einstiegspunkt und folgt den Links. Der Agent liest also zuerst `index.md` und von dort die verlinkten Dokumente, die zur Aufgabe gehören.
+Für Agents ist die MOC ein Wegweiser. Ein größerer Vault passt nicht vollständig ins Context Window. Der Agent liest deshalb zuerst `index.md` und folgt von dort den Links zu den Dokumenten, die zur Aufgabe gehören.
 
-In `active-work.md` steht der Stand der Arbeit, in `plan.md` der Plan und in `journal.md` der Verlauf. Wer nach einer Pause oder in einer neuen Session weitermacht, findet dort den Überblick. Ohne diese Dateien stünde er in einer neuen Session nicht im Context Window. Die Dokumente zu Anforderungen und Daten stehen auf der obersten Ebene. Quellen, eigene Notizen und Vorlagen liegen in eigenen Ordnern.
+In `active-work.md` steht der Stand der Arbeit, in `plan.md` der Plan und in `journal.md` der Verlauf. Wer nach einer Pause oder in einer neuen Session weitermacht, findet dort den Überblick. Einer neuen Session liegt dieser Überblick nur vor, weil er in diesen Dateien steht. Die Dokumente zu Anforderungen und Daten stehen auf der obersten Ebene. Quellen, eigene Notizen und Vorlagen liegen in eigenen Ordnern.
 
-Obsidian und Claude Code arbeiten auf denselben Dateien. Den Ordner `.obsidian/` legt der Agent einmal an, danach gehört er Obsidian. Darin stehen die Einstellungen des Vaults, etwa Tastenkürzel, Designs und Plugins.
+Obsidian und Claude Code arbeiten auf denselben Dateien. Den Ordner `.obsidian/` legt Obsidian selbst an, sobald du den Ordner als Vault öffnest. Darin stehen die Einstellungen des Vaults, etwa Tastenkürzel, Designs und Plugins.
 
 Markdown-Links funktionieren in Obsidian, auf GitHub und für Claude Code. Die Links in deinem Vault sind deshalb Markdown-Links mit relativem Pfad. Ein relativer Pfad beschreibt den Weg zu einer Datei vom aktuellen Dokument aus, etwa `notizen/dienstvereinbarung.md`.
 

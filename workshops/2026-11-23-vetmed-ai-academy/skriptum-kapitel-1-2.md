@@ -292,7 +292,7 @@ Die Einstellungen sehen so aus:
 
 Eine Regel in der `CLAUDE.md` wirkt als Kontext. Das LLM richtet seine Ausgabe meistens nach ihr, aber nicht immer, weil es diese Ausgabe nach Wahrscheinlichkeiten erzeugt. Außerdem kann ein Text, den Claude liest, Anweisungen enthalten, die der Regel widersprechen. Was immer gelten muss, setzen deshalb Einstellungen und Hook vor jeder Aktion technisch durch, gleichgültig, was das LLM anfordert.
 
-Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung begrenzt also Versehen in einem Übungsordner. Während der Entwicklung liegen im Ordner deshalb nur erfundene Daten oder Daten, die sicher schon veröffentlicht sind und deren Lizenz die Nutzung erlaubt, etwa die Kennzahlen der Wissensbilanz auf der Website deiner Hochschule.
+Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung fängt Versehen in einem Übungsordner ab. Während der Entwicklung liegen im Ordner deshalb nur erfundene Daten oder Daten, die sicher schon veröffentlicht sind und deren Lizenz die Nutzung erlaubt, etwa die Kennzahlen der Wissensbilanz auf der Website deiner Hochschule.
 
 ### Permission Modes
 
@@ -300,7 +300,7 @@ Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen.
 
 Hier lernst du, wie du einstellst, was Claude ohne Rückfrage tun darf. Ein AI Agent erledigt viele kleine Schritte hintereinander, und du willst nicht jeden einzeln freigeben.
 
-Der **Permission Mode** legt fest, welche Aktionen ein AI Agent ohne deine Freigabe ausführen darf. So bestimmst du, welche Schritte du selbst kontrollierst und welche automatisch ausgeführt werden. Stell dir eine neue Kollegin vor. Anfangs legt sie dir jeden Brief zur Unterschrift vor. Später erledigt sie die Routinepost selbst. Der Permission Mode ist die Einstellung, wie viel Routinepost Claude selbst erledigt. Die Folie ordnet die Modi von vielen zu wenigen manuellen Freigaben.[^k1-7]
+Der Permission Mode legt fest, welche Aktionen ein AI Agent ohne deine Freigabe ausführen darf. So bestimmst du, welche Schritte du selbst kontrollierst und welche automatisch ausgeführt werden. Stell dir eine neue Kollegin vor. Anfangs legt sie dir jeden Brief zur Unterschrift vor. Später erledigt sie die Routinepost selbst. Der Permission Mode ist die Einstellung, wie viel Routinepost Claude selbst erledigt. Die Modi stehen hier geordnet von vielen zu wenigen manuellen Freigaben.[^k1-7]
 
 - Plan erkundet das Projekt und plant die Umsetzung, bevor Änderungen erfolgen.
 - Manual fragt vor Aktionen, die noch nicht freigegeben sind.
@@ -308,25 +308,25 @@ Der **Permission Mode** legt fest, welche Aktionen ein AI Agent ohne deine Freig
 - Auto genehmigt viele Aktionen automatisch. Ein Klassifikator prüft weitere Aktionen und kann sie blockieren.
 - Bypass überspringt die meisten Freigabeprüfungen. Nur in einer isolierten Umgebung verwenden.
 
-Ein Klassifikator ist ein eingebautes Prüfverfahren, das eine Aktion vor der Ausführung einordnet. Eine isolierte Umgebung ist vom übrigen Computer abgetrennt.
+Ein Klassifikator ist ein eingebautes Prüfverfahren, das eine Aktion vor der Ausführung einordnet. Eine isolierte Umgebung ist vom übrigen Computer abgetrennt, etwa ein eigener virtueller Rechner, auf dem keine deiner Dateien liegt.
 
 Welcher Modus eingestellt ist, zeigt die Auswahl unter dem Eingabefeld, und dort wechselst du ihn auch. Für den Dienstplan könntest du etwa im Modus „Plan“ beginnen, den Plan lesen und erst dann in einen Modus wechseln, in dem Claude Dateien ändert.
 
-Deny-Regeln und geeignete Hooks können bestimmte Aktionen unabhängig vom gewählten Modus blockieren. Eine Deny-Regel ist ein Eintrag unter `deny` in der `settings.json`, der eine Aktion grundsätzlich verbietet. Je seltener du gefragt wirst, desto wichtiger werden diese Grenzen, wie im Startordner `kursprojekt`.
+Deny-Regeln und geeignete Hooks können bestimmte Aktionen unabhängig vom gewählten Modus blockieren. Eine Deny-Regel ist ein Eintrag unter `deny` in der `settings.json`, wie die Sperre der Connectors im Startordner `kursprojekt`. Je seltener du gefragt wirst, desto wichtiger werden diese Grenzen.
 
-Die Befehle, die der Agent im Terminal ausführt, laufen unter Windows ohne die eingebaute Sandbox von Claude Code, einen abgegrenzten Bereich, aus dem Befehle nicht hinausreichen, und im Arbeitsordner begrenzen deshalb Einstellungen und Hook ihren Zugriff, so weit sie reichen.
+Claude Code hat außerdem eine eingebaute Sandbox, einen abgegrenzten Bereich, aus dem Terminalbefehle nicht hinausreichen. Unter Windows steht sie nicht zur Verfügung. Im Arbeitsordner begrenzen deshalb nur Einstellungen und Hook, was die Terminalbefehle des Agents erreichen.
 
-Der Permission Mode bestimmt also die Autonomie, wie selbstständig Claude handelt. Den Zugriff bestimmen Arbeitsordner, Einstellungen und Hook.
+Der Permission Mode regelt also die Autonomie, wie selbstständig Claude handelt. Wie weit sein Zugriff reicht, legen Arbeitsordner, Einstellungen und Hook fest.
 
 ## 2. Der eigene Anwendungsfall
 
-Nach diesem Kapitel hast du deinen eigenen Use Case in den Arbeitsordner gebracht und ihn dir von Claude zurückerklären lassen. Ein *Use Case* ist die Aufgabe aus deiner Arbeit, für die du ein Werkzeug bauen lässt. Du weißt, wie du das Geklärte in Wissensdokumenten sicherst, damit eine spätere *Session* darauf aufbauen kann.
+Nach diesem Kapitel hast du deinen eigenen Use Case in den Arbeitsordner gebracht und ihn dir von Claude zurückerklären lassen. Ein *Use Case* ist die Aufgabe aus deiner Arbeit, für die du ein Werkzeug bauen lässt. Du weißt, wie du das Geklärte in Textdateien sicherst, damit eine spätere *Session* darauf aufbauen kann.
 
 ### Arbeitsregeln für die Hands-ons
 
 [Zur Folie „So arbeiten wir diese Woche“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_500)
 
-In den Hands-ons baust du Schritt für Schritt deinen eigenen Use Case auf, mit Promptotyping, einer Arbeitspraxis, in der du zuerst aufschreibst, was du über Aufgabe und Daten weißt, etwa über deine Excel-Liste mit dem Dienstplan, bevor ein Agent daraus etwas baut und du es prüfst.
+In den Hands-ons baust du deinen eigenen Use Case nach Promptotyping Schritt für Schritt auf. Du schreibst also zuerst auf, was du etwa über deine Excel-Liste mit dem Dienstplan weißt, dann baut Claude daraus etwas, und du prüfst es.
 
 Für alle Hands-ons gilt:
 
@@ -334,7 +334,7 @@ Für alle Hands-ons gilt:
 - Arbeite mit Beispieldaten oder erfundenen Daten, nicht mit echten oder sensiblen.
 - Lies mit, was Claude tut, bevor du etwas bestätigst.
 
-Die Sperren des Startordners gelten nur im Ordner `kursprojekt`, außerhalb davon reicht Claude weiter. Weil auch diese Sperren Grenzen haben, nimmst du während der Entwicklung erfundene oder sicher schon veröffentlichte Daten, deren Lizenz die Nutzung erlaubt. Echte, unveröffentlichte Daten kommen erst beim Testen des fertigen Werkzeugs dazu, und dann in einem eigenen Ordner, in dem Claude Code nicht arbeitet. Wer mitliest, kann einen unpassenden Schritt vor der Bestätigung noch abbrechen. Frag nach, sobald dir etwas unklar ist, auch bei Claude selbst.
+Die Sperren des Startordners gelten nur, solange du Claude Code im Ordner `kursprojekt` startest. Beispieldaten heißt erfundene oder sicher schon veröffentlichte Daten, deren Lizenz die Nutzung erlaubt. Echte, unveröffentlichte Daten kommen erst beim Testen des fertigen Werkzeugs dazu, und dann in einem eigenen Ordner, in dem Claude Code nicht arbeitet. Wer mitliest, kann einen unpassenden Schritt vor der Bestätigung noch abbrechen. Frag nach, sobald dir etwas unklar ist, auch bei Claude selbst.
 
 ### Hands-on 1: Claude erklärt dir deinen Use Case
 
@@ -372,13 +372,13 @@ Danach prüfst du:
 
 [Zur Folie „Wissen sichern“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h12e2fdceb49c1c3a_3_20)
 
-Hier lernst du, wie Claude das Gelernte einer Session in die Wissensdokumente im Ordner `knowledge/` überführt. Das ähnelt einer Übergabenotiz für deine Urlaubsvertretung.
+Hier lernst du, wie Claude das, was in einer Session geklärt wurde, in die Textdateien im Ordner `knowledge/` schreibt. Das ähnelt einer Übergabenotiz für deine Urlaubsvertretung.
 
-Was in einer Session geklärt wurde, steht zunächst nur im Verlauf. Einer neuen Session liegt dieser Verlauf nicht vor. Wird er zusammengefasst, können Details verloren gehen. Deshalb gehört das Wichtige in Dateien.
+Was in einer Session geklärt wurde, steht zunächst nur im Verlauf. Einer neuen Session liegt dieser Verlauf nicht vor, und fasst Claude Code ihn mit `/compact` zusammen, können Details fehlen. Deshalb gehört das Wichtige in Dateien.
 
-Destillieren heißt, so zu schreiben, dass jede Unterscheidung, Bedingung und Unsicherheit erhalten bleibt, von der die spätere Umsetzung abhängt. Steht im Verlauf etwa, dass Teilzeitkräfte im Dienstplan nur vormittags eingetragen werden, muss diese Bedingung im Wissensdokument stehen. **Kuratieren** heißt, die Dokumente zu korrigieren und zu ergänzen, sobald Prüfung oder Arbeit etwas Neues zeigen. In Promptotyping kommt eine Erkenntnis zuerst in das zuständige Wissensdokument. Danach folgt der Code.
+Destillieren heißt, so zu schreiben, dass jede Unterscheidung, Bedingung und Unsicherheit erhalten bleibt, von der die spätere Umsetzung abhängt. Steht im Verlauf etwa, dass Teilzeitkräfte im Dienstplan nur vormittags eingetragen werden, muss diese Bedingung in der zuständigen Datei unter `knowledge/` stehen. **Kuratieren** heißt, diese Dateien zu korrigieren und zu ergänzen, sobald Prüfung oder Arbeit etwas Neues zeigen. In Promptotyping kommt eine Erkenntnis zuerst in die zuständige Datei, danach folgt der Code.
 
-Am Ende eines Arbeitsschritts verwendest du diese Prompts nacheinander. Das gilt auch, bevor du den Verlauf mit `/compact` zusammenfassen lässt.
+Diese Prompts gibst du am Ende eines Arbeitsschritts nacheinander ein, und ebenso, bevor du `/compact` aufrufst.
 
 ```
 Was haben wir alles gelernt? Liste und begründe. Wie können wir das gesamte Wissen in Wissensdokumente destillieren? Welche Wissensdokumente verwenden wir?

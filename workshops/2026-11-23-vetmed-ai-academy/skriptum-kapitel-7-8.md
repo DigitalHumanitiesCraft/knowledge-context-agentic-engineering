@@ -45,7 +45,7 @@ Jede Zeile ist ein Eintrag mit Datum, Name und Dienst, die erste Zeile nennt die
 
 Hier lernst du, wie Git die Versionen deines ganzen Projekts festhält und wozu GitHub dient.
 
-Git hält jeden Stand deines Ordners auf deinem Rechner fest. Gemeint ist jeder Stand, den du ausdrücklich festhältst, und dieses Festhalten heißt Commit. Was du nicht festhältst, kann Git auch nicht zurückholen. Git ist eine Versionsverwaltung. Das ist ein System, das Änderungen an Dateien über die Zeit aufzeichnet.
+Git hält jeden Stand deines Ordners auf deinem Rechner fest. Git ist eine Versionsverwaltung, also ein Programm, das Änderungen an Dateien über die Zeit aufzeichnet. Gemeint ist jeder Stand, den du ausdrücklich festhältst. Was du nicht festhältst, kann Git auch nicht zurückholen.
 
 Ein **Repository** ist ein Projektordner, dessen Fassungen das Programm Git festhält. Dein Ordner `kursprojekt` mit der Dienstplan-Übersicht, den Wissensdokumenten und den Beispieldaten wird zu einem Repository, sobald du Git dafür einrichtest. Verbindest du es mit GitHub und lädst es hoch, gibt es das Repository zweimal, auf deinem Rechner und als Kopie auf einem Remote-Server. Ein Remote-Server ist ein Rechner im Netz, etwa bei GitHub.
 
@@ -53,7 +53,7 @@ Ein **Commit** ist ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu j
 
 Für Promptotyping heißt das, dass ein Commit die lauffähige Übersicht zusammen mit den Beispieldaten, den Wissensdokumenten und den Tests sichert, aus denen sie entstanden ist. Macht eine spätere Änderung des Agents etwas schlechter, vergleichst du mit dem letzten guten Commit und nimmst die Änderung zurück.
 
-**Push** lädt deine Commits auf GitHub oder GitLab, **Pull** holt neue Stände. GitHub und GitLab sind Plattformen, die Repositories im Netz bereitstellen. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull. Auch eine Cloud-Session von Claude Code arbeitet mit einem solchen Repository auf GitHub.
+**Push** lädt deine Commits auf GitHub oder GitLab, **Pull** holt neue Stände. GitLab ist ein Dienst wie GitHub. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull. Auch eine Cloud-Session von Claude Code arbeitet mit einem solchen Repository auf GitHub.
 
 ```
 Dein Rechner  -- Push -->   GitHub            -- Pull -->   Anderer Rechner
@@ -98,7 +98,7 @@ Hier gibst du deinem Projekt eine Versionsgeschichte und eine Kopie in einem pri
 
 1. Leg auf https://github.com/signup selbst ein Konto mit deiner Hochschuladresse an.
 2. Schick Prompt 1 ab. Claude prüft, ob Git installiert ist, und führt dich dann durch das Anlegen eines neuen Repositorys, die Verbindung deines Projekts damit und den ersten Commit.
-3. Leg das Repository auf github.com selbst an, wenn Claude dich dazu auffordert. Über das Plus-Symbol oben rechts wählst du „New repository“, gibst einen der vorgeschlagenen Namen ein und stellst die Sichtbarkeit auf privat. Die Optionen für README, `.gitignore` und Lizenz lässt du leer. Dann klickst du „Create repository“.
+3. Leg das Repository auf github.com selbst an, wenn Claude dich dazu auffordert. Über das Plus-Symbol oben rechts wählst du „New repository“, gibst einen der vorgeschlagenen Namen ein und stellst die Sichtbarkeit auf privat. Die Optionen für README, `.gitignore` und Lizenz lässt du leer. Eine `.gitignore` ist eine Datei, die Git sagt, welche Dateien es übergehen soll. Dann klickst du „Create repository“.
 4. Sieh dir die Liste der Dateien an, die Claude vor dem ersten Commit zeigt, und gib erst danach frei.
 5. Verlangt Git beim ersten Push eine Anmeldung bei GitHub, meldest du dich selbst im Browser an.
 6. Vereinbar mit Prompt 2 eine Regel, wann und wie künftig committet wird.
@@ -119,7 +119,7 @@ Lass uns eine Regel vereinbaren, wann und wie du künftig committest. Schlag mir
 
 Danach prüfst du:
 
-- In der Dateiliste des ersten Commits stehen weder Schlüssel noch echte Daten. Was einmal in einem Commit steht, bleibt in der Versionsgeschichte, auch wenn du die Datei später entfernst. Schlägt Claude eine Datei `.gitignore` vor, lass dir jeden Eintrag erklären. Diese Datei sagt Git, welche Dateien es übergehen soll.
+- In der Dateiliste des ersten Commits stehen weder Schlüssel noch echte Daten. Was einmal in einem Commit steht, bleibt in der Versionsgeschichte, auch wenn du die Datei später entfernst. Schlägt Claude eine `.gitignore` vor, lass dir jeden Eintrag erklären.
 - Das Repository ist auf github.com als privat gekennzeichnet.
 - Der Hook deines abgesicherten Arbeitsordners sperrt Befehle, die aus dem Ordner hinausführen, und kann dabei auch Git-Befehle treffen. Meldet Claude eine Sperre, lass dir erklären, welcher Befehl gesperrt wurde und warum. Die Sperre liegt im Ordner `.claude`, den die Einstellungen für Änderungen durch Claude sperren. Für eine Anpassung wendest du dich an die Person, die deinen Startordner eingerichtet hat.
 - Die Commit-Regel steht in der `CLAUDE.md`, und der Rest der Datei, insbesondere der Abschnitt zu den Grenzen, ist unverändert.
@@ -220,7 +220,7 @@ Claude ruft *localhost* auf, während der Prototyp mit den echten Daten läuft. 
 
 Gegen diese Umwege gibt es drei Stufen der Absicherung, und jede höhere schließt mehr aus.
 
-1. Das Minimum sind eine Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen und abgeschaltete Automatik-Modi, am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann. Die Regel sagt Claude, wo es nicht zugreift, und die Sperren setzen das technisch durch. Ohne Automatik-Modi fragt Claude vor heiklen Schritten nach. Eine neue Session beginnt allerdings im Modus Auto, und Lesebefehle im Terminal laufen in jedem Modus ohne Rückfrage. Verwaltete Einstellungen (*Managed Settings*) kann die IT deiner Hochschule zentral verteilen. Projekt- und Benutzereinstellungen können sie nicht überschreiben. Bei wenigen sicherheitsrelevanten Schlüsseln gilt der strengere Wert.[^k8-1]
+1. Das Minimum sind eine Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen und abgeschaltete Automatik-Modi, am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann. Die Regel sagt Claude, wo es nicht zugreift, und die Sperren setzen das technisch durch. Ohne die Automatik-Modi wie Auto fragt Claude, bevor es Dateien ändert oder Befehle ausführt, die du noch nicht freigegeben hast. Eine neue Session beginnt allerdings im Modus Auto, und Lesebefehle im Terminal laufen in jedem Modus ohne Rückfrage. Verwaltete Einstellungen (*Managed Settings*) kann die IT deiner Hochschule zentral verteilen. Projekt- und Benutzereinstellungen können sie nicht überschreiben. Bei wenigen sicherheitsrelevanten Schlüsseln gilt der strengere Wert.[^k8-1]
 2. Besser ist es, echte Daten nur während des Tests einzubinden, zum Beispiel über ein verschlüsseltes Laufwerk, sie danach auszuhängen und den Webserver zu beenden. Ein verschlüsseltes Laufwerk ist ein geschützter Speicherbereich, den du mit einem Passwort öffnest (einbindest) und danach wieder schließt (aushängst). Die echten Daten sind dann nur während des Tests erreichbar, und ein Umweg findet außerhalb des Tests nichts.
 3. Sauber ist es, Claude komplett einzuschließen, im Dev Container (Docker) oder in der Cloud. Dann existiert der Produktivordner für Claude gar nicht. Ein *Dev Container* ist eine abgeschottete Umgebung, die das Programm Docker auf deinem Rechner bereitstellt. Die Cloud meint eine Cloud-Session von Claude Code, in der der Agent in einer abgeschotteten Umgebung arbeitet.
 
@@ -303,7 +303,7 @@ Die Anwendung liegt in `app/`, die Daten in `data/`. Die Seite zeigt an, in welc
 
 `data/` steht in `.gitignore`, bevor der Produktivordner entsteht. Git lässt den Ordner dann aus, und die Daten kommen nicht ins Repository.
 
-Der Produktivordner ist ein zweiter Klon des Repositorys, angelegt mit GitHub Desktop. Den Ordner `data/` legt man dort selbst an. Ein Klon ist eine Kopie des Repositorys, die mit demselben Repository auf GitHub verbunden ist. Leg den zweiten Klon unter einem anderen Ordnernamen und außerhalb deines Arbeitsordners an, weil echte Daten außerhalb des Arbeitsordners von Claude Code liegen.
+Der Produktivordner ist ein zweiter Klon des Repositorys, angelegt mit GitHub Desktop. Ein Klon ist eine Kopie des Repositorys, die mit demselben Repository auf GitHub verbunden ist. Den Ordner `data/` legst du im Produktivordner selbst an. Leg den zweiten Klon unter einem anderen Ordnernamen und außerhalb deines Arbeitsordners an, weil echte Daten außerhalb des Arbeitsordners von Claude Code liegen.
 
 „Pull origin“ bringt eine neue Fassung der Anwendung in den Produktivordner und lässt die Daten unberührt. Commit und Push finden nur im Entwicklungsordner statt. Verbessert Claude dort die Übersicht, machst du Commit und Push und holst die neue Fassung im Produktivordner mit „Pull origin“.
 
@@ -317,7 +317,7 @@ Bereite dieses Projekt auf einen getrennten Produktivordner vor. Leg die ganze A
 
 Danach prüfst du:
 
-- Aus der Versionierung genommen heißt, dass Git die Beispieldaten nicht mehr erfasst. Sie bleiben im Entwicklungsordner liegen.
+- Die Beispieldaten liegen weiter im Entwicklungsordner. Aus der Versionierung genommen heißt nur, dass Git sie nicht mehr erfasst.
 - Lies den Änderungsplan, bevor du zustimmst, vor allem, welche Dateien nach `app/` wandern.
 - Schreibt `start.bat` den Ordnerpfad in eine Datei wie `app\ordner.txt`, steht auch diese Datei in `.gitignore`. Fehlt der Eintrag, kommt dein Pfad mit dem nächsten Commit auf GitHub, und im Produktivordner ist nach jedem Start eine versionierte Datei geändert. Bitte Claude dann, den Eintrag zu ergänzen.
 - Leg in Entwicklungs- und Produktivordner je eine `port.txt` mit einer eigenen Zahl an. Achte darauf, dass die Datei wirklich `port.txt` heißt. Blendet der Explorer Dateiendungen aus, entsteht leicht `port.txt.txt`, und die Startdatei nimmt dann ohne Meldung 8151.
@@ -330,7 +330,7 @@ Hier lernst du, was die Regel für echte Daten in der `CLAUDE.md` festhält und 
 
 Die Regel steht in der CLAUDE.md des Entwicklungsordners. Sie sagt Claude Code, dass echte Daten außerhalb des Arbeitsordners liegen und dass es dort nicht zugreift. Die Regel nennt auch die Umwege ausdrücklich, Skripte und einen laufenden Webserver.
 
-Eine Regel in der CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch, etwa eine Deny-Regel. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen, und der Platzhalter `<PFAD>` darin steht für den Ort des Produktivordners. Prompt und Regel gibst du zusammen ein.
+Weil das LLM eine solche Regel nur meistens berücksichtigt, braucht sie die technischen Sperren daneben, etwa eine Deny-Regel. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen, und der Platzhalter `<PFAD>` darin steht für den Ort des Produktivordners. Prompt und Regel gibst du zusammen ein.
 
 ```
 Bitte nimm die Regel unten in die CLAUDE.md dieses Projekts auf und passe sie an. Lies dafür nur die CLAUDE.md und die Projektdoku, keine Datendateien. Wo echte Daten liegen und an welche Adressen der Code Daten schicken darf, entnimm der Doku. Steht es dort nicht, frag mich, statt zu raten. Ergänze, welche echten Werte hier besonders heikel sind, und führe die Regel mit Bestehendem zusammen, ohne etwas zu doppeln. Zeig mir die Fassung, bevor du die Datei änderst. Probier nicht aus, ob die Regel oder eine technische Sperre hält, und sag mir, falls im Projekt keine technische Sperre (Hook, Einstellungen) eingerichtet ist.

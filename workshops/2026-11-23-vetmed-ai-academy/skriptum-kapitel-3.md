@@ -7,7 +7,7 @@ status: draft
 
 ## 3. LLMs verstehen
 
-Nach diesem Kapitel kannst du erklären, wie ein Large Language Model (LLM) Text erzeugt, woher sein Wissen stammt und was seine Nutzung kostet. Du behältst das Context Window in Claude Code im Blick und weißt, wo du ein Ergebnis nachprüfen musst. Am Ende lässt du Claude eine erste Webrecherche zu deinem *Use Case* durchführen.
+Nach diesem Kapitel kannst du erklären, wie ein LLM Text erzeugt, woher sein Wissen stammt und was seine Nutzung kostet. Du behältst das Context Window in Claude Code im Blick und weißt, wo du ein Ergebnis nachprüfen musst. Am Ende lässt du Claude eine erste Webrecherche zu deinem *Use Case* durchführen.
 
 ### Was es heißt, dass ein LLM „versteht“
 
@@ -25,21 +25,21 @@ Wörter wie „weiß“, „denkt“ oder „vergisst“ legen nahe, dass in ein
 
 Hier lernst du zwei Befehle, mit denen du das Context Window in einer langen Session im Blick behältst und wieder Platz schaffst.
 
-Das **Context Window** ist der begrenzte Arbeitsbereich des LLM. Es enthält alles, was dem LLM gerade vorliegt. Sein Platz wird in Tokens gemessen. Ein **Token** ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil.
+Das **Context Window** ist der begrenzte Arbeitsbereich des LLM, also alles, was dem LLM gerade vorliegt. Sein Platz wird in Tokens gemessen. Ein **Token** ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil.
 
 Bei der Arbeit mit einem Agent füllt sich das Context Window schnell, weil der Harness dem LLM bei jedem Schritt der Agentenschleife den ganzen bisherigen Verlauf wieder vorlegt. Liest Claude für eine Aufgabe zehn Dateien, liegen danach alle zehn darin.
 
 In Claude Code zeigt `/context`, wie voll das Context Window ist und womit. So siehst du, ob eine lange Datei oder der Verlauf den meisten Raum einnimmt.
 
-`/compact` fasst den Verlauf zusammen und schafft so wieder Platz im Context Window. Projektanweisungen bleiben erhalten. Claude Code liest dafür die `CLAUDE.md` des Projektordners neu von der Platte und liest bis zu fünf der zuletzt gelesenen oder bearbeiteten Dateien wieder ein.[^k3-2] Was nur im Gespräch stand, bleibt dagegen nur als Zusammenfassung erhalten. Hast du früher in der Session mit Claude vereinbart, dass Teilzeitkräfte keine Nachtdienste bekommen, und steht das nirgends in einer Datei, kann diese Abmachung nach `/compact` fehlen.
+`/compact` fasst den Verlauf zusammen und schafft so wieder Platz im Context Window. Projektanweisungen bleiben erhalten. Claude Code liest dafür die `CLAUDE.md` des Projektordners neu aus der Datei und liest bis zu fünf der zuletzt gelesenen oder bearbeiteten Dateien wieder ein.[^k3-2] Was nur im Gespräch stand, bleibt dagegen nur als Zusammenfassung erhalten. Hast du früher in der Session mit Claude vereinbart, dass Teilzeitkräfte keine Nachtdienste bekommen, und steht das nirgends in einer Datei, kann diese Abmachung nach `/compact` fehlen.
 
 Was auf Dauer gelten soll, schreibst du deshalb in eine Datei im Projekt, denn eine Datei kann Claude jederzeit neu lesen. Berücksichtigt Claude eine frühere Abmachung nicht mehr, hältst du sie dort fest und beginnst eine neue Session.
 
 So gehst du vor, wenn eine Session lang geworden ist:
 
 1. Gib `/context` ein und sieh nach, wie voll das Context Window ist.
-2. Ist es weitgehend gefüllt, lass Claude die Ergebnisse der Session in den Wissensdokumenten festhalten.
-3. Prüf die Wissensdokumente.
+2. Ist es weitgehend gefüllt, lass Claude die Ergebnisse der Session in den Dateien im Ordner `knowledge/` festhalten.
+3. Prüf diese Dateien.
 4. Gib `/compact` ein.
 
 ### LLMs und Chatbots unterscheiden
@@ -61,11 +61,11 @@ Ein Chatbot ist die Anwendung, über die du mit einem LLM sprichst. claude.ai is
 
 API steht für Application Programming Interface. Das ist eine Schnittstelle, über die ein Programm ein LLM ohne Chatoberfläche aufruft. Mistral Large 4 erreichst du also nur aus einem Programm heraus und nicht über einen Chatbot.
 
-Die Reihe ChatGPT ≠ AI ≠ GPT ≠ Machine Learning ≠ LLM ≠ Open Source ≠ Open Weights ≠ … hält fest, dass diese Wörter Verschiedenes bezeichnen, auch wenn sie im Alltag oft gleich gebraucht werden. ChatGPT ist ein Produkt, der Chatbot von OpenAI. GPT ist eine Familie von LLMs desselben Anbieters. *Machine Learning* bezeichnet Verfahren, bei denen ein Programm aus Daten lernt. LLMs sind ein Teil von Machine Learning, und Machine Learning ist ein Teilgebiet von AI. Steht in einer Dienstvereinbarung „ChatGPT“, klärst du deshalb, ob das Produkt gemeint ist oder AI allgemein.
+ChatGPT ≠ AI ≠ GPT ≠ Machine Learning ≠ LLM ≠ Open Source ≠ Open Weights ≠ … Diese Wörter bezeichnen Verschiedenes, auch wenn sie im Alltag oft gleich gebraucht werden. ChatGPT ist ein Produkt, der Chatbot von OpenAI. GPT ist eine Familie von LLMs desselben Anbieters. *Machine Learning* bezeichnet Verfahren, bei denen ein Programm seine Regeln aus Beispieldaten berechnet, statt dass jemand sie einprogrammiert. LLMs sind ein Teil von Machine Learning, und Machine Learning ist ein Teilgebiet von AI. Steht in einer Dienstvereinbarung „ChatGPT“, klärst du deshalb, ob das Produkt gemeint ist oder AI allgemein.
 
-*Open Weights* heißt, dass die Gewichte eines LLM veröffentlicht sind und jede sie herunterladen kann. Gewichte sind die Zahlenwerte, die beim Training entstanden sind. Wie das LLM trainiert wurde und mit welchen Daten, kann trotzdem verborgen bleiben. Das ist weniger als ein vollständig offenes Open-Source-Projekt.
+*Open Weights* heißt, dass die Gewichte eines LLM veröffentlicht sind und jede sie herunterladen kann. Gewichte sind die Zahlenwerte, die beim Training entstanden sind. Wie das LLM trainiert wurde und mit welchen Daten, kann trotzdem verborgen bleiben. Bei *Open Source* läge auch offen, wie das LLM gebaut und trainiert wurde.
 
-Artificial Analysis vergleicht LLMs nach “Intelligenz”, Geschwindigkeit und Kosten pro Aufgabe und führt für LLMs mit offenen Gewichten eine eigene Rangliste. Deren Spitzenreiter wie GLM-5.3 und Kimi K3.1 Pro liegen hinter den führenden proprietären LLMs, kosten pro Aufgabe aber deutlich weniger (Stand Oktober 2026). Proprietär heißt, dass die Gewichte nicht veröffentlicht sind. „Intelligenz“ steht in Anführungszeichen, weil damit eine Punktzahl in Tests gemeint ist.
+Die Website Artificial Analysis vergleicht LLMs nach “Intelligenz”, Geschwindigkeit und Kosten pro Aufgabe und führt für LLMs mit offenen Gewichten eine eigene Rangliste. Deren Spitzenreiter wie GLM-5.3 und Kimi K3.1 Pro liegen hinter den führenden proprietären LLMs, kosten pro Aufgabe aber deutlich weniger (Stand Oktober 2026). Proprietär heißt, dass die Gewichte nicht veröffentlicht sind. „Intelligenz“ steht in Anführungszeichen, weil damit eine Punktzahl in Tests gemeint ist.
 
 ### Wie ein LLM Text erzeugt
 
@@ -101,20 +101,20 @@ Hier lernst du, wie du für LLMs bezahlst und warum ein Agent viel mehr verbrauc
 - Anthropic / Claude Code: Pro 20 USD, Max 100 USD, Ultra 200 USD monatlich.
 - Google / Antigravity: Google AI Pro und Ultra mit unterschiedlichen Nutzungslimits. Regionale Preise im Konto prüfen.
 
-Stand 10. November 2026. USD-Preise bei monatlicher Zahlung; regionale Endpreise und Steuern können abweichen. Codex und Antigravity sind die Angebote von OpenAI und Google, die Claude Code entsprechen. Vor einer Entscheidung siehst du auf den Seiten der Anbieter nach.
+Stand 10. November 2026. USD-Preise bei monatlicher Zahlung. Regionale Endpreise und Steuern können abweichen. Codex und Antigravity sind die Angebote von OpenAI und Google, die Claude Code entsprechen. Vor einer Entscheidung siehst du auf den Seiten der Anbieter nach.
 
 API-Nutzung wird nach Verbrauch abgerechnet. Enthaltenes API-Guthaben hängt vom Abo ab. Rufst du ein LLM über die API auf, bezahlst du also jedes einzelne Token. Für GPT-6.1 Sol bei Standardverarbeitung gelten diese Preise:
 
 - Input: 2 USD pro Million Tokens für übergebene Inhalte.
 - Output: 10 USD pro Million Tokens für erzeugte Ausgaben.
 
-20.000 Input- und 5.000 Output-Tokens kosten rechnerisch 0,09 USD, ohne zusätzliche Werkzeuggebühren. *Input* sind die Tokens, die du dem LLM übergibst. *Output* sind die Tokens, die es erzeugt. Übergibst du deinen Dienstplan und bittest um eine Zusammenfassung, ist der Dienstplan samt Bitte der Input und die Zusammenfassung der Output. Der Input kostet 20.000 mal 2 USD geteilt durch eine Million, also 0,04 USD. Der Output kostet 5.000 mal 10 USD geteilt durch eine Million, also 0,05 USD. Ein einzelner Aufruf ist also billig, und Ausgabe ist teurer als Eingabe.
+*Input* sind die Tokens, die du dem LLM übergibst. *Output* sind die Tokens, die es erzeugt. Übergibst du deinen Dienstplan und bittest um eine Zusammenfassung, ist der Dienstplan samt Bitte der Input und die Zusammenfassung der Output. 20.000 Input- und 5.000 Output-Tokens kosten rechnerisch 0,09 USD, ohne zusätzliche Werkzeuggebühren. Der Input kostet 20.000 mal 2 USD geteilt durch eine Million, also 0,04 USD. Der Output kostet 5.000 mal 10 USD geteilt durch eine Million, also 0,05 USD. Ein einzelner Aufruf ist also billig, und Ausgabe ist teurer als Eingabe.
 
 Agents benötigen viele LLM-Aufrufe. Lange Kontexte, Subagents und erneute Versuche erhöhen den Verbrauch. Wiederverwendete Eingaben können durch Caching günstiger werden. Ein Abo bedeutet keine unbegrenzte Nutzung.
 
-Bei einem Agent wird das LLM in jedem Schritt der Agentenschleife neu aufgerufen. Soll Claude aus deinem Dienstplan eine Übersicht bauen, liest es die Datei, schreibt eine Seite, startet sie, sieht nach und bessert nach, und jeder dieser Schritte ist ein eigener Aufruf. Weil der Harness dabei jedes Mal den bisherigen Verlauf wieder vorlegt, kostet ein langer Kontext bei jedem Schritt erneut.
+Bei einem Agent wird das LLM in jedem Schritt der Agentenschleife neu aufgerufen. Soll Claude aus deinem Dienstplan eine Übersicht bauen, liest es die Datei, schreibt eine Seite, startet sie, sieht nach und bessert nach, und jeder dieser Schritte ist ein eigener Aufruf. Weil jeder Aufruf den bisherigen Verlauf enthält, bezahlst du einen langen Kontext bei jedem Schritt erneut.
 
-Subagents sind weitere Agents, denen Claude eine Teilaufgabe überträgt, und jeder von ihnen verbraucht eigene Tokens. Beim *Caching* speichert der Anbieter bereits verarbeitete Teile zwischen und berechnet sie beim nächsten Aufruf günstiger. Den Verbrauch zeigt dir Claude Code in der Anzeige von *Usage*.
+Subagents sind weitere Agents, denen Claude eine Teilaufgabe überträgt, und jeder von ihnen verbraucht eigene Tokens. Beim *Caching* speichert der Anbieter bereits verarbeitete Teile zwischen und berechnet sie beim nächsten Aufruf günstiger. Den Verbrauch zeigt dir Claude Code in der Anzeige von Usage.
 
 ### Woher ein LLM sein Wissen hat
 
@@ -126,9 +126,9 @@ Large Language Models sind verlustbehaftete, probabilistische Kompressionen (‚
 
 Der übliche Aufbau einer Dienstvereinbarung ist in einem LLM deshalb gut abgebildet, weil viele solche Texte in den Trainingsdaten standen. Die Paragraphennummer einer Regel an deiner Hochschule kann es aber falsch rekonstruieren. Solche Angaben gibst du ihm als Dokument mit oder lässt sie nachschlagen.
 
-Nach dem Pre-Training kann das LLM Text fortsetzen, aber noch nicht als Assistent antworten. Das Pre-Training läuft in großen Rechenzentren. Ein LLM nur mit Pre-Training setzt eine Frage womöglich mit weiteren Fragen fort, wie sie in einer Liste stehen könnten. Das Antworten lernt es erst im Post-Training.
+Nach dem Pre-Training, das in großen Rechenzentren läuft, kann das LLM Text fortsetzen, aber noch nicht als Assistent antworten. Ein LLM nur mit Pre-Training setzt eine Frage womöglich mit weiteren Fragen fort, wie sie in einer Liste stehen könnten. Antworten erzeugt es erst nach dem Post-Training.
 
-Im Post-Training lernt das LLM aus Beispielen und Feedback. Ein Verfahren dafür heißt *Reinforcement Learning from Human Feedback* (RLHF). Menschen bewerten dabei Antworten des LLM, und das LLM lernt, Antworten zu geben, die gut bewertet werden. So lernt es, Anweisungen zu folgen. Anbieter formen dabei auch, wie das LLM auftritt, seinen „Charakter“. Mit *Constitutional AI* richtet Anthropic das LLM an schriftlichen Grundsätzen aus. Zum Post-Training gehört außerdem Training für *Reasoning* und Tool Use. Darauf beruht, dass ein LLM in Claude Code einen Plan aus Schritten erzeugen und Werkzeuge anfordern kann.
+Im Post-Training werden die Gewichte anhand von Beispielen und Bewertungen weiter angepasst. Ein Verfahren dafür heißt *Reinforcement Learning from Human Feedback* (RLHF). Menschen bewerten dabei Antworten des LLM, und das Training verändert die Gewichte so, dass gut bewertete Antworten wahrscheinlicher werden. Danach folgt das LLM Anweisungen. Anbieter formen dabei auch, wie das LLM auftritt, seinen „Charakter“. Mit *Constitutional AI* richtet Anthropic das LLM an schriftlichen Grundsätzen aus. Zum Post-Training gehört außerdem Training für *Reasoning* und Tool Use. Darauf beruht, dass ein LLM in Claude Code einen Plan aus Schritten erzeugen und Werkzeuge anfordern kann.
 
 ### Das Context Window managen
 
@@ -146,7 +146,7 @@ Das Tokenbudget ist die Zahl der Tokens, die ins Context Window passt. Bei einem
 
 **Context Rot** beschreibt, wie die Fähigkeit des LLMs zum Abruf und zur Nutzung relevanter Informationen mit wachsender Tokenzahl im Context Window abnehmen kann. Das gilt auch dann, wenn das Tokenbudget reicht. Rot ist englisch für Fäulnis. Abruf heißt, dass das LLM eine Information im Context Window für die nächste Vorhersage heranzieht. Nutzung heißt, dass sie richtig in die Antwort eingeht.
 
-Für deine Arbeit lässt sich daraus ableiten, dass weniger Kontext oft besser ist. Für eine Frage zu den Diensten im März gibst du Claude vermutlich besser das Blatt für März als die Liste des ganzen Jahres.
+Für deine Arbeit lässt sich daraus ableiten, dass weniger Kontext oft besser ist. Für eine Frage zu den Diensten im März gibst du Claude deshalb besser das Blatt für März als die Liste des ganzen Jahres.
 
 ### Wo LLMs stark sind und wo sie scheitern
 
@@ -162,7 +162,7 @@ LLMs und AI Agents heißen im Titel „Jagged Alien ‘Intelligences’“. Jagg
 
 #### Eigenschaften des LLM
 
-Probabilistisch heißt hier, dass die Wahl unter den wahrscheinlichen Fortsetzungen nicht jedes Mal gleich ausfällt. Bittest du zweimal um eine Zusammenfassung desselben Dienstplans, bekommst du zwei verschieden formulierte Texte. Für einen Entwurf ist das gleichgültig. Für eine Auswertung, die jedes Mal gleich ausfallen soll, lässt du besser ein Programm rechnen.
+Probabilistisch heißt hier, dass dasselbe LLM auf dieselbe Aufgabe nicht jedes Mal gleich antwortet. Für eine Auswertung, die jedes Mal gleich ausfallen soll, lässt du deshalb ein Programm rechnen.
 
 Konfabulation heißt, dass das LLM plausibel klingende Inhalte erfindet. Oft liest man dafür auch Halluzination. Das LLM setzt fort, was an dieser Stelle üblicherweise steht, auch wenn die Antwort weder in den Trainingsdaten noch im Context Window steht. Deshalb prüfst du Zahlen, Daten und Zitate an ihrer Quelle.
 
@@ -180,15 +180,15 @@ Ein LLM hat eine andere Art von “Weltmodell”. Ein Weltmodell ist ein inneres
 
 Diese Eigenschaften betreffen das LLM im Gebrauch, also im Zusammenspiel mit dir und mit dem Harness.
 
-**Tool Use** heißt, dass das LLM Werkzeuge wie eine Websuche oder das Programmieren anfordert. Der Harness führt sie aus und legt dem LLM das Ergebnis vor. Fragst du, welche Feiertage in den nächsten Monat fallen, antwortet ein LLM ohne Werkzeuge aus seinem Trainingswissen. Mit einer Websuche kann Claude nachsehen, mit Programmieren deine Excel-Liste einlesen und auswerten. Was das Werkzeug zurückgibt, prüfst du trotzdem, denn auch eine Webseite kann falsch sein.
+**Tool Use** heißt, dass das LLM Werkzeuge wie eine Websuche oder das Programmieren anfordert, die Claude Code in der Agentenschleife ausführt. Fragst du, welche Feiertage in den nächsten Monat fallen, antwortet ein LLM ohne Werkzeuge aus seinem Trainingswissen. Mit einer Websuche kann Claude nachsehen, und mit einem selbst geschriebenen Programm kann es deine Excel-Liste einlesen und auswerten. Was das Werkzeug zurückgibt, prüfst du trotzdem, denn auch eine Webseite kann falsch sein.
 
-Das Bild der „Aufmerksamkeitsspanne“ steht hier für das Context Window. Ein LLM ermüdet nicht wie ein Mensch. Das Bild meint Context Rot, also dass ein LLM Inhalte in langen Kontexten schlechter nutzen kann.
+Das Bild der „Aufmerksamkeitsspanne“ meint Context Rot, also dass ein LLM Inhalte in langen Kontexten schlechter nutzen kann. Ermüden wie ein Mensch kann ein LLM nicht.
 
 Der *Knowledge Cut-Off* ist der Zeitpunkt, an dem die Trainingsdaten enden. Was danach geschehen ist, steht nicht in ihnen. Hat deine Hochschule im letzten Monat eine Regel geändert, fehlt die Änderung im Trainingswissen des LLM. Aktuelles kommt nur über Websuche oder Dateien in den Kontext.
 
-Kein kontinuierliches Lernen heißt, dass sich das LLM im Gebrauch nicht dauerhaft verändert. Was ihm vorliegt, steht in seinen Gewichten oder im Kontext, den der Harness ihm vorlegt. Eine Korrektur von heute liegt einer neuen Session deshalb nur vor, wenn sie in einer Datei steht, die Claude Code beim Start lädt oder bei Bedarf liest, etwa in der `CLAUDE.md` oder in einem Wissensdokument.
+Kein kontinuierliches Lernen heißt, dass sich das LLM im Gebrauch nicht dauerhaft verändert. Was ihm vorliegt, steht in seinen Gewichten oder im Kontext, den der Harness ihm vorlegt. Eine Korrektur von heute liegt einer neuen Session deshalb nur vor, wenn sie in einer Datei steht, die Claude Code beim Start lädt oder bei Bedarf liest, etwa in der `CLAUDE.md` oder in einer Datei im Ordner `knowledge/`.
 
-Reasoning heißt Schlussfolgern. Bei einem LLM läuft “Reasoning” als “Thinking” Tokens ab. Das sind Tokens, die das LLM vor der eigentlichen Antwort zusätzlich erzeugt, eine Art Notizzettel mit Zwischenschritten. Die Anführungszeichen zeigen, dass offen ist, ob es sich um Denken im menschlichen Sinn handelt. Der *Effort*, den du in Claude Code einstellst, legt fest, wie gründlich das LLM vor seiner Antwort durchdenkt, was zu tun ist. Technisch steuert er, wie viele solche Tokens das LLM vor der Antwort erzeugt. Sollen die Wochenenddienste gerecht verteilt werden, erzeugt das LLM mit höherem Effort erst Zwischenschritte und dann die Antwort. Mehr Effort verbraucht mehr Tokens und Zeit und garantiert kein richtiges Ergebnis.
+Reasoning heißt Schlussfolgern. Bei einem LLM läuft “Reasoning” als “Thinking” Tokens ab. Das sind Tokens, die das LLM vor der eigentlichen Antwort zusätzlich erzeugt, eine Art Notizzettel mit Zwischenschritten. Die Anführungszeichen zeigen, dass offen ist, ob es sich um Denken im menschlichen Sinn handelt. Der Effort, den du in Claude Code einstellst, steuert technisch, wie viele solche Tokens das LLM vor der Antwort erzeugt. Sollen die Wochenenddienste gerecht verteilt werden, erzeugt das LLM mit höherem Effort erst Zwischenschritte und dann die Antwort. Mehr Effort verbraucht mehr Tokens und Zeit und garantiert kein richtiges Ergebnis.
 
 ### Hands-on 2: Webrecherche zu deinem Use Case
 
@@ -199,7 +199,7 @@ Hier lernst du, Claude im Web recherchieren zu lassen, was zu deinem Use Case no
 1. Arbeite in der Session weiter, in der du deinen Use Case geklärt hast. Hast du inzwischen eine neue begonnen, liest Claude deinen Use Case aus der `CLAUDE.md`.
 2. Kopier den Prompt und schick ihn ab.
 3. Wähl zwei oder drei der vorgeschlagenen Fragen aus.
-4. Prüf den Rechercheplan, den Claude daraufhin vorlegt. Passen die vorgeschlagenen Qualitätskriterien nicht zu deinem Fachgebiet, korrigier sie. Die Prüfung des Datums an der Quelle kostet Zeit und verringert das Risiko, dass falsche Datumsangaben aus den Berichten der Subagents übernommen werden. Besteh darauf, auch wenn der Plan sie weglässt. Schick dann den ersten Follow-up-Prompt.
+4. Prüf den Rechercheplan, den Claude daraufhin vorlegt. Passen die vorgeschlagenen Qualitätskriterien nicht zu deinem Fachgebiet, korrigier sie. Besteh auf der Prüfung des Datums an der Quelle, auch wenn der Plan sie weglässt. Sie kostet Zeit und verringert das Risiko, dass falsche Datumsangaben aus den Berichten der Subagents übernommen werden. Schick dann den ersten Follow-up-Prompt.
 5. Beantworte die Rückfragen von Claude und gib die Recherche mit dem zweiten Follow-up-Prompt frei.
 6. Prüf an den Werkzeugaufrufen im Verlauf, ob die Recherche begonnen hat, und lass sie weiterlaufen.
 
