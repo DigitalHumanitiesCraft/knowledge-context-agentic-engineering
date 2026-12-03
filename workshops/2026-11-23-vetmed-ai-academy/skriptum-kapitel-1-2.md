@@ -7,27 +7,27 @@ status: draft
 
 ## 1. Einrichten und absichern
 
-Nach diesem Kapitel hast du Claude Code gestartet und weißt, wann du lokal und wann in der Cloud arbeitest. Du hast einen Arbeitsordner angelegt, dessen Grenzen technisch durchgesetzt werden. Du kannst begründen, welche Rechte du einem AI Agent gibst, und du kennst die Permission Modes.
+Nach diesem Kapitel hast du Claude Code gestartet und weißt, wann du lokal und wann in der Cloud arbeitest. Du hast einen Arbeitsordner angelegt, dessen Grenzen technisch durchgesetzt werden, und kannst begründen, welche Rechte du einem AI Agent gibst.
 
 ### Was du am Ende kannst
 
 [Zur Folie „Lernziele“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.acad_goals)
 
-*AI Literacy* ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Zu ihr gehören diese Ziele:
+Die Lernziele gliedern sich in zwei Bereiche. *AI Literacy* ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Dazu gehören diese Ziele:
 
 - die Zugriffsrechte eines AI Harness (Claude Code) festlegen
 - die Eignung von LLMs (Large Language Models) für eine Aufgabe begründet einschätzen
 - Aufgaben und Hintergrundwissen für LLMs strukturiert beschreiben
 - vertrauliche Daten in der Arbeit mit LLMs schützen
 
-Claude Code ist ein AI Harness, also das Programm, in dem ein LLM arbeitet. Zu Agentic Engineering gehören diese Ziele:
+*Agentic Engineering* ist die Arbeit, mit einem AI Agent eine Anwendung zu bauen. Dazu gehören diese Ziele:
 
 - einen eigenen Anwendungsfall schrittweise mit Claude Code umsetzen
 - die Ergebnisse von Claude Code nachvollziehen und gezielt verbessern lassen
 - Prüffälle für den eigenen Fall formulieren und anwenden
 - die eigene Arbeit nachnutzbar dokumentieren
 
-Ein AI Agent führt Schritte aus, die du in einem Chat selbst erledigen müsstest. So ist auch das Bild auf der Folie entstanden. Dieses Bild hat Claude Opus 5.5 in Claude Code als Programmcode gezeichnet, gerendert, selbst geprüft und in drei Fassungen nach Feedback überarbeitet. Rendern heißt, aus dem Programmcode ein sichtbares Bild zu erzeugen. Selbst geprüft heißt hier, dass das gerenderte Bild dem LLM wieder vorgelegt wurde.
+Was ein AI Agent leistet, zeigt schon das Bild auf der Folie. Claude Opus 5.5 hat es in Claude Code als Programmcode gezeichnet, daraus ein sichtbares Bild erzeugt, dieses Bild selbst angesehen und es in drei Fassungen nach Feedback überarbeitet. In einem Chat hättest du jeden dieser Schritte selbst ausführen müssen.
 
 ### Wo du alles findest
 
@@ -38,7 +38,7 @@ Zur Vorbereitung gehören:
 - Claude Desktop App: https://claude.com/de/download
 - Technical Preparation for Context, Knowledge and Agentic Engineering: https://docs.google.com/presentation/d/19zybf1mABP3qM65GXv0xEGVososbhM03P9_INInYPj8/edit
 
-Die Claude Desktop App ist das Programm von Anthropic für Chat und Code. Der Foliensatz zur Vorbereitung beschreibt, was vor dem ersten Hands-on installiert sein muss. Das übrige Material gehört zu Knowledge, Context and Agentic Engineering und wird laufend gepflegt und erweitert.
+Die Claude Desktop App ist das Programm von Anthropic für Chat und Code. Der Foliensatz zur Vorbereitung beschreibt, was vor dem ersten Hands-on installiert sein muss. Das übrige Material gehört zum Projekt Knowledge, Context and Agentic Engineering und wird laufend erweitert:
 
 - Website mit allen Materialien: https://dhcraft.org/knowledge-context-agentic-engineering
 - Glossar: https://dhcraft.org/knowledge-context-agentic-engineering/glossary.de.html
@@ -49,80 +49,72 @@ Die Claude Desktop App ist das Programm von Anthropic für Chat und Code. Der Fo
 - Zotero-Bibliothek: https://www.zotero.org/groups/5319178/agki-dh
 - Patreon: https://www.patreon.com/c/DigitalHumanitiesCraft
 
-Was du auf der Website liest, kann neuer sein als dieses Skriptum. Zotero ist ein Programm zur Literaturverwaltung. In der Zotero-Bibliothek liegen die Texte, auf die sich das Material stützt.
+Was du auf der Website liest, kann neuer sein als dieses Skriptum. In der Zotero-Bibliothek, einer gemeinsamen Literaturverwaltung, liegen die Texte, auf die sich das Material stützt.
 
 ### Claude Code starten
 
 [Zur Folie „Claude Code in VS Code“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_309)
 
-Hier lernst du, wo du Claude Code startest und worauf du achtest, wenn du lokal arbeitest.
+Anders als ein Chatbot setzt Claude Code selbst um, was es vorschlägt. Es arbeitet in einem Ordner, liest dort Dateien, legt neue an, ändert sie und führt Befehle aus. Ein Chatbot wie claude.ai antwortet dir dagegen nur im Gespräch, und was er vorschlägt, setzt du selbst um. Sollen in deiner Dienstplanliste doppelte Einträge gefunden werden, schreibt Claude ein kleines Programm, führt es aus und zeigt dir das Ergebnis, das du dann in der Datei nachprüfst.
 
-Claude Code ist ein Programm von Anthropic. Es arbeitet in einem Ordner, liest dort Dateien, legt neue an, ändert sie und führt Befehle aus. Ein Chatbot wie claude.ai beantwortet deine Fragen im Gespräch. Was er vorschlägt, setzt du selbst um. Claude Code setzt es selbst um. Sollen in deiner Dienstplanliste doppelte Einträge gefunden werden, schreibt Claude ein kleines Programm, führt es aus und zeigt dir das Ergebnis. Du prüfst es dann in der Datei nach.
-
-In der Schulung wurde mit Claude Code in VS Code auf dem eigenen Computer gearbeitet. Für das gemeinsame Lernen war das richtig, weil du dort jeden Schritt des Agents mitverfolgen kannst.
+In der Academy haben wir mit Claude Code in VS Code auf dem eigenen Computer gearbeitet, weil du dort jeden Schritt des Agents mitverfolgen kannst.
 
 **Meine Empfehlung für die Arbeit danach: Arbeite mit Claude Code in der Cloud. Du startest es in der Claude Desktop App oder direkt im Browser unter claude.ai/code. Der Agent arbeitet dann in einer abgeschotteten Umgebung und kommt an deinen Computer und deine Laufwerke gar nicht heran.**
 
 #### Mit Claude Code in der Cloud arbeiten
 
-Eine *Session* ist ein zusammenhängendes Arbeitsgespräch mit Claude Code samt Verlauf. Eine Cloud-Session läuft auf Servern von Anthropic. Für die Cloud sprechen diese Gründe:
+In der Cloud läuft deine *Session*, also dein zusammenhängendes Arbeitsgespräch mit Claude Code samt Verlauf, auf Servern von Anthropic. Dafür sprechen drei Gründe:
 
 1. Im Browser genügt die Adresse claude.ai/code.
-2. Die Session läuft weiter, wenn du das Fenster schließt. Du kannst später von einem anderen Gerät aus nachsehen.[^k1-1]
+2. Die Session läuft weiter, wenn du das Fenster schließt, und du kannst später von einem anderen Gerät aus nachsehen.[^k1-1]
 3. Die Grenze ist eingebaut. Befehle und Dateiänderungen laufen in einer abgeschotteten Umgebung, die Anthropic verwaltet.[^k1-2]
 
 So startest du eine Cloud-Session:
 
-1. Öffne im Browser claude.ai/code und meld dich mit deinem Konto bei Claude an. Alternativ öffnest du in der Claude Desktop App den Bereich „Code“. Dort ist die erste Einstellung unter dem Eingabefeld die Umgebung. Wähl eine Umgebung unter „Cloud“.
-2. Verbinde beim ersten Mal dein GitHub-Konto. GitHub stellt Repositories im Netz bereit. Ein Repository ist ein Projektordner, dessen Fassungen das Programm Git festhält. Die Seite fordert dich zum Verbinden auf und schickt dich zu GitHub, wo du die Verbindung bestätigst. Für ein privates Repository installierst du dabei zusätzlich die Claude GitHub App für dieses Repository. Das ist eine Erweiterung bei GitHub, über die Claude auf das Repository zugreift.[^k1-3]
+1. Öffne im Browser claude.ai/code und meld dich mit deinem Konto bei Claude an. Alternativ öffnest du in der Claude Desktop App den Bereich „Code“ und wählst unter dem Eingabefeld eine Umgebung unter „Cloud“.
+2. Verbinde beim ersten Mal dein GitHub-Konto. GitHub ist ein Dienst, der Repositories im Netz bereitstellt, und ein Repository ist ein Projektordner, dessen Fassungen das Programm Git festhält. Die Seite schickt dich zu GitHub, wo du die Verbindung bestätigst. Für ein privates Repository installierst du dabei die Claude GitHub App, über die Claude auf dieses Repository zugreift.[^k1-3]
 3. Wähl unter dem Eingabefeld ein Repository.
-4. Wähl den Permission Mode, also die Einstellung, was Claude ohne Rückfrage tun darf. In der Cloud stehen „Auto“, „Accept edits“ und „Plan“ zur Auswahl.
+4. Wähl den Permission Mode, also was Claude ohne Rückfrage tun darf. In der Cloud stehen „Auto“, „Accept edits“ und „Plan“ zur Auswahl.
 5. Beschreib deine Aufgabe und schick sie ab.
-6. Sieh zwischendurch nach, wie weit Claude ist. Das geht im Browser, in der Desktop App oder in der Claude-App auf dem Telefon.
-7. Sieh dir am Ende die Änderungen an. Claude zeigt dir, welche Zeilen dazugekommen und welche weggefallen sind. Stimm ihnen zu, wenn sie passen. Übernommen werden sie über einen *Pull Request* bei GitHub, einen Änderungsvorschlag, den du dort ansiehst und annimmst.[^k1-4]
+6. Sieh zwischendurch nach, wie weit Claude ist, im Browser, in der Desktop App oder in der Claude-App auf dem Telefon.
+7. Sieh dir am Ende die Änderungen an. Claude zeigt dir, welche Zeilen dazugekommen und welche weggefallen sind. Übernommen werden sie über einen *Pull Request*, einen Änderungsvorschlag bei GitHub, den du dort ansiehst und annimmst.[^k1-4]
 
-Dabei gelten diese Einschränkungen:
+Dabei gelten zwei Einschränkungen:
 
 - Für ein Projekt, an dem du weiterarbeitest, braucht eine Cloud-Session ein Repository bei GitHub.[^k1-5] Hast du noch keines, arbeitest du lokal.
 - Ins Repository kommen nur Beispieldaten, denn es liegt bei GitHub, und was Claude daraus liest, geht an Anthropic.
 
 #### Lokal arbeiten und den Zugriff begrenzen
 
-Lokal arbeitet Claude Code auf deinem Computer. Dann musst du selbst festlegen, wie weit es reicht. Beim Zugriff eines Agents lassen sich die Stufen kein Zugriff, Projektordner und weitreichend unterscheiden. Eine Cloud-Session liegt auf der Stufe Projektordner, denn sie erreicht nur die Repositories, die du ihr gibst.
+Arbeitet Claude Code lokal auf deinem Computer, legst du selbst fest, wie weit es reicht. Beim Zugriff eines Agents lassen sich drei Stufen unterscheiden, kein Zugriff, Projektordner und weitreichend. Eine Cloud-Session liegt auf der Stufe Projektordner, denn sie erreicht nur die Repositories, die du ihr gibst.
 
-Claude Code in VS Code arbeitet vom geöffneten Ordner aus. Ohne weitere Einstellungen liest es aber auch Dateien außerhalb dieses Ordners. Lesebefehle im Terminal laufen dabei in jedem Permission Mode ohne Rückfrage. Damit liegt es auf der Stufe „weitreichend“. Schon Lesen ist sensibel. Auf dieser Stufe gilt deshalb, den Zugriff zu reduzieren und keine pauschale Freigabe zu geben.
+Claude Code in VS Code liegt ohne weitere Einstellungen auf der Stufe „weitreichend“. Es arbeitet zwar vom geöffneten Ordner aus, liest aber auch Dateien außerhalb davon, und Lesebefehle im Terminal laufen in jedem Permission Mode ohne Rückfrage. Schon Lesen ist sensibel. Auf dieser Stufe gilt deshalb, den Zugriff zu reduzieren und keine pauschale Freigabe zu geben.
 
-Du bittest Claude etwa, die Daten für deinen Dienstplan zusammenzusuchen. Auf der Suche öffnet Claude eine Datei im Nachbarordner, in der die Krankenstände der Abteilung stehen. Es ändert nichts an dieser Datei. Trotzdem ist ihr Inhalt an den Anbieter des LLM gegangen, denn alles, was Claude liest, wird dem LLM vorgelegt. Deshalb begrenzt du zuerst den Arbeitsordner technisch und stellst Claude erst danach die erste Aufgabe.
+Du bittest Claude etwa, die Daten für deinen Dienstplan zusammenzusuchen. Auf der Suche öffnet es eine Datei im Nachbarordner, in der die Krankenstände der Abteilung stehen. Es ändert nichts daran, trotzdem ist ihr Inhalt an den Anbieter des LLM gegangen, denn alles, was Claude liest, wird dem LLM vorgelegt. Deshalb begrenzt du zuerst den Arbeitsordner technisch und stellst Claude erst danach die erste Aufgabe.
 
 #### Terminal, VS Code und die Extension
 
-Claude Code lässt sich auf mehreren Wegen bedienen. Der einfachste ist das Terminal. Das Terminal ist ein Fenster, in dem du dem Computer Befehle als Text eintippst. Claude Code CLI startest du im Terminal. CLI steht für *Command Line Interface*. Gemeint ist ein Programm, das du über getippte Befehle bedienst. Für den Anfang genügen diese Befehle:
+Claude Code lässt sich auf mehreren Wegen bedienen, am einfachsten im Terminal, einem Fenster, in dem du dem Computer Befehle als Text eintippst. Dort läuft Claude Code als CLI, kurz für *Command Line Interface*, also als Programm, das du über getippte Befehle bedienst. Für den Anfang genügen drei Befehle:
 
 - `claude` startet Claude Code im aktuellen Ordner.
 - `claude --version` zeigt die installierte Version.
 - `claude update` aktualisiert Claude Code.
 
-Bequemer ist ein Editor, also ein Programm zum Bearbeiten von Textdateien, das dir Ordner und Dateien anzeigt. Visual Studio Code (VS Code) ist ein kostenloser Code-Editor von Microsoft.
-
-Die Claude Code Extension ist ein Zusatzpaket, das VS Code um neue Funktionen ergänzt. Mit dieser Extension siehst du Ordner, Dateien und das Gespräch mit Claude in einem Fenster.
+Bequemer ist ein Editor, ein Programm, das dir Ordner und Dateien anzeigt und Textdateien bearbeiten lässt. Visual Studio Code (VS Code) ist ein kostenloser Editor von Microsoft. Mit der Claude Code Extension, einem Zusatzpaket für VS Code, siehst du Ordner, Dateien und das Gespräch mit Claude in einem Fenster.
 
 ### Desktop App und Cloud im Vergleich
 
 [Zur Folie „Claude Code Desktop App und in der Cloud“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_339)
 
-Danach kannst du wählen, wo Claude Code außerhalb von VS Code läuft.
+Außerhalb von VS Code kannst du Claude Code lokal in der Desktop App oder in der Cloud laufen lassen. Im Bereich Code der Claude Desktop App läuft es mit der Umgebung „Local“ auf deinem Computer, mit direktem Zugriff auf deinen Ordner. Dort arbeitet derselbe Agent wie in VS Code und reicht so weit, wie du ihn begrenzt.[^k1-6]
 
-Im Bereich Code der Claude Desktop App läuft Claude Code lokal, mit direktem Zugriff auf deinen Ordner. Wählst du dort die Umgebung „Local“, arbeitet derselbe Agent wie in VS Code.[^k1-6] Er reicht so weit wie in VS Code, also so weit, wie du ihn begrenzt.
-
-Eine Cloud-Session arbeitet in einer abgeschotteten Umgebung mit einem GitHub-Repository. Der Agent reicht dann so weit wie das Repository der Session. Willst du etwa die Projektwebsite deiner Abteilung überarbeiten lassen, eignet sich eine Cloud-Session. Das Laufwerk mit den Personalunterlagen bleibt dann außer Reichweite.
+Eine Cloud-Session arbeitet dagegen in einer abgeschotteten Umgebung und reicht nur so weit wie das GitHub-Repository der Session. Willst du etwa die Projektwebsite deiner Abteilung überarbeiten lassen, eignet sich eine Cloud-Session, und das Laufwerk mit den Personalunterlagen bleibt außer Reichweite.
 
 ### Wer entscheidet, was ein Agent darf
 
 [Zur Folie „AI Governance“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.gv_gov2)
 
-Danach kennst du die Fragen, die du stellst, bevor ein Agent mit Daten arbeitet, und kannst einschätzen, wie viel Zugriff und Selbstständigkeit du ihm gibst.
-
-**AI Governance** legt fest, wer über den Einsatz von AI entscheidet, welche Regeln gelten und wie ihre Einhaltung überprüft wird. Governance bedeutet Steuerung und Aufsicht. Ob du den Dienstplan mit den Namen deiner Kolleginnen in einen Chatbot kopieren darfst, ist eine Frage der AI Governance. Die Antwort gibt meist keine einzelne Person. Sie folgt aus den Regeln deiner Hochschule, etwa zum Datenschutz.
+Bevor ein Agent mit Daten arbeitet, klärt **AI Governance**, wer über den Einsatz von AI entscheidet, welche Regeln gelten und wie ihre Einhaltung überprüft wird. Governance bedeutet Steuerung und Aufsicht. Ob du den Dienstplan mit den Namen deiner Kolleginnen in einen Chatbot kopieren darfst, ist eine solche Frage. Die Antwort gibt meist keine einzelne Person, sie folgt aus den Regeln deiner Hochschule, etwa zum Datenschutz.
 
 AI Governance beantwortet diese Fragen:
 
@@ -132,9 +124,9 @@ AI Governance beantwortet diese Fragen:
 - Zugriff: Wer sieht welche Daten, was darf der Agent ohne Freigabe?
 - Nachweis: Sind Datenflüsse und Tool-Aufrufe protokolliert?
 
-Ein *Tool Call*, auf der Folie Tool-Aufruf, ist ein einzelner Einsatz eines Werkzeugs durch den Agent, etwa eine Websuche oder das Öffnen einer Datei. Protokolliert heißt, dass festgehalten wird, welcher Tool Call wann geschah. Für den Dienstplan heißt das etwa, dass du weißt, ob Claude im Web gesucht hat und welche Dateien es geöffnet hat.
+Ein Tool-Aufruf ist ein einzelner Einsatz eines Werkzeugs durch den Agent, etwa eine Websuche oder das Öffnen einer Datei. Protokolliert heißt, dass festgehalten wird, welcher Aufruf wann geschah. Für den Dienstplan weißt du dann, ob Claude im Web gesucht hat und welche Dateien es geöffnet hat.
 
-Die Tabelle fragt, worauf der Agent zugreifen kann und wie selbstständig er handelt.
+Wie viel du einem Agent erlaubst, hängt von zwei Dingen ab, worauf er zugreifen kann und wie selbstständig er handelt:
 
 | Zugriff ↓ Autonomie → | beraten | assistiert handeln | autonom handeln |
 |---|---|---|---|
@@ -142,15 +134,15 @@ Die Tabelle fragt, worauf der Agent zugreifen kann und wie selbstständig er han
 | Projektordner | Leserechte prüfen | Konkrete Änderungen freigeben | Nur kontrolliert |
 | weitreichend | Schon Lesen ist sensibel | Zugriff reduzieren | Keine pauschale Freigabe |
 
-Autonomie heißt, wie viel der Agent ohne deine Freigabe tut. Beim Beraten schlägt er nur vor. Beim assistierten Handeln handelt er, und du gibst seine Schritte frei. Beim autonomen Handeln handelt er selbst.
+Autonomie heißt, wie viel der Agent ohne deine Freigabe tut. Beim Beraten schlägt er nur vor, beim assistierten Handeln handelt er und du gibst seine Schritte frei, beim autonomen Handeln handelt er selbst.
 
-Die erste Zeile betrifft einen Agent ohne Zugriff auf deine Dateien, etwa einen Chatbot, in den du Text kopierst. Er kann nichts an deinen Dateien anrichten, deshalb ist das Aktionsrisiko geringer. Was geschehen soll, führst du selbst aus. Handelt er autonom, bleibt sein Handeln auf die Inhalte begrenzt, die er erzeugt. Offen bleibt hier vor allem, wie vertraulich das ist, was du hineinkopierst.
+Ohne Zugriff auf deine Dateien, etwa als Chatbot, in den du Text kopierst, kann ein Agent an deinen Dateien nichts anrichten, deshalb ist das Aktionsrisiko geringer. Was geschehen soll, führst du selbst aus, und handelt er autonom, bleibt sein Handeln auf die Inhalte begrenzt, die er erzeugt. Offen bleibt hier vor allem, wie vertraulich das ist, was du hineinkopierst.
 
-Die zweite Zeile betrifft einen Agent, der in einem Projektordner arbeitet, etwa Claude Code in deinem abgesicherten Arbeitsordner oder in einer Cloud-Session. Schon beim Beraten prüfst du, was er in diesem Ordner lesen darf. Handelt er assistiert, gibst du konkrete Änderungen frei. Handelt er autonom, dann nur kontrolliert, also mit technischen Grenzen und mit einer Prüfung seiner Ergebnisse.
+Arbeitet ein Agent in einem Projektordner, etwa Claude Code in einem begrenzten Arbeitsordner oder in einer Cloud-Session, prüfst du schon beim Beraten, was er in diesem Ordner lesen darf. Handelt er assistiert, gibst du konkrete Änderungen frei. Handelt er autonom, dann nur kontrolliert, also mit technischen Grenzen und mit einer Prüfung seiner Ergebnisse.
 
-Die dritte Zeile betrifft einen Agent mit weitreichendem Zugriff auf Dateien, E-Mail oder Dienste. Hier ist schon das Lesen sensibel. Du reduzierst den Zugriff und gibst nichts pauschal frei.
+Hat ein Agent weitreichenden Zugriff auf Dateien, E-Mail oder Dienste, ist schon das Lesen sensibel. Du reduzierst dann den Zugriff und gibst nichts pauschal frei.
 
-Das konkrete Risiko hängt von Aufgabe, Daten und Schutzmaßnahmen ab. Ein Dienstplan mit erfundenen Namen ist auf derselben Stufe harmloser als einer mit echten.
+Das konkrete Risiko hängt außerdem von Aufgabe, Daten und Schutzmaßnahmen ab. Ein Dienstplan mit erfundenen Namen ist auf derselben Stufe harmloser als einer mit echten.
 
 ### Die Oberfläche von Claude Code lesen
 
@@ -172,22 +164,21 @@ In der Oberfläche von Claude Code siehst du:
 - die Anzeige von **Usage** und **Context Window**. Sie zeigt, wie viel deines Kontingents verbraucht ist und wie voll das Context Window ist, der begrenzte Arbeitsbereich des LLM.
 - dein Abo unter **Subscription**.
 
-Jede Handlung des Agents geht durch Claude Code. Deshalb kann Claude Code sie erlauben, nachfragen oder sperren. Dort setzen auch die Sperren eines abgesicherten Arbeitsordners an.
+Weil jede Aktion des Agents über Claude Code läuft, kann Claude Code sie erlauben, vorher bei dir nachfragen oder sperren. Deshalb lassen sich Grenzen für den Agent direkt in Claude Code festlegen, etwa dass er nur in einem bestimmten Ordner lesen und schreiben darf.
 
 ### Was ein AI Harness ist
 
 [Zur Folie „AI Harnesses“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h15d8f34a66fc9694_1_131)
 
-Hier lernst du, das LLM und das Programm, in dem es arbeitet, auseinanderzuhalten, wenn du ein solches Werkzeug auswählst oder einschätzt.
+Ein Werkzeug wie Claude Code besteht aus zwei Teilen, die du auseinanderhältst, wenn du es auswählst oder einschätzt, dem LLM und der Software um es herum. Das LLM kann nur Text erzeugen. Erst der **AI Harness** gibt ihm Werkzeuge, führt die Agentenschleife aus und legt fest, worauf es zugreifen und was es tun darf. Harness ist das englische Wort für das Geschirr eines Zugpferds, das die Kraft des Pferdes nutzbar macht und sie zugleich lenkt.
 
-Ein AI Harness ist die Softwareumgebung eines AI Agents. Er führt die Agentenschleife aus, stellt Kontext und Werkzeuge bereit und kontrolliert Zugriffs- und Handlungsrechte. Harness ist das englische Wort für das Geschirr eines Zugpferds. Claude Code ist das Programm, das zwischen dem LLM und deinem Computer sitzt. Das LLM kann nur Text erzeugen. Erst der Harness gibt ihm Werkzeuge.
-
-Daraus folgt, dass dasselbe LLM in zwei verschiedenen Harnesses zu verschiedenen Ergebnissen kommen kann. Wählt deine Hochschule ein solches Werkzeug aus, sind deshalb zwei Fragen zu stellen. Welches LLM arbeitet darin? Und was erlaubt der Harness ihm?
+Ein LLM erzeugt seine Ausgabe nach Wahrscheinlichkeiten, deshalb antwortet schon dasselbe LLM auf dieselbe Aufgabe nicht jedes Mal gleich, und verschiedene LLMs antworten verschieden. Der Harness verändert das Ergebnis zusätzlich, weil er dem LLM Werkzeuge, Anweisungen und Dateien gibt und bestimmte Aktionen zulässt oder sperrt. Wählt deine Hochschule ein solches Werkzeug aus, stellst du deshalb zwei Fragen. Welches LLM arbeitet darin, und was erlaubt ihm der Harness?
 
 Harnesses gibt es von mehreren Anbietern:
 
 - Claude Code: claude.ai/code
 - Codex: chatgpt.com/codex
+- GitHub Copilot von Microsoft, im Agent Mode von VS Code und als Copilot CLI: github.com/features/copilot
 - Antigravity: antigravity.google.com
 - Cursor: cursor.com
 - Devin Desktop (vormals Windsurf): devin.ai/desktop
