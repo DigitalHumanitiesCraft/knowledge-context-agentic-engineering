@@ -158,7 +158,7 @@ Das konkrete Risiko hängt von Aufgabe, Daten und Schutzmaßnahmen ab. Ein Diens
 
 An den Bedienelementen von Claude Code in der Desktop App siehst du, woraus ein AI Agent besteht.
 
-Ein **AI Harness** ist die Software um ein LLM, die die Agentenschleife ausführt, Kontext und Werkzeuge bereitstellt und Grenzen durchsetzt. Ein AI Agent ist ein System, in dem ein LLM die nächsten Schritte plant und Werkzeuge nutzt, um ein vorgegebenes Ziel mit einem gewissen Maß an Autonomie zu verfolgen. Ein Agent arbeitet in einer Schleife, der Agentenschleife. Das LLM schlägt einen Schritt vor. Der Harness führt ihn aus und legt dem LLM das Ergebnis vor. Dann schlägt das LLM den nächsten Schritt vor. Soll Claude einen Ordner zusammenfassen, holt es zuerst die Liste der Dateien, liest dann einzelne Dateien und antwortet erst danach.
+Den Ablauf aus dem Einstieg, in dem das LLM eine Aktion anfordert und Claude Code sie ausführt, nennt man **Agentenschleife**. In der Oberfläche siehst du jeden Durchlauf als Werkzeugaufruf im Verlauf. Soll Claude einen Ordner zusammenfassen, stehen dort nacheinander das Auflisten der Dateien, das Lesen einzelner Dateien und am Ende die Antwort.
 
 In der Oberfläche von Claude Code siehst du:
 
