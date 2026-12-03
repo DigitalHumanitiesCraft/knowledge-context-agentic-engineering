@@ -162,14 +162,15 @@ Den Ablauf aus dem Einstieg, in dem das LLM eine Aktion anfordert und Claude Cod
 
 In der Oberfläche von Claude Code siehst du:
 
-- Tool Use erscheint im Verlauf als Liste der Tool Calls, die das LLM anfordert und der Harness ausführt. Manche Werkzeuge wie die Websuche führt der Anbieter auf seinen Servern aus.
-- *Slash Commands* (`/context`) sind Befehle an Claude Code selbst, die mit einem Schrägstrich beginnen. `/context` zeigt zum Beispiel, wie voll das Context Window ist.
-- MCP, Connectors und Plugins binden externe Dienste an, etwa einen Kalender. MCP steht für Model Context Protocol, einen Standard für solche Anbindungen.
-- Die Modellwahl (Opus 5.5) bestimmt, welches LLM arbeitet.
-- Effort/Reasoning (low, medium) steuert, wie viel das LLM vor der Antwort verarbeitet. Mehr Effort verbraucht mehr Kontingent.
-- Permission Mode (hier: Auto) legt fest, was Claude ohne Rückfrage tun darf.
-- Usage & Context Window zeigt, wie viel deines Nutzungskontingents verbraucht ist und wie voll das Context Window ist, der begrenzte Arbeitsbereich des LLM.
-- Subscription zeigt dein Abo.
+- den Verlauf mit allen **Werkzeugaufrufen**. Manche Werkzeuge, etwa die Websuche, führt der Anbieter auf seinen eigenen Servern aus.
+- **Slash Commands**, also Befehle an Claude Code selbst, die mit einem Schrägstrich beginnen. `/context` zeigt zum Beispiel, wie voll das Context Window ist.
+- **MCP** und **Connectors**, über die Claude externe Dienste erreicht, etwa den Kalender, in dem die Dienste deiner Abteilung stehen. MCP steht für Model Context Protocol, einen Standard für solche Anbindungen.
+- **Plugins**, also fertige Pakete, die Claude Code um Befehle, Arbeitsabläufe oder Anbindungen erweitern.
+- die **Modellwahl**, etwa Opus 5.5, die bestimmt, welches LLM arbeitet.
+- den **Effort**, der festlegt, wie gründlich das LLM vor seiner Antwort durchdenkt, was zu tun ist. Mehr Effort verbraucht mehr von deinem Nutzungskontingent.
+- den **Permission Mode**, der festlegt, was Claude ohne Rückfrage tun darf.
+- die Anzeige von **Usage** und **Context Window**. Sie zeigt, wie viel deines Kontingents verbraucht ist und wie voll das Context Window ist, der begrenzte Arbeitsbereich des LLM.
+- dein Abo unter **Subscription**.
 
 Jede Handlung des Agents geht durch Claude Code. Deshalb kann Claude Code sie erlauben, nachfragen oder sperren. Dort setzen auch die Sperren eines abgesicherten Arbeitsordners an.
 
