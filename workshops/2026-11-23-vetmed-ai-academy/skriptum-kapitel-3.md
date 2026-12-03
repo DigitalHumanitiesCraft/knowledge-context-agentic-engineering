@@ -15,7 +15,7 @@ Nach diesem Kapitel kannst du erklären, wie ein Large Language Model (LLM) Text
 
 Hier lernst du, warum das Wort „verstehen“ im Titel der Folie in Anführungszeichen steht.
 
-Ein LLM kann eine Dienstanweisung flüssig zusammenfassen. Dabei kann es eine Ausnahmeregel verdrehen, etwa die für Feiertage. Die Zusammenfassung klingt trotzdem, als hätte es alles verstanden. Ob ein LLM in einem menschlichen Sinn versteht, was es schreibt, ist ungeklärt.
+Ob ein LLM in einem menschlichen Sinn versteht, was es schreibt, ist ungeklärt. Ein LLM kann eine Dienstanweisung flüssig zusammenfassen und dabei eine Ausnahmeregel verdrehen, etwa die für Feiertage. Die Zusammenfassung klingt trotzdem, als hätte es alles verstanden.
 
 Wörter wie „weiß“, „denkt“ oder „vergisst“ legen nahe, dass in einem LLM etwas vorgeht wie in einem Menschen. Begegnet dir ein solches Wort, frag dich, welcher Text dem LLM gerade vorliegt und welche Datei Claude Code liest oder schreibt.
 
@@ -25,13 +25,13 @@ Wörter wie „weiß“, „denkt“ oder „vergisst“ legen nahe, dass in ein
 
 Hier lernst du zwei Befehle, mit denen du das Context Window in einer langen Session im Blick behältst und wieder Platz schaffst.
 
-Das Context Window, der begrenzte Arbeitsbereich des LLM, enthält alles, was dem LLM gerade vorliegt. Bei der Arbeit mit einem Agent füllt es sich schnell, weil der Harness dem LLM bei jedem Schritt der Agentenschleife den ganzen bisherigen Verlauf wieder vorlegt. Liest Claude für eine Aufgabe zehn Dateien, liegen danach alle zehn darin. Gemessen wird der Platz in Tokens, also in Wörtern und Wortteilen.
+Das **Context Window** ist der begrenzte Arbeitsbereich des LLM. Es enthält alles, was dem LLM gerade vorliegt. Sein Platz wird in Tokens gemessen. Ein **Token** ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil.
 
-*Slash Commands* sind Befehle an Claude Code selbst. Sie beginnen mit einem Schrägstrich.
+Bei der Arbeit mit einem Agent füllt sich das Context Window schnell, weil der Harness dem LLM bei jedem Schritt der Agentenschleife den ganzen bisherigen Verlauf wieder vorlegt. Liest Claude für eine Aufgabe zehn Dateien, liegen danach alle zehn darin.
 
 In Claude Code zeigt `/context`, wie voll das Context Window ist und womit. So siehst du, ob eine lange Datei oder der Verlauf den meisten Raum einnimmt.
 
-`/compact` fasst den Verlauf zusammen. Projektanweisungen bleiben erhalten. Claude Code liest dafür die `CLAUDE.md` des Projektordners neu von der Platte und liest bis zu fünf der zuletzt gelesenen oder bearbeiteten Dateien wieder ein.[^k3-2] Danach ist im Context Window wieder Platz. Was nur im Gespräch stand, bleibt als Zusammenfassung erhalten. Hast du früher in der Session mit Claude vereinbart, dass Teilzeitkräfte keine Nachtdienste bekommen, und steht das nirgends in einer Datei, kann diese Abmachung nach `/compact` fehlen.
+`/compact` fasst den Verlauf zusammen und schafft so wieder Platz im Context Window. Projektanweisungen bleiben erhalten. Claude Code liest dafür die `CLAUDE.md` des Projektordners neu von der Platte und liest bis zu fünf der zuletzt gelesenen oder bearbeiteten Dateien wieder ein.[^k3-2] Was nur im Gespräch stand, bleibt dagegen nur als Zusammenfassung erhalten. Hast du früher in der Session mit Claude vereinbart, dass Teilzeitkräfte keine Nachtdienste bekommen, und steht das nirgends in einer Datei, kann diese Abmachung nach `/compact` fehlen.
 
 Was auf Dauer gelten soll, schreibst du deshalb in eine Datei im Projekt, denn eine Datei kann Claude jederzeit neu lesen. Berücksichtigt Claude eine frühere Abmachung nicht mehr, hältst du sie dort fest und beginnst eine neue Session.
 
@@ -48,7 +48,7 @@ So gehst du vor, wenn eine Session lang geworden ist:
 
 Hier lernst du, die Begriffe rund um LLMs auseinanderzuhalten und wo du LLMs vergleichen kannst.
 
-Ein Chatbot ist die Anwendung, über die du mit einem LLM sprichst. claude.ai ist ein Chatbot. Claude Opus 5.5 ist eines der LLMs darin. Jeder große Anbieter hat mehrere LLMs. Sie unterscheiden sich in Leistung, Geschwindigkeit und Preis, und ihre Namen ändern sich schnell. Die Folie nennt eine Auswahl, jeweils mit der Adresse des Chatbots:
+Ein Chatbot ist die Anwendung, über die du mit einem LLM sprichst. claude.ai ist ein Chatbot, Claude Opus 5.5 ist eines der LLMs darin. Jeder große Anbieter hat mehrere LLMs. Sie unterscheiden sich in Leistung, Geschwindigkeit und Preis, und ihre Namen ändern sich schnell. Zu den aktuellen LLMs gehören diese, jeweils mit der Adresse des Chatbots:
 
 - Claude Fable 5.2, Claude Opus 5.5, Claude Sonnet 5.5. https://claude.ai
 - Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Hydrogen. https://gemini.google.com
@@ -59,13 +59,13 @@ Ein Chatbot ist die Anwendung, über die du mit einem LLM sprichst. claude.ai is
 - GLM-5.3, GLM-5.3-Flash. https://chat.z.ai
 - Mistral Large 4 (nur über die API). https://docs.mistral.ai/models/mistral-large-4
 
-API steht für Application Programming Interface. Das ist eine Schnittstelle, über die ein Programm ein LLM ohne Chatoberfläche aufruft.
+API steht für Application Programming Interface. Das ist eine Schnittstelle, über die ein Programm ein LLM ohne Chatoberfläche aufruft. Mistral Large 4 erreichst du also nur aus einem Programm heraus und nicht über einen Chatbot.
 
-Die Reihe ChatGPT ≠ AI ≠ GPT ≠ Machine Learning ≠ LLM ≠ Open Source ≠ Open Weights ≠ … hält fest, dass diese Wörter Verschiedenes bezeichnen, auch wenn sie im Alltag oft gleich gebraucht werden. ChatGPT ist ein Produkt, der Chatbot von OpenAI. GPT ist eine Familie von LLMs desselben Anbieters. *Machine Learning* bezeichnet Verfahren, bei denen ein Programm aus Daten lernt. LLMs sind ein Teil von Machine Learning. Machine Learning wiederum ist ein Teilgebiet von AI. Steht in einer Dienstvereinbarung „ChatGPT“, klärst du deshalb, ob das Produkt gemeint ist oder AI allgemein.
+Die Reihe ChatGPT ≠ AI ≠ GPT ≠ Machine Learning ≠ LLM ≠ Open Source ≠ Open Weights ≠ … hält fest, dass diese Wörter Verschiedenes bezeichnen, auch wenn sie im Alltag oft gleich gebraucht werden. ChatGPT ist ein Produkt, der Chatbot von OpenAI. GPT ist eine Familie von LLMs desselben Anbieters. *Machine Learning* bezeichnet Verfahren, bei denen ein Programm aus Daten lernt. LLMs sind ein Teil von Machine Learning, und Machine Learning ist ein Teilgebiet von AI. Steht in einer Dienstvereinbarung „ChatGPT“, klärst du deshalb, ob das Produkt gemeint ist oder AI allgemein.
 
 *Open Weights* heißt, dass die Gewichte eines LLM veröffentlicht sind und jede sie herunterladen kann. Gewichte sind die Zahlenwerte, die beim Training entstanden sind. Wie das LLM trainiert wurde und mit welchen Daten, kann trotzdem verborgen bleiben. Das ist weniger als ein vollständig offenes Open-Source-Projekt.
 
-Artificial Analysis vergleicht LLMs nach “Intelligenz”, Geschwindigkeit und Kosten pro Aufgabe und führt für LLMs mit offenen Gewichten eine eigene Rangliste. Deren Spitzenreiter wie GLM-5.3 und Kimi K3 liegen hinter den führenden proprietären LLMs, kosten pro Aufgabe aber deutlich weniger (Stand Oktober 2026). „Intelligenz“ steht in Anführungszeichen, weil damit eine Punktzahl in Tests gemeint ist. Proprietär heißt, dass die Gewichte nicht veröffentlicht sind.
+Artificial Analysis vergleicht LLMs nach “Intelligenz”, Geschwindigkeit und Kosten pro Aufgabe und führt für LLMs mit offenen Gewichten eine eigene Rangliste. Deren Spitzenreiter wie GLM-5.3 und Kimi K3.1 Pro liegen hinter den führenden proprietären LLMs, kosten pro Aufgabe aber deutlich weniger (Stand Oktober 2026). Proprietär heißt, dass die Gewichte nicht veröffentlicht sind. „Intelligenz“ steht in Anführungszeichen, weil damit eine Punktzahl in Tests gemeint ist.
 
 ### Wie ein LLM Text erzeugt
 
@@ -73,7 +73,7 @@ Artificial Analysis vergleicht LLMs nach “Intelligenz”, Geschwindigkeit und 
 
 Hier lernst du, was ein LLM tut, wenn es dir antwortet. Das hilft dir bei jeder Entscheidung, ob du einer Antwort trauen kannst.
 
-LLMs betreiben *Next Token Prediction*. Ein LLM hat eine einzige Grundfähigkeit. Es bekommt einen Text und sagt vorher, wie er weitergeht. Dabei rechnet es mit Tokens. Ein **Token** ist die Einheit, in die ein LLM Text zerlegt, meist ein Wort oder ein Wortteil. Das Wort „Dienstplan“ kann zum Beispiel aus zwei Tokens bestehen, „Dienst“ und „plan“.
+LLMs betreiben *Next Token Prediction*. Ein LLM hat eine einzige Grundfähigkeit. Es bekommt einen Text und sagt vorher, wie er weitergeht. Dabei rechnet es mit Tokens, also mit Wörtern und Wortteilen. Das Wort „Dienstplan“ kann zum Beispiel aus zwei Tokens bestehen, „Dienst“ und „plan“.
 
 Next Token Prediction heißt also, das nächste Token vorherzusagen. Schreibst du „Der Dienstplan für nächste“, dann ist „Woche“ ein sehr wahrscheinliches nächstes Token. „Banane“ ist sehr unwahrscheinlich. Das LLM wählt unter den wahrscheinlichen Fortsetzungen aus.
 
@@ -95,7 +95,7 @@ Ein LLM kann deshalb aus deiner Excel-Liste eine brauchbare Übersicht für den 
 
 Hier lernst du, wie du für LLMs bezahlst und warum ein Agent viel mehr verbraucht als eine einzelne Frage im Chat.
 
-*Subscriptions* bieten Zugang zu Anwendungen und ein Nutzungskontingent. Höhere Tarife unterscheiden sich durch Nutzungslimits, verfügbare LLMs und Zusatzfunktionen. Subscription ist das englische Wort für Abo. Das Nutzungskontingent ist die Menge an Nutzung, die im Preis enthalten ist. Die Folie nennt die Tarife dreier Anbieter:
+*Subscriptions* bieten Zugang zu Anwendungen und ein Nutzungskontingent. Höhere Tarife unterscheiden sich durch Nutzungslimits, verfügbare LLMs und Zusatzfunktionen. Subscription ist das englische Wort für Abo. Das Nutzungskontingent ist die Menge an Nutzung, die im Preis enthalten ist. Drei Anbieter haben diese Tarife:
 
 - OpenAI / Codex: Plus 20 USD, Pro 100, 200 oder 500 USD monatlich.
 - Anthropic / Claude Code: Pro 20 USD, Max 100 USD, Ultra 200 USD monatlich.
@@ -103,7 +103,7 @@ Hier lernst du, wie du für LLMs bezahlst und warum ein Agent viel mehr verbrauc
 
 Stand 10. November 2026. USD-Preise bei monatlicher Zahlung; regionale Endpreise und Steuern können abweichen. Codex und Antigravity sind die Angebote von OpenAI und Google, die Claude Code entsprechen. Vor einer Entscheidung siehst du auf den Seiten der Anbieter nach.
 
-API-Nutzung wird nach Verbrauch abgerechnet. Enthaltenes API-Guthaben hängt vom Abo ab. Rufst du ein LLM über die API auf, bezahlst du also jedes einzelne Token. Die Folie rechnet das am Beispiel GPT-6.1 Sol bei Standardverarbeitung vor:
+API-Nutzung wird nach Verbrauch abgerechnet. Enthaltenes API-Guthaben hängt vom Abo ab. Rufst du ein LLM über die API auf, bezahlst du also jedes einzelne Token. Für GPT-6.1 Sol bei Standardverarbeitung gelten diese Preise:
 
 - Input: 2 USD pro Million Tokens für übergebene Inhalte.
 - Output: 10 USD pro Million Tokens für erzeugte Ausgaben.
@@ -112,9 +112,9 @@ API-Nutzung wird nach Verbrauch abgerechnet. Enthaltenes API-Guthaben hängt vom
 
 Agents benötigen viele LLM-Aufrufe. Lange Kontexte, Subagents und erneute Versuche erhöhen den Verbrauch. Wiederverwendete Eingaben können durch Caching günstiger werden. Ein Abo bedeutet keine unbegrenzte Nutzung.
 
-Ein Agent ruft das LLM bei jedem Schritt seiner Agentenschleife auf. Soll Claude aus deinem Dienstplan eine Übersicht bauen, liest es die Datei, schreibt eine Seite, startet sie, sieht nach und bessert nach, und jeder dieser Schritte ist ein eigener Aufruf. Weil der Harness dabei jedes Mal den bisherigen Verlauf wieder vorlegt, kostet ein langer Kontext bei jedem Schritt erneut.
+Bei einem Agent wird das LLM in jedem Schritt der Agentenschleife neu aufgerufen. Soll Claude aus deinem Dienstplan eine Übersicht bauen, liest es die Datei, schreibt eine Seite, startet sie, sieht nach und bessert nach, und jeder dieser Schritte ist ein eigener Aufruf. Weil der Harness dabei jedes Mal den bisherigen Verlauf wieder vorlegt, kostet ein langer Kontext bei jedem Schritt erneut.
 
-Subagents, also weitere Agents für Teilaufgaben, verbrauchen jeweils eigene Tokens. Beim *Caching* speichert der Anbieter bereits verarbeitete Teile zwischen und berechnet sie beim nächsten Aufruf günstiger. Den Verbrauch zeigt dir Claude Code in der Anzeige von *Usage*.
+Subagents sind weitere Agents, denen Claude eine Teilaufgabe überträgt, und jeder von ihnen verbraucht eigene Tokens. Beim *Caching* speichert der Anbieter bereits verarbeitete Teile zwischen und berechnet sie beim nächsten Aufruf günstiger. Den Verbrauch zeigt dir Claude Code in der Anzeige von *Usage*.
 
 ### Woher ein LLM sein Wissen hat
 
@@ -126,17 +126,17 @@ Large Language Models sind verlustbehaftete, probabilistische Kompressionen (‚
 
 Der übliche Aufbau einer Dienstvereinbarung ist in einem LLM deshalb gut abgebildet, weil viele solche Texte in den Trainingsdaten standen. Die Paragraphennummer einer Regel an deiner Hochschule kann es aber falsch rekonstruieren. Solche Angaben gibst du ihm als Dokument mit oder lässt sie nachschlagen.
 
-Das Pre-Training läuft in großen Rechenzentren. Danach kann das LLM Text fortsetzen, aber noch nicht als Assistent antworten. Ein LLM nur mit Pre-Training setzt eine Frage womöglich mit weiteren Fragen fort, wie sie in einer Liste stehen könnten. Das Antworten lernt es erst im Post-Training.
+Nach dem Pre-Training kann das LLM Text fortsetzen, aber noch nicht als Assistent antworten. Das Pre-Training läuft in großen Rechenzentren. Ein LLM nur mit Pre-Training setzt eine Frage womöglich mit weiteren Fragen fort, wie sie in einer Liste stehen könnten. Das Antworten lernt es erst im Post-Training.
 
-Im Post-Training lernt das LLM aus Beispielen und Feedback. Ein Verfahren dafür heißt *Reinforcement Learning from Human Feedback* (RLHF). Menschen bewerten dabei Antworten des LLM, und das LLM lernt, Antworten zu geben, die gut bewertet werden. So lernt es, Anweisungen zu folgen. Anbieter formen dabei auch, wie das LLM auftritt, seinen „Charakter“. Mit *Constitutional AI* richtet Anthropic das LLM an schriftlichen Grundsätzen aus. Zuletzt nennt die Folie Training für *Reasoning* und Tool Use. Darauf beruht, dass ein LLM in Claude Code einen Plan aus Schritten erzeugen und Werkzeuge anfordern kann.
+Im Post-Training lernt das LLM aus Beispielen und Feedback. Ein Verfahren dafür heißt *Reinforcement Learning from Human Feedback* (RLHF). Menschen bewerten dabei Antworten des LLM, und das LLM lernt, Antworten zu geben, die gut bewertet werden. So lernt es, Anweisungen zu folgen. Anbieter formen dabei auch, wie das LLM auftritt, seinen „Charakter“. Mit *Constitutional AI* richtet Anthropic das LLM an schriftlichen Grundsätzen aus. Zum Post-Training gehört außerdem Training für *Reasoning* und Tool Use. Darauf beruht, dass ein LLM in Claude Code einen Plan aus Schritten erzeugen und Werkzeuge anfordern kann.
 
 ### Das Context Window managen
 
 [Zur Folie „Das Context Window managen“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_652)
 
-Hier lernst du, warum ein volles Context Window schaden kann, selbst wenn noch Platz ist.
+Hier lernst du, wie das LLM mit dem Inhalt des Context Window arbeitet und warum ein volles Context Window schaden kann, selbst wenn noch Platz ist.
 
-Das **Context Window** ist der begrenzte Arbeitsbereich des LLMs. Es enthält die Eingabe und die bisher erzeugten Tokens. Über Self-Attention nutzt das LLM diese Tokens, um das nächste Token vorherzusagen.
+Das Context Window ist der begrenzte Arbeitsbereich des LLMs. Es enthält die Eingabe und die bisher erzeugten Tokens. Über Self-Attention nutzt das LLM diese Tokens, um das nächste Token vorherzusagen.
 
 Begrenzt heißt, dass das Context Window eine feste Obergrenze hat. Die Eingabe ist alles, was das LLM bekommt, also `CLAUDE.md`, deine Prompts, gelesene Dateien und der bisherige Verlauf. Die bisher erzeugten Tokens sind der Teil der Antwort, den das LLM schon geschrieben hat. Weil das LLM autoregressiv arbeitet, liegt jedes neue Token sofort mit im Context Window.
 
@@ -154,7 +154,7 @@ Für deine Arbeit lässt sich daraus ableiten, dass weniger Kontext oft besser i
 
 Hier lernst du, mit welchen Eigenschaften eines LLM du bei der Arbeit rechnen musst und warum seine Stärken und Schwächen schwer vorherzusagen sind.
 
-Der Titel nennt LLMs und AI Agents „Jagged Alien ‘Intelligences’“. Jagged ist englisch für gezackt. Alien heißt fremd. Das Wort „Intelligences“ steht in Anführungszeichen, weil offen ist, wie weit es auf LLMs passt.
+LLMs und AI Agents heißen im Titel „Jagged Alien ‘Intelligences’“. Jagged ist englisch für gezackt. Alien heißt fremd. Das Wort „Intelligences“ steht in Anführungszeichen, weil offen ist, wie weit es auf LLMs passt.
 
 #### Gezackte Fähigkeiten
 
@@ -182,26 +182,26 @@ Diese Eigenschaften betreffen das LLM im Gebrauch, also im Zusammenspiel mit dir
 
 **Tool Use** heißt, dass das LLM Werkzeuge wie eine Websuche oder das Programmieren anfordert. Der Harness führt sie aus und legt dem LLM das Ergebnis vor. Fragst du, welche Feiertage in den nächsten Monat fallen, antwortet ein LLM ohne Werkzeuge aus seinem Trainingswissen. Mit einer Websuche kann Claude nachsehen, mit Programmieren deine Excel-Liste einlesen und auswerten. Was das Werkzeug zurückgibt, prüfst du trotzdem, denn auch eine Webseite kann falsch sein.
 
-Für das Context Window steht hier das Bild der „Aufmerksamkeitsspanne“. Ein LLM ermüdet nicht wie ein Mensch. Das Bild meint Context Rot, also dass ein LLM Inhalte in langen Kontexten schlechter nutzen kann.
+Das Bild der „Aufmerksamkeitsspanne“ steht hier für das Context Window. Ein LLM ermüdet nicht wie ein Mensch. Das Bild meint Context Rot, also dass ein LLM Inhalte in langen Kontexten schlechter nutzen kann.
 
 Der *Knowledge Cut-Off* ist der Zeitpunkt, an dem die Trainingsdaten enden. Was danach geschehen ist, steht nicht in ihnen. Hat deine Hochschule im letzten Monat eine Regel geändert, fehlt die Änderung im Trainingswissen des LLM. Aktuelles kommt nur über Websuche oder Dateien in den Kontext.
 
 Kein kontinuierliches Lernen heißt, dass sich das LLM im Gebrauch nicht dauerhaft verändert. Was ihm vorliegt, steht in seinen Gewichten oder im Kontext, den der Harness ihm vorlegt. Eine Korrektur von heute liegt einer neuen Session deshalb nur vor, wenn sie in einer Datei steht, die Claude Code beim Start lädt oder bei Bedarf liest, etwa in der `CLAUDE.md` oder in einem Wissensdokument.
 
-Reasoning heißt Schlussfolgern. Bei einem LLM läuft “Reasoning” als “Thinking” Tokens ab. Das sind Tokens, die das LLM vor der eigentlichen Antwort zusätzlich erzeugt, eine Art Notizzettel mit Zwischenschritten. Die Anführungszeichen zeigen, dass offen ist, ob es sich um Denken im menschlichen Sinn handelt. Wie viele solche Tokens das LLM erzeugt, steuert der *Effort*, den du in Claude Code einstellst. Sollen die Wochenenddienste gerecht verteilt werden, erzeugt das LLM mit höherem Effort erst Zwischenschritte und dann die Antwort. Mehr Effort verbraucht mehr Tokens und Zeit und garantiert kein richtiges Ergebnis.
+Reasoning heißt Schlussfolgern. Bei einem LLM läuft “Reasoning” als “Thinking” Tokens ab. Das sind Tokens, die das LLM vor der eigentlichen Antwort zusätzlich erzeugt, eine Art Notizzettel mit Zwischenschritten. Die Anführungszeichen zeigen, dass offen ist, ob es sich um Denken im menschlichen Sinn handelt. Der *Effort*, den du in Claude Code einstellst, legt fest, wie gründlich das LLM vor seiner Antwort durchdenkt, was zu tun ist. Technisch steuert er, wie viele solche Tokens das LLM vor der Antwort erzeugt. Sollen die Wochenenddienste gerecht verteilt werden, erzeugt das LLM mit höherem Effort erst Zwischenschritte und dann die Antwort. Mehr Effort verbraucht mehr Tokens und Zeit und garantiert kein richtiges Ergebnis.
 
 ### Hands-on 2: Webrecherche zu deinem Use Case
 
 [Zur Folie „Hands-on 2: Webrecherche zu deinem Use Case“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h15d8f34a66fc9694_1_114)
 
-Hier lernst du, Claude im Web recherchieren zu lassen, was zu deinem Use Case noch fehlt. Dafür brauchst du einen Use Case, den du mit Claude schon geklärt hast. Claude verteilt die Arbeit auf zwei Subagents und legt die Quellen als Dateien im Ordner `sources/` ab. Der Prompt hält Claude mehrmals an, damit du die Fragen und den Rechercheplan mitbestimmst, bevor die Recherche beginnt. Ein Follow-up-Prompt antwortet auf ein Ergebnis, das Claude schon geliefert hat.
+Hier lernst du, Claude im Web recherchieren zu lassen, was zu deinem Use Case noch fehlt. Dafür brauchst du einen Use Case, den du mit Claude schon geklärt hast. Claude verteilt die Arbeit auf zwei Subagents und legt die Quellen als Dateien im Ordner `sources/` ab. Mit dem Prompt hältst du Claude mehrmals an, damit du die Fragen und den Rechercheplan mitbestimmst, bevor die Recherche beginnt. Danach steuerst du mit zwei Follow-up-Prompts, also Prompts, die auf ein schon geliefertes Ergebnis antworten.
 
 1. Arbeite in der Session weiter, in der du deinen Use Case geklärt hast. Hast du inzwischen eine neue begonnen, liest Claude deinen Use Case aus der `CLAUDE.md`.
 2. Kopier den Prompt und schick ihn ab.
 3. Wähl zwei oder drei der vorgeschlagenen Fragen aus.
 4. Prüf den Rechercheplan, den Claude daraufhin vorlegt. Passen die vorgeschlagenen Qualitätskriterien nicht zu deinem Fachgebiet, korrigier sie. Die Prüfung des Datums an der Quelle kostet Zeit und verringert das Risiko, dass falsche Datumsangaben aus den Berichten der Subagents übernommen werden. Besteh darauf, auch wenn der Plan sie weglässt. Schick dann den ersten Follow-up-Prompt.
 5. Beantworte die Rückfragen von Claude und gib die Recherche mit dem zweiten Follow-up-Prompt frei.
-6. Prüf an den *Tool Calls*, ob die Recherche begonnen hat, und lass sie weiterlaufen.
+6. Prüf an den Werkzeugaufrufen im Verlauf, ob die Recherche begonnen hat, und lass sie weiterlaufen.
 
 Prompt:
 
@@ -228,7 +228,7 @@ Können wir noch etwas optimieren? Liste und begründe! Definiere unser Ziel in 
 Übernimm die Verbesserungen und leg los!
 ```
 
-Während die Subagents arbeiten, siehst du im Verlauf, welches LLM im Einsatz ist. Mit `/context` siehst du, wie sich das Context Window füllt. Die Suchanfragen der Websuche gehen ins Web hinaus. Eine Absicherung, die Claude Code auf einen Ordner begrenzt, gilt für sie nicht.
+Während die Subagents arbeiten, siehst du im Verlauf, welches LLM im Einsatz ist. Mit `/context` siehst du, wie sich das Context Window füllt. Die Suchanfragen der Websuche gehen ins Web hinaus, und eine Absicherung, die Claude Code auf einen Ordner begrenzt, gilt für sie nicht.
 
 Danach prüfst du:
 

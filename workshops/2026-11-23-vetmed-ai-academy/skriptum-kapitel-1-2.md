@@ -82,7 +82,7 @@ So startest du eine Cloud-Session:
 Dabei gelten zwei Einschränkungen:
 
 - Für ein Projekt, an dem du weiterarbeitest, braucht eine Cloud-Session ein Repository bei GitHub.[^k1-5] Hast du noch keines, arbeitest du lokal.
-- Ins Repository kommen nur Beispieldaten, denn es liegt bei GitHub, und was Claude daraus liest, geht an Anthropic.
+- Ins Repository kommen nur erfundene oder sicher veröffentlichte Daten, denn es liegt bei GitHub, und was Claude daraus liest, geht an Anthropic.
 
 #### Lokal arbeiten und den Zugriff begrenzen
 
@@ -204,7 +204,7 @@ Hier lernst du, einen Arbeitsordner einzurichten, in dem Claude Code frei arbeit
 
 Der Startordner ist für Windows gebaut. Er braucht Windows PowerShell 5.1. Das ist ein Programm, das im Terminal deine Befehle ausführt. Außerdem brauchst du VS Code mit der Claude Code Extension und ein Claude-Konto mit Abo. Wie du sie einrichtest, beschreibt das Dokument zur Vorbereitung. Claude Code muss aktuell sein, weil ältere Versionen einen Teil der Schutzeinstellungen noch nicht unterstützen.
 
-Einen Teil der Grenzen setzt ein Hook durch. Ein **Hook** ist ein kleines Programm, das der Harness vor bestimmten Aktionen ausführt. Er kann die Aktion blockieren. Unter macOS greift der Hook des Startordners nicht. Ein geprüfter Hook für macOS liegt nicht vor.
+Einen Teil der Grenzen setzt ein Hook durch. Ein **Hook** ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Unter macOS greift der Hook des Startordners nicht. Ein geprüfter Hook für macOS liegt nicht vor.
 
 1. Lad `kursprojekt.zip` herunter (Startordner für Windows: https://drive.google.com/file/d/1WQIQYHBnzb8-ZrYGi8agcDX8ZxHqBPU1/view).
 2. Entpack das ZIP an einem Ort, den du wiederfindest, etwa in deinem Benutzerordner. Im Ordner `kursprojekt` liegen die Datei `CLAUDE.md` und der Unterordner `.claude`.
@@ -229,7 +229,7 @@ Danach prüfst du:
 
 [Zur Folie „CLAUDE.md“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_586)
 
-Danach kannst du an zwei Dateien des Startordners unterscheiden, welche Grenze technisch durchgesetzt wird und welche nur meistens eingehalten wird.
+Hier lernst du, an zwei Dateien des Startordners zu unterscheiden, welche Grenze technisch durchgesetzt wird und welche nur meistens eingehalten wird.
 
 `CLAUDE.md` ist ein Text, den Claude Code zu Beginn jeder Session liest. `.claude/settings.json` enthält Einstellungen, die der Harness vor jeder Aktion anwendet. Die `CLAUDE.md` des Startordners beginnt so:
 
@@ -259,7 +259,7 @@ einen Umweg zu suchen. Bist du unsicher, ob eine
 Aktion riskant ist, frag lieber nach.
 ```
 
-Die Datei bestimmt die Rolle von Claude, den Ort des Projektwissens, den Umgang mit Daten und die Grenzen des Ordners. Das Projektwissen liegt in vier Wissensdokumenten. `project.md` beschreibt Fall und Ziel. `data.md` beschreibt die Daten. `specification.md` hält Anforderungen und Prüffälle fest. `journal.md` hält den Stand der Arbeit fest.
+Die Datei bestimmt die Rolle von Claude, den Ort des Projektwissens, den Umgang mit Daten und die Grenzen des Ordners. Das Projektwissen liegt in vier Wissensdokumenten, also Textdateien, in denen festgehalten ist, was Claude über das Projekt wissen muss. `project.md` beschreibt Fall und Ziel. `data.md` beschreibt die Daten. `specification.md` hält Anforderungen und Prüffälle fest. `journal.md` hält den Stand der Arbeit fest.
 
 Die Einstellungen sehen so aus:
 
@@ -291,12 +291,12 @@ Die Einstellungen sehen so aus:
 - Die beiden `block…`-Einträge hindern die Dateiwerkzeuge von Claude Code daran, außerhalb des Arbeitsordners zu lesen oder zu schreiben. Sie gelten in jedem Permission Mode. Die Schreibsperre erfasst nur die Dateiwerkzeuge. Terminalbefehle prüft deshalb der Hook.
 - `deny` sperrt alle Konnektor-Werkzeuge (`mcp__*`) und jede Änderung im Ordner `.claude` des Arbeitsordners. Das erschwert es Claude, die eigene Absicherung umzuschreiben.
 - `enableAllProjectMcpServers` auf `false` verhindert, dass Konnektoren sich automatisch einschalten.
-- Unter `hooks` läuft vor jedem Tool Call das Skript `guard.ps1`. Es weist Dateipfade und Terminalbefehle ab, die aus dem Ordner hinausführen.
+- Unter `hooks` läuft vor jedem Werkzeugaufruf das Skript `guard.ps1`. Es weist Dateipfade und Terminalbefehle ab, die aus dem Ordner hinausführen.
 - Scheitert der Hook selbst, wird die Aktion blockiert (`onFailure`). `timeout` begrenzt seine Laufzeit auf 30 Sekunden.
 
 Eine Regel in der `CLAUDE.md` wirkt als Kontext. Das LLM richtet seine Ausgabe meistens nach ihr, aber nicht immer, weil es diese Ausgabe nach Wahrscheinlichkeiten erzeugt. Außerdem kann ein Text, den Claude liest, Anweisungen enthalten, die der Regel widersprechen. Was immer gelten muss, setzen deshalb Einstellungen und Hook vor jeder Aktion technisch durch, gleichgültig, was das LLM anfordert.
 
-Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung begrenzt also Versehen in einem Übungsordner, und im Ordner liegen deshalb nur Beispieldaten oder erfundene Daten.
+Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung begrenzt also Versehen in einem Übungsordner. Während der Entwicklung liegen im Ordner deshalb nur erfundene Daten oder Daten, die sicher schon veröffentlicht sind und deren Lizenz die Nutzung erlaubt, etwa die Kennzahlen der Wissensbilanz auf der Website deiner Hochschule.
 
 ### Permission Modes
 
@@ -318,7 +318,7 @@ Welcher Modus eingestellt ist, zeigt die Auswahl unter dem Eingabefeld, und dort
 
 Deny-Regeln und geeignete Hooks können bestimmte Aktionen unabhängig vom gewählten Modus blockieren. Eine Deny-Regel ist ein Eintrag unter `deny` in der `settings.json`, der eine Aktion grundsätzlich verbietet. Je seltener du gefragt wirst, desto wichtiger werden diese Grenzen, wie im Startordner `kursprojekt`.
 
-Shell-Befehle sind die Befehle, die der Agent im Terminal ausführt. Eine **Sandbox** begrenzt zusätzlich die Datei- und Netzwerkzugriffe von Shell-Befehlen. Sie ist ein abgegrenzter Bereich, aus dem solche Befehle nicht hinausreichen. Die eingebaute Sandbox von Claude Code läuft unter macOS, Linux und WSL2, einer Linux-Umgebung innerhalb von Windows. Unter Windows ohne WSL2 laufen Befehle ohne Sandbox. Dort übernehmen deshalb im Arbeitsordner Einstellungen und Hook diese Aufgabe, so weit sie reichen.
+Die Befehle, die der Agent im Terminal ausführt, laufen unter Windows ohne die eingebaute Sandbox von Claude Code, einen abgegrenzten Bereich, aus dem Befehle nicht hinausreichen, und im Arbeitsordner begrenzen deshalb Einstellungen und Hook ihren Zugriff, so weit sie reichen.
 
 Der Permission Mode bestimmt also die Autonomie, wie selbstständig Claude handelt. Den Zugriff bestimmen Arbeitsordner, Einstellungen und Hook.
 
@@ -330,7 +330,7 @@ Nach diesem Kapitel hast du deinen eigenen Use Case in den Arbeitsordner gebrach
 
 [Zur Folie „So arbeiten wir diese Woche“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_500)
 
-Die Hands-ons bauen Schritt für Schritt deinen eigenen Use Case auf, mit Promptotyping. Promptotyping ist eine Arbeitspraxis, in der du zuerst aufschreibst, was du über deine Aufgabe und deine Daten weißt, ein Agent daraus etwas baut und du es prüfst. Du beschreibst etwa deine Excel-Liste mit dem Dienstplan, wer sie liest und welche Übersicht im Browser entstehen soll.
+In den Hands-ons baust du Schritt für Schritt deinen eigenen Use Case auf, mit Promptotyping, einer Arbeitspraxis, in der du zuerst aufschreibst, was du über Aufgabe und Daten weißt, etwa über deine Excel-Liste mit dem Dienstplan, bevor ein Agent daraus etwas baut und du es prüfst.
 
 Für alle Hands-ons gilt:
 
@@ -338,13 +338,7 @@ Für alle Hands-ons gilt:
 - Arbeite mit Beispieldaten oder erfundenen Daten, nicht mit echten oder sensiblen.
 - Lies mit, was Claude tut, bevor du etwas bestätigst.
 
-Nur im Ordner `kursprojekt` gelten die Sperren des Startordners. Außerhalb davon reicht Claude weiter.
-
-Beispieldaten brauchst du, weil die Sperren Grenzen haben.
-
-Lies mit, was Claude tut, denn einen unpassenden Schritt kannst du vor der Bestätigung noch abbrechen.
-
-Frag nach, sobald dir etwas unklar ist. Das gilt auch gegenüber Claude selbst.
+Die Sperren des Startordners gelten nur im Ordner `kursprojekt`, außerhalb davon reicht Claude weiter. Weil auch diese Sperren Grenzen haben, nimmst du während der Entwicklung erfundene oder sicher schon veröffentlichte Daten, deren Lizenz die Nutzung erlaubt. Echte, unveröffentlichte Daten kommen erst beim Testen des fertigen Werkzeugs dazu, und dann in einem eigenen Ordner, in dem Claude Code nicht arbeitet. Wer mitliest, kann einen unpassenden Schritt vor der Bestätigung noch abbrechen. Frag nach, sobald dir etwas unklar ist, auch bei Claude selbst.
 
 ### Hands-on 1: Claude erklärt dir deinen Use Case
 

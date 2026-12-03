@@ -15,37 +15,29 @@ Nach diesem Kapitel hältst du die Stände deines Projekts mit Git fest, und ein
 
 Hier lernst du, was eine Version ist und warum sie zählt, sobald ein AI Agent deine Dateien ändert. Eine Datei ist ein benannter Inhalt auf deinem Rechner, etwa Text (.txt), Bild (.jpg), Musik (.mp3), TEI XML (.xml) oder JavaScript (.js).
 
-Eine Version ist der Inhalt einer Datei zu einem bestimmten Zeitpunkt. Jede Änderung erzeugt eine neue Version. Schon ein einziges geändertes Zeichen genügt dafür. Die beiden folgenden Versionen derselben XML-Datei unterscheiden sich in einer Zeile.
+Eine Version ist der Inhalt einer Datei zu einem bestimmten Zeitpunkt. Jede Änderung erzeugt eine neue Version. Schon ein einziges geändertes Zeichen genügt dafür. Die beiden folgenden Versionen derselben CSV-Datei mit dem Dienstplan unterscheiden sich in einer Zeile.
 
 Version 1:
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<memo>
-  <body>
-     <p>Yoda says,
-       “For your support thank I must!”
-     </p>
-  </body>
-</memo>
+```
+Datum;Name;Dienst
+2026-11-10;Birke;Frühdienst
+2026-11-10;Linde;Spätdienst
+2026-11-11;Birke;Frühdienst
 ```
 
 Version 2:
 
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<memo>
-  <body>
-     <p>Yoda says,
-       <q>For your support thank I must!</q>
-     </p>
-  </body>
-</memo>
+```
+Datum;Name;Dienst
+2026-11-10;Birke;Frühdienst
+2026-11-10;Linde;Urlaub
+2026-11-11;Birke;Frühdienst
 ```
 
-Das Element `memo` umschließt den Text, `body` seinen Hauptteil und `p` einen Absatz. In Version 1 steht das Zitat in typografischen Anführungszeichen. In Version 2 ist es mit dem Element `q` ausgezeichnet. So kann ein Programm es als Zitat erkennen. Diesen Unterschied zwischen zwei Versionen zeigt dir Git Zeile für Zeile an.
+Jede Zeile ist ein Eintrag mit Datum, Name und Dienst, die erste Zeile nennt die Spalten. In Version 1 hat Frau Linde am 10. November Spätdienst. In Version 2 steht dort Urlaub, alle anderen Zeilen sind gleich. Diesen Unterschied zwischen zwei Versionen zeigt dir Git Zeile für Zeile an.
 
-Ändert Claude die Seite, die deinen Dienstplan im Browser zeigt, entsteht eine neue Version der Datei. Passt die Änderung nicht, brauchst du die alte Version. In deinem Ordner liegt aber nur der jeweils letzte Stand jeder Datei. Frühere Stände hält erst Git fest, sobald du sie dort sicherst.
+Ändert Claude die Seite, die deinen Dienstplan im Browser zeigt, entsteht ebenso eine neue Version der Datei. Passt die Änderung nicht, brauchst du die alte Version. In deinem Ordner liegt aber nur der jeweils letzte Stand jeder Datei. Frühere Stände hält erst Git fest, sobald du sie dort sicherst.
 
 ### Git und GitHub
 
@@ -53,30 +45,28 @@ Das Element `memo` umschließt den Text, `body` seinen Hauptteil und `p` einen A
 
 Hier lernst du, wie Git die Versionen deines ganzen Projekts festhält und wozu GitHub dient.
 
-Git hält jeden Stand deines Ordners auf deinem Rechner fest. Gemeint ist jeder Stand, den du mit einem Commit festhältst. Was du nicht festhältst, kann Git auch nicht zurückholen. Git ist eine Versionsverwaltung. Das ist ein System, das Änderungen an Dateien über die Zeit aufzeichnet.
+Git hält jeden Stand deines Ordners auf deinem Rechner fest. Gemeint ist jeder Stand, den du ausdrücklich festhältst, und dieses Festhalten heißt Commit. Was du nicht festhältst, kann Git auch nicht zurückholen. Git ist eine Versionsverwaltung. Das ist ein System, das Änderungen an Dateien über die Zeit aufzeichnet.
 
-Ein **Repository** ist ein Ordner, dessen Versionsgeschichte Git führt. Dein Ordner `kursprojekt` mit der Dienstplan-Übersicht, den Wissensdokumenten und den Beispieldaten wird zu einem Repository, sobald du Git dafür einrichtest. Verbindest du es mit GitHub und lädst es hoch, gibt es das Repository zweimal, auf deinem Rechner und als Kopie auf einem Remote-Server. Ein Remote-Server ist ein Rechner im Netz, etwa bei GitHub.
+Ein **Repository** ist ein Projektordner, dessen Fassungen das Programm Git festhält. Dein Ordner `kursprojekt` mit der Dienstplan-Übersicht, den Wissensdokumenten und den Beispieldaten wird zu einem Repository, sobald du Git dafür einrichtest. Verbindest du es mit GitHub und lädst es hoch, gibt es das Repository zweimal, auf deinem Rechner und als Kopie auf einem Remote-Server. Ein Remote-Server ist ein Rechner im Netz, etwa bei GitHub.
 
 Ein **Commit** ist ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu jedem Stand zurück. Ein Commit hält dabei den Stand deines ganzen Repositorys fest. Hat Claude die Übersicht um einen Filter nach Wochentagen ergänzt und du hast ihn geprüft, hältst du diesen Stand mit der Nachricht „Filter nach Wochentagen ergänzt“ fest. Zwischen zwei Commits siehst du, was sich geändert hat.
 
 Für Promptotyping heißt das, dass ein Commit die lauffähige Übersicht zusammen mit den Beispieldaten, den Wissensdokumenten und den Tests sichert, aus denen sie entstanden ist. Macht eine spätere Änderung des Agents etwas schlechter, vergleichst du mit dem letzten guten Commit und nimmst die Änderung zurück.
 
-**Push** lädt deine Commits auf GitHub oder GitLab, **Pull** holt neue Stände. GitHub und GitLab sind Plattformen, die Repositories im Netz bereitstellen. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull.
+**Push** lädt deine Commits auf GitHub oder GitLab, **Pull** holt neue Stände. GitHub und GitLab sind Plattformen, die Repositories im Netz bereitstellen. Arbeitest du im Büro und zu Hause an der Übersicht, lädst du im Büro mit Push hoch und holst die Stände zu Hause mit Pull. Auch eine Cloud-Session von Claude Code arbeitet mit einem solchen Repository auf GitHub.
 
 ```
 Dein Rechner  -- Push -->   GitHub            -- Pull -->   Anderer Rechner
 (Commits)     <-- Pull --   (Remote-Server)   <-- Push --
 ```
 
-Eine Cloud-Session von Claude Code arbeitet mit einem solchen Repository auf GitHub.
-
-Lade nur hoch, was keine Daten der Universität enthält. Was du auf GitHub hochlädst, liegt auf den Servern eines externen Anbieters. Ein Repository zu deiner Arbeit legst du deshalb immer privat an. Echte Daten, etwa der wirkliche Dienstplan mit den Namen deiner Kolleginnen und Kollegen, bleiben auf deinem Rechner, auch bei einem privaten Repository und bei einer Cloud-Session.
+Lade nur hoch, was keine Daten der Hochschule enthält. Was du auf GitHub hochlädst, liegt auf den Servern eines externen Anbieters. Ein Repository zu deiner Arbeit legst du deshalb immer privat an. Hinein kommen nur erfundene Daten oder bereits veröffentlichte, deren Lizenz die Nutzung erlaubt. Echte Daten, etwa der wirkliche Dienstplan mit den Namen deiner Kolleginnen und Kollegen, bleiben auf deinem Rechner, auch bei einem privaten Repository und bei einer Cloud-Session.
 
 ### Ein Projekt aufräumen
 
 [Zur Folie „Aufräumrunde Prompt“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h55c9e99441d68041_0_108)
 
-Hier lernst du, ein gewachsenes Projekt aufräumen zu lassen, ohne dabei Wissen zu verlieren. Nach längerer Arbeit enthält ein Projekt Doppeltes und Überholtes. Im Dienstplan-Projekt liegen dann etwa zwei Wissensdokumente, die beide die Schichtarten beschreiben, eine alte Testseite und Gestaltungsregeln im CSS, die keine Seite mehr verwendet.
+Hier lernst du, ein gewachsenes Projekt aufräumen zu lassen, ohne dabei Wissen zu verlieren. Nach längerer Arbeit enthält ein Projekt Doppeltes und Überholtes. Im Dienstplan-Projekt liegen dann etwa zwei Wissensdokumente, die beide die Dienstarten beschreiben, eine alte Testseite und Gestaltungsregeln im CSS, die keine Seite mehr verwendet.
 
 Eine solche Runde hat zwei Ziele, Redundanzen auflösen und Dateien löschen. Claude verteilt die Analyse auf Subagents und liest zuerst nur. Erst wenn du die begründete Liste gesehen und freigegeben hast, ändert es etwas.
 
@@ -94,7 +84,7 @@ Wir machen eine kontrollierte Aufräumrunde in diesem gewachsenen Projekt. Orche
 Lege mir die Ergebnisse als begründete Liste vor und warte auf meine Freigabe, bevor du etwas änderst. Stelle sicher, dass beim Löschen und Zusammenführen keine wichtigen Informationen verloren gehen.
 ```
 
-Derselbe Ablauf aus Analyse, begründeter Liste und Freigabe eignet sich für ein *Refactoring*. Refactoring heißt, Code umzubauen, ohne dass sich sein Verhalten ändert. Claude fasst etwa drei fast gleiche Funktionen, die je eine Schichtart einfärben, zu einer zusammen, und die Übersicht sieht danach genauso aus wie vorher. Der Prompt dafür lautet:
+Derselbe Ablauf aus Analyse, begründeter Liste und Freigabe eignet sich für ein *Refactoring*, also einen Umbau des Codes, nach dem sich sein Verhalten nicht geändert hat. Claude fasst etwa drei fast gleiche Funktionen, die je eine Dienstart einfärben, zu einer zusammen, und die Übersicht sieht danach genauso aus wie vorher. Der Prompt dafür lautet:
 
 ```
 Refactore das HTML, CSS und JavaScript, ohne das Verhalten der Seite zu ändern. Liste und begründe jede geplante Änderung und warte auf meine Freigabe, bevor du etwas änderst.
@@ -142,7 +132,7 @@ Hier lernst du, Commits zu machen, sie hochzuladen und die Versionsgeschichte an
 
 GitHub Desktop lädst du unter https://desktop.github.com herunter. Auf einem Dienstrechner bittest du deine IT um die Installation. Bei GitHub Desktop meldest du dich selbst mit deinem GitHub-Konto an. Dein Projekt fügst du unter Windows über „File > Add local repository“ hinzu, wählst mit „Choose...“ den Ordner `kursprojekt` und bestätigst mit „Add repository“.[^k7-1]
 
-Unter „Changes“ stehen die geänderten Dateien, rechts die geänderten Zeilen. Hat Claude die Farben der Schichtarten geändert, siehst du etwa in der CSS-Datei, welche Zeilen weggefallen und welche hinzugekommen sind.
+Unter „Changes“ stehen die geänderten Dateien, rechts die geänderten Zeilen. Hat Claude die Farben der Dienstarten geändert, siehst du etwa in der CSS-Datei, welche Zeilen weggefallen und welche hinzugekommen sind.
 
 Für einen Commit heißt es Häkchen setzen, Nachricht schreiben, „Commit to main“. Das Häkchen setzt du bei den Dateien, die in den Commit sollen. Die kurze Nachricht schreibst du in das Feld „Summary“. `main` ist der Name des Hauptstrangs deiner Versionsgeschichte.
 
@@ -167,17 +157,15 @@ So spielst du das einmal nach:
 3. Klick auf „Pull origin“.
 4. Öffne `README.md` in deinem Ordner und prüf, ob die Änderung angekommen ist.
 
-Ein Konflikt entsteht, wenn zwei Änderungen sich nicht von selbst zusammenführen lassen.
+Ein Konflikt entsteht, wenn zwei Änderungen sich nicht von selbst zusammenführen lassen. Das passiert vor allem, wenn mehrere an einem Repository arbeiten.
 
-Änderungen an verschiedenen Zeilen führt Git selbst zusammen. Ändert deine Kollegin auf GitHub die Überschrift der Übersicht und du in deinem Ordner die Farbe einer Schichtart, liegen die Änderungen in verschiedenen Zeilen. Das gilt auch für Änderungen an verschiedenen Dateien.
+Änderungen an verschiedenen Zeilen führt Git selbst zusammen. Ändert deine Kollegin auf GitHub die Überschrift der Übersicht und du in deinem Ordner die Farbe einer Dienstart, liegen die Änderungen in verschiedenen Zeilen. Das gilt auch für Änderungen an verschiedenen Dateien.
 
 Ändern zwei Personen dieselbe Zeile, entscheidest du, welche Fassung bleibt, oder lässt Claude zusammenführen. Ändert deine Kollegin die Überschrift der Übersicht und du dieselbe Zeile anders, meldet Git einen Konflikt. Dann hilft dieser Prompt:
 
 ```
 Git meldet einen Konflikt. Zeig mir für jede betroffene Stelle beide Fassungen nebeneinander und erklär mir in einfachen Worten, worin sie sich unterscheiden. Schlag mir eine zusammengeführte Fassung vor und warte auf meine Freigabe, bevor du etwas änderst oder committest.
 ```
-
-Das passiert vor allem, wenn mehrere an einem Repository arbeiten.
 
 ### Aufgaben als Issues festhalten
 
@@ -216,7 +204,7 @@ Nach diesem Kapitel kannst du einen Prototyp mit echten Daten testen und hältst
 
 [Zur Folie „Entwicklung und Produktivsystem“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h66a494d156b51de8_0_163)
 
-Hier lernst du, warum Claude Code auch dann nur mit Beispieldaten arbeitet, wenn dein Prototyp echte Daten verarbeiten soll, und wie weit die Absicherung deines Ordners reicht.
+Hier lernst du, warum Claude Code auch dann nur mit erfundenen oder bereits veröffentlichten Daten arbeitet, wenn dein Prototyp echte Daten verarbeiten soll, und wie weit die Absicherung deines Ordners reicht.
 
 Ein Produktivsystem ist die Fassung einer Anwendung, mit der echte Arbeit läuft. Die Dienstplan-Übersicht im Produktivsystem liest die echte Excel-Liste mit Namen, Diensten und Abwesenheiten. In der Entwicklung baut Claude an einer Liste mit erfundenen Namen. Echte Daten liegen nur im Produktivsystem, und Claude Code arbeitet nur in der Entwicklung.
 
@@ -224,27 +212,27 @@ Ein Produktivsystem ist die Fassung einer Anwendung, mit der echte Arbeit läuft
 
 Ein Hook oder eine Regel schützt nicht zu 100 %. Auf zwei Umwegen kann Claude Code trotzdem an echte Daten kommen.
 
-Claude schreibt ein Python-Skript, das Dateien außerhalb des Arbeitsordners liest. Der Hook prüft in diesem Fall nur den Aufruf des Skripts. Welche Dateien das Skript danach öffnet, prüft er nicht.
+Claude schreibt ein Python-Skript, das Dateien außerhalb des Arbeitsordners liest. Der Hook prüft dabei nur den Aufruf des Skripts und nicht, welche Dateien das Skript danach öffnet.
 
 Claude ruft *localhost* auf, während der Prototyp mit den echten Daten läuft. Localhost ist die Adresse deines eigenen Rechners. Läuft dort die Dienstplan-Übersicht mit der echten Liste, kann ein Aufruf dieser Adresse die echten Daten zurückgeben.
 
 #### Lösungen in drei Stufen
 
-Minimum: Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen, Automatik-Modi abschalten (am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann). Die Regel in der `CLAUDE.md` sagt Claude, wo es nicht zugreift. Die Zugriffssperren in den Einstellungen setzen das technisch durch. Ohne Automatik-Modi fragt Claude vor heiklen Schritten nach. Eine neue Session beginnt allerdings im Modus Auto, und Lesebefehle im Terminal laufen in jedem Modus ohne Rückfrage. Verwaltete Einstellungen (*Managed Settings*) kann die IT deiner Hochschule zentral verteilen. Projekt- und Benutzereinstellungen können sie nicht überschreiben. Bei wenigen sicherheitsrelevanten Schlüsseln gilt der strengere Wert.[^k8-1]
+Gegen diese Umwege gibt es drei Stufen der Absicherung, und jede höhere schließt mehr aus.
 
-Besser: Echte Daten nur während des Tests einbinden (z. B. verschlüsseltes Laufwerk), danach aushängen und den Webserver beenden. Ein verschlüsseltes Laufwerk ist ein geschützter Speicherbereich, den du mit einem Passwort öffnest (einbindest) und danach wieder schließt (aushängst). Die echten Daten sind dann nur während des Tests erreichbar. Ein Umweg findet außerhalb des Tests nichts.
-
-Sauber: Claude komplett einschließen, im Dev Container (Docker) oder in der Cloud. Dann existiert der Produktivordner für Claude gar nicht. Ein *Dev Container* ist eine abgeschottete Umgebung, die das Programm Docker auf deinem Rechner bereitstellt. Die Cloud meint eine Cloud-Session von Claude Code, in der der Agent in einer abgeschotteten Umgebung arbeitet.
+1. Das Minimum sind eine Regel in der CLAUDE.md, Zugriffssperren in den Einstellungen und abgeschaltete Automatik-Modi, am besten über verwaltete Einstellungen, die das Projekt nicht überschreiben kann. Die Regel sagt Claude, wo es nicht zugreift, und die Sperren setzen das technisch durch. Ohne Automatik-Modi fragt Claude vor heiklen Schritten nach. Eine neue Session beginnt allerdings im Modus Auto, und Lesebefehle im Terminal laufen in jedem Modus ohne Rückfrage. Verwaltete Einstellungen (*Managed Settings*) kann die IT deiner Hochschule zentral verteilen. Projekt- und Benutzereinstellungen können sie nicht überschreiben. Bei wenigen sicherheitsrelevanten Schlüsseln gilt der strengere Wert.[^k8-1]
+2. Besser ist es, echte Daten nur während des Tests einzubinden, zum Beispiel über ein verschlüsseltes Laufwerk, sie danach auszuhängen und den Webserver zu beenden. Ein verschlüsseltes Laufwerk ist ein geschützter Speicherbereich, den du mit einem Passwort öffnest (einbindest) und danach wieder schließt (aushängst). Die echten Daten sind dann nur während des Tests erreichbar, und ein Umweg findet außerhalb des Tests nichts.
+3. Sauber ist es, Claude komplett einzuschließen, im Dev Container (Docker) oder in der Cloud. Dann existiert der Produktivordner für Claude gar nicht. Ein *Dev Container* ist eine abgeschottete Umgebung, die das Programm Docker auf deinem Rechner bereitstellt. Die Cloud meint eine Cloud-Session von Claude Code, in der der Agent in einer abgeschotteten Umgebung arbeitet.
 
 #### Grenzen
 
-Unter Windows gibt es die eingebaute Sandbox nur über WSL2. Eine Sandbox begrenzt die Datei- und Netzwerkzugriffe der Befehle, die Claude Code im Terminal ausführt. WSL2 ist das Windows-Subsystem für Linux. Unter macOS und Linux gibt es sie ebenfalls. Unter Windows ohne WSL2 führt Claude Code Befehle ohne Sandbox aus.
+Unter Windows gibt es die eingebaute Sandbox nur über WSL2. Eine **Sandbox** ist ein abgegrenzter Bereich, der die Datei- und Netzwerkzugriffe der Befehle begrenzt, die Claude Code im Terminal ausführt. Solche Befehle reichen dann nicht über die Grenzen hinaus, die die Sandbox setzt, auch wenn kein Hook sie erkennt. WSL2 ist das Windows-Subsystem für Linux, eine Linux-Umgebung innerhalb von Windows, die auf dem Rechner eigens eingerichtet sein muss. Unter macOS und Linux gibt es die Sandbox ebenfalls. Unter Windows ohne WSL2 führt Claude Code Befehle ohne Sandbox aus, und im Arbeitsordner übernehmen Einstellungen und Hook diese Aufgabe nur so weit, wie sie reichen. Ob WSL2 auf deinem Dienstrechner eingerichtet werden kann, klärst du mit deiner IT.
 
-Was Claude einmal gelesen hat, ist an das LLM übertragen.
+Was Claude einmal gelesen hat, ist an das LLM übertragen. Keine Sperre holt es zurück.
 
-Ruft der Prototyp selbst die API eines LLM auf, gehen die echten Daten dorthin, egal wie gut der Ordner gesperrt ist. Eine API ist eine Schnittstelle, über die ein Programm einen Dienst direkt anspricht. Die Sperre des Ordners richtet sich nur gegen Claude Code.
+Ruft der Prototyp selbst die API eines LLM auf, gehen die echten Daten dorthin, egal wie gut der Ordner gesperrt ist. Die Sperre des Ordners richtet sich nur gegen Claude Code.
 
-Fazit: Lokal gibt es keine hundertprozentige Sperre. Je sensibler die Daten, desto höher die Stufe. Claude Code in der Cloud ist eine Lösung. Für den Dienstplan mit Krankmeldungen heißt das, dass echte Daten den Entwicklungsordner nie betreten und an keinen Cloud-Dienst gehen, den deine Hochschule nicht freigegeben hat.
+Lokal gibt es keine hundertprozentige Sperre. Je sensibler die Daten, desto höher die Stufe. Claude Code in der Cloud ist eine Lösung. Für den Dienstplan mit Krankmeldungen heißt das, dass echte Daten den Entwicklungsordner nie betreten und an keinen Cloud-Dienst gehen, den deine Hochschule nicht freigegeben hat.
 
 ### Fehler, die erst mit echten Daten auffielen
 
@@ -319,7 +307,7 @@ Der Produktivordner ist ein zweiter Klon des Repositorys, angelegt mit GitHub De
 
 „Pull origin“ bringt eine neue Fassung der Anwendung in den Produktivordner und lässt die Daten unberührt. Commit und Push finden nur im Entwicklungsordner statt. Verbessert Claude dort die Übersicht, machst du Commit und Push und holst die neue Fassung im Produktivordner mit „Pull origin“.
 
-Die Seite lädt ihre Daten über eine Dateiauswahl. Du klickst auf der Seite auf die Schaltfläche zur Dateiauswahl, wählst die Liste in `data/`, und der Browser liest sie auf deinem Rechner. Diesen Weg brauchst du, weil der Server nur `app/` ausliefert und `data/` deshalb nicht erreicht. Vermutlich liefert damit auch ein Aufruf von localhost keine echten Daten aus, weil sie nur in deinem Browserfenster geladen sind. Das gilt nur, solange keine echten Daten in `app/` liegen. Legt ein Skript sie dort als Datei ab, liefert der Server sie aus, und Git erfasst sie als Änderung. Im Produktivordner schreibt deshalb kein Skript echte Daten nach `app/`.
+Die Seite lädt ihre Daten über eine Dateiauswahl. Du klickst auf der Seite auf die Schaltfläche zur Dateiauswahl, wählst die Liste in `data/`, und der Browser liest sie auf deinem Rechner. Diesen Weg brauchst du, weil der Server nur `app/` ausliefert und `data/` deshalb nicht erreicht. Die geladenen Daten liegen dann nur in deinem Browserfenster und nicht als Datei in `app/`. Ein Aufruf von localhost bekommt nur, was der Server ausliefert, also die Dateien in `app/`. Das gilt nur, solange keine echten Daten in `app/` liegen. Legt ein Skript sie dort als Datei ab, liefert der Server sie aus, und Git erfasst sie als Änderung. Im Produktivordner schreibt deshalb kein Skript echte Daten nach `app/`. Ob das zutrifft, prüfst du nach einer Testrunde in GitHub Desktop. Steht im Produktivordner unter „Changes“ eine Datei in `app/`, ist dort etwas abgelegt oder geändert worden, und du siehst nach, was es ist.
 
 Den Umbau des Entwicklungsordners übernimmt Claude mit diesem Prompt:
 
@@ -342,9 +330,7 @@ Hier lernst du, was die Regel für echte Daten in der `CLAUDE.md` festhält und 
 
 Die Regel steht in der CLAUDE.md des Entwicklungsordners. Sie sagt Claude Code, dass echte Daten außerhalb des Arbeitsordners liegen und dass es dort nicht zugreift. Die Regel nennt auch die Umwege ausdrücklich, Skripte und einen laufenden Webserver.
 
-Der Platzhalter `<PFAD>` steht für den Ort des Produktivordners.
-
-Eine Regel in der CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch. Die Regel steht als Anweisung im Context Window. Eine Deny-Regel, also ein Eintrag in den Einstellungen, der einen Zugriff sperrt, wirkt dagegen außerhalb des LLM. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen. Prompt und Regel gibst du zusammen ein.
+Eine Regel in der CLAUDE.md befolgt Claude meistens. Was immer gelten muss, setzt eine Einstellung technisch durch, etwa eine Deny-Regel. Der folgende Prompt lässt Claude die Regel an dein Projekt anpassen, und der Platzhalter `<PFAD>` darin steht für den Ort des Produktivordners. Prompt und Regel gibst du zusammen ein.
 
 ```
 Bitte nimm die Regel unten in die CLAUDE.md dieses Projekts auf und passe sie an. Lies dafür nur die CLAUDE.md und die Projektdoku, keine Datendateien. Wo echte Daten liegen und an welche Adressen der Code Daten schicken darf, entnimm der Doku. Steht es dort nicht, frag mich, statt zu raten. Ergänze, welche echten Werte hier besonders heikel sind, und führe die Regel mit Bestehendem zusammen, ohne etwas zu doppeln. Zeig mir die Fassung, bevor du die Datei änderst. Probier nicht aus, ob die Regel oder eine technische Sperre hält, und sag mir, falls im Projekt keine technische Sperre (Hook, Einstellungen) eingerichtet ist.

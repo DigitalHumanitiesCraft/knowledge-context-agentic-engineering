@@ -19,7 +19,7 @@ Jeder Workflow ist eine *Pipeline*. Eine Pipeline ist eine Folge von Programmsch
 
 [Zur Folie „Weiterführendes Material“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h66a494d156b51de8_0_215)
 
-Ein Video der Liste handelt von *Open Models*. Das sind LLMs mit offenen Gewichten. Die Zahlenwerte, die ein solches LLM im Training gelernt hat, sind veröffentlicht, sodass man es herunterladen und auf eigenen Rechnern betreiben kann. Die Adresse der Sammlung zu Informationsberufen nennt GLAM, also Galerien, Bibliotheken, Archive und Museen.
+Ein Video der Liste handelt von *Open Models*, also LLMs mit *Open Weights*. Ihre Gewichte, die Zahlenwerte aus dem Training, sind veröffentlicht, sodass man sie herunterladen und auf eigenen Rechnern betreiben kann. Die Adresse der Sammlung zu Informationsberufen nennt GLAM, also Galerien, Bibliotheken, Archive und Museen.
 
 - Ein Beispiel für AI Harness Engineering: https://steiners-harness-setup.surge.sh
 - Grounded Vault: https://dhcraft.org/grounded-vault (Repository: https://github.com/DigitalHumanitiesCraft/grounded-vault)
@@ -36,7 +36,7 @@ Die Videos des Autors zu diesen Themen findest du auf seinem YouTube-Kanal „Di
 Dieser Workflow bereinigt eine Mail auf deinem Rechner, bevor ein Cloud-Agent sie bearbeitet. Im Beispiel ist das eine Anfrage mit Excel-Anhang, deren Namen und Adressen nicht an den Cloud-Agent gehen sollen. Code und lokales LLM teilen sich die Arbeit. Geprüft wird zweimal, zuerst vom Code und danach von dir.
 
 1. `redact_mail.py` ersetzt Adressen, Telefonnummern und Namen in den Kopfzeilen der Mail und behält aus der Tabelle nur freigegebene Spalten.
-2. Das lokale LLM `qwen3.5:9b` über Ollama gibt die Namen und Sätze über Personen im Freitext als JSON aus, einem Textformat aus Feldern mit Namen und Wert. Der Code ersetzt genau diese Stellen.
+2. Das lokale LLM `qwen3.5:9b`, ein LLM mit offenen Gewichten, das klein genug für einen gewöhnlichen Rechner ist, gibt über Ollama die Namen und Sätze über Personen im Freitext als JSON aus, einem Textformat aus Feldern mit Namen und Wert. Der Code ersetzt genau diese Stellen.
 3. Derselbe Code sucht danach erneut nach Mustern, also nach Zeichenfolgen, die wie eine Mailadresse oder Telefonnummer aufgebaut sind. Außerdem sucht er nach Namen aus der angehängten Tabelle und nach den entfernten Werten.
 4. Du liest die Freigabevorlage mit allen entfernten Stellen. Sie enthält die Originalstellen und bleibt deshalb auf deinem Rechner.
 5. Der Cloud-Agent erhält nur die bereinigte Mail und Tabelle.
@@ -99,10 +99,10 @@ Ob ein eigenes Dokument vertraulich ist, entscheidest du. Ein Dokument, das ohne
 
 Dieser Workflow transkribiert eine Besprechung lokal und fasst daraus Stichpunkte und offene Aufgaben zusammen. Die Aufnahme verlässt deinen Rechner nicht. Die Testaufnahme ist ein synthetisches Gespräch von einer Minute.
 
-1. `transkribiere.py` schreibt die Aufnahme lokal mit der Spracherkennung Whisper large-v3-turbo mit.
+1. `transkribiere.py` schreibt die Aufnahme lokal mit der Spracherkennung Whisper large-v3-turbo mit. Whisper ist ein Programm, das gesprochene Sprache in Text umwandelt, und large-v3-turbo ist eine seiner Fassungen.
 2. Eine Namensliste mit den Eigennamen der Besprechung, im Test „Chai, Côte de Blaye, Northwind Traders“, gibst du der Transkription mit, damit sie diese richtig schreibt.
 3. Das Transkript enthält Zeitmarken. `pruefe.py` misst im Test 5,4 % Wortfehler.
-4. `zusammenfassen.py` lässt `qwen3.5:9b` über Ollama Stichpunkte und offene Aufgaben schreiben.
+4. `zusammenfassen.py` lässt das lokale LLM `qwen3.5:9b` über Ollama Stichpunkte und offene Aufgaben schreiben.
 5. Du prüfst die Zusammenfassung am Transkript.
 
 Prompt:
@@ -119,32 +119,32 @@ Im Test ergänzte das LLM eine Frist „bis Montag“, die im Gespräch nicht vo
 
 [Zur Folie „Frontier-LLMs amplifizieren computergestützte Wissensarbeit“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h7d955396c2cf445c_2_136)
 
-Mit den geordneten Quellen dieser Folie prüfst du ihre Einschätzung der *Frontier-LLMs* selbst nach. Frontier-LLMs sind die jeweils leistungsfähigsten LLMs der großen Anbieter.
+Mit den geordneten Quellen dieser Folie prüfst du ihre Einschätzung der *Frontier-LLMs* selbst nach. Frontier-LLMs sind die jeweils leistungsfähigsten LLMs, und was sie können, ändert sich von Jahr zu Jahr.
 
 *Recursive Self-Improvement* ist sehr wahrscheinlich. Recursive Self-Improvement bedeutet, dass AI hilft, leistungsfähigere AI zu entwickeln, die wiederum die weitere Entwicklung vorantreibt.
 
-*Benchmarks* sind standardisierte Tests für LLMs. Sie zeigen, wie gut ein LLM bestimmte Aufgaben löst und wo es Fehler macht. Automatisch prüfbare Ergebnisse helfen beim Training und bei der Bewertung. Die Folie nennt diese Benchmarks:
+*Benchmarks* sind standardisierte Tests für LLMs. Sie zeigen, wie gut ein LLM bestimmte Aufgaben löst und wo es Fehler macht. Automatisch prüfbare Ergebnisse helfen beim Training und bei der Bewertung. An den Ergebnissen dieser Benchmarks verfolgst du, wie schnell die Fähigkeiten der Frontier-LLMs wachsen:
 
 - METR Time Horizons
 - SimpleBench
 - ARC-AGI-3
 - Terminal-Bench, SWE-bench
 
-Dazu verlinkt sie https://github.com/storytold/photocraft und https://rea.tools.
+Zwei Projekte, die du dir zu diesen Fähigkeiten ansehen kannst, liegen unter https://github.com/storytold/photocraft und https://rea.tools.
 
-Forschungsresultate und Sicherheitsvorfälle zeigen Fähigkeiten und Kontrollprobleme unter konkreten Bedingungen. Ihre Übertragbarkeit bleibt zu prüfen. Übertragbarkeit heißt, ob ein Befund auch für andere Aufgaben und Umgebungen gilt. Als Beispiele nennt die Folie:
+Forschungsresultate und Sicherheitsvorfälle zeigen Fähigkeiten und Kontrollprobleme unter konkreten Bedingungen. Ihre Übertragbarkeit bleibt zu prüfen. Übertragbarkeit heißt, ob ein Befund auch für andere Aufgaben und Umgebungen gilt. Diese Fälle eignen sich, um eine solche Prüfung selbst zu üben:
 
 - OpenAI und Mathematik
 - OpenAI und Navier–Stokes
 - OpenAI–HuggingFace-Vorfall und Agent Swarms
 
-Zur These des Recursive Self-Improvement verweist die Folie auf diese Texte:
+Ob und wann Recursive Self-Improvement einsetzt, prüfst du an diesen Texten, die sich mit der These auseinandersetzen:
 
 - Naam (2026), Where’s the “intelligence explosion”?
 - AI 2027
 - 80,000 Hours: AGI timelines
 
-Dazu kommen Interviews und Videos zu AI-Fortschritt und Risiken:
+Wie Personen aus Technik, Politik und Wissenschaft den Fortschritt und seine Risiken einschätzen, hörst du in diesen Interviews und Videos:
 
 - Bill Gates im Gespräch mit Ezra Klein: Bill Gates’s Blunt Warning on A.I.
 - Barack Obama: KI-Fortschritt und Kontrollrisiken
@@ -152,7 +152,7 @@ Dazu kommen Interviews und Videos zu AI-Fortschritt und Risiken:
 - Rutger Bregman: Why Smart People Keep Getting AI Wrong
 - Prof. Dr. Bauckhage, übernimmt die KI die Weltherrschaft? | Uni Bonn
 
-Zur Einordnung nennt die Folie weiterführende Literatur:
+Zum Weiterlesen und Einordnen dieser Fälle eignen sich:
 
 - Center for AI Safety et al. (2026): A benchmark of expert-level academic questions to assess AI capabilities
 - DorFuchs (2026): OpenAIs KI hat 10 offene Matheprobleme gelöst
@@ -174,15 +174,19 @@ Die Links geben den Stand vom November 2026 wieder.
 
 ## Glossar
 
-Das Glossar führt die Begriffe der Folien in alphabetischer Ordnung. Wo eine Folie einen Begriff definiert, steht ihr Satz im Wortlaut.
+Das Glossar führt die Begriffe der Folien und des Skriptums in alphabetischer Ordnung, jeweils mit der Bestimmung, die auch im Text gilt.
 
 ### Abnahmetest
 
-Ein Agent kennt nur Spezifikation und Seite, erledigt Aufgaben im Browser und berichtet, wo es hakt. Von deinem Projekt liegen im Context Window des Agent dabei nur Spezifikation und Seite.
+Ein Abnahmetest ist eine Prüfung, bei der ein Agent nur Spezifikation und Seite kennt, Aufgaben im Browser erledigt und berichtet, wo es hakt. Von deinem Projekt liegen im Context Window des Agent dabei nur Spezifikation und Seite.
 
 ### Agent Team
 
-Ein Team Lead verteilt die Arbeit an eigenständige Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Abstimmen heißt hier, dass die Sessions einander direkt Nachrichten schicken.
+Ein Agent Team besteht aus einer Session als Team Lead und weiteren eigenständigen Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
+
+### Agentenschleife
+
+Die Agentenschleife ist der wiederholte Ablauf, in dem das LLM eine Aktion anfordert, Claude Code sie ausführt und dem LLM das Ergebnis vorlegt. Jeder Durchlauf erscheint in der Oberfläche als Werkzeugaufruf im Verlauf.
 
 ### Agentic Engineering
 
@@ -190,11 +194,11 @@ Agentic Engineering ist der Oberbegriff dreier Disziplinen, Context Engineering,
 
 ### AGENTS.md und CLAUDE.md
 
-Markdown-Dateien mit dauerhaften Anweisungen für einen AI Agent: Projektzweck, Arbeitsregeln, Verweise auf Wissen. Welche Datei wann geladen wird, hängt vom Harness ab. Claude Code lädt die CLAUDE.md zu Beginn jeder Session.
+AGENTS.md und CLAUDE.md sind Markdown-Dateien mit dauerhaften Anweisungen für einen AI Agent, etwa zum Projektzweck, zu Arbeitsregeln und mit Verweisen auf Wissen. Welche Datei wann geladen wird, hängt vom Harness ab. Claude Code lädt die CLAUDE.md zu Beginn jeder Session.
 
 ### AI Agent
 
-Ein LLM-basierter AI Agent ist ein System, das für ein vorgegebenes Ziel schrittweise die nächsten Aktionen auswählt.
+Ein AI Agent ist ein System, in dem ein LLM für ein vorgegebenes Ziel Schritt für Schritt die nächste Aktion auswählt und dafür Werkzeuge nutzt.
 
 ### AI Governance
 
@@ -202,11 +206,15 @@ AI Governance legt fest, wer über den Einsatz von AI entscheidet, welche Regeln
 
 ### AI Harness
 
-Ein AI Harness ist die Softwareumgebung eines AI Agents. Er führt die Agentenschleife aus, stellt Kontext und Werkzeuge bereit und kontrolliert Zugriffs- und Handlungsrechte. Claude Code ist ein solcher Harness.
+Ein AI Harness ist die Software um das LLM, die ihm Werkzeuge gibt, die Agentenschleife ausführt und festlegt, worauf es zugreifen und was es tun darf. Claude Code ist ein AI Harness.
 
 ### Commit
 
 Ein Commit ist ein festgehaltener Stand mit kurzer Nachricht. Du kommst zu jedem Stand zurück.
+
+### Connector
+
+Ein Connector, deutsch Konnektor, ist eine eingerichtete Anbindung, über die Claude Code einen anderen Dienst erreicht, etwa einen Kalender oder ein Mailpostfach. Die meisten Connectors nutzen dafür MCP.
 
 ### Context Engineering
 
@@ -222,7 +230,15 @@ Das Context Window ist der begrenzte Arbeitsbereich des LLMs. Es enthält die Ei
 
 ### Datenprüfung
 
-Prüft die Daten, bevor sie angezeigt werden, und meldet als Warnung, was fehlt oder nicht stimmt.
+Die Datenprüfung prüft die Daten, bevor sie angezeigt werden, und meldet als Warnung, was fehlt oder nicht stimmt.
+
+### Effort
+
+Der Effort legt fest, wie gründlich das LLM vor seiner Antwort durchdenkt, was zu tun ist. Mehr Effort verbraucht mehr von deinem Nutzungskontingent.
+
+### Frontier-LLM
+
+Ein Frontier-LLM gehört zu den jeweils leistungsfähigsten LLMs. Was diese LLMs können, ändert sich von Jahr zu Jahr.
 
 ### Harness Engineering
 
@@ -230,7 +246,7 @@ Harness Engineering gestaltet die Umgebung, in der der Agent arbeitet. Dazu geh�
 
 ### Hook
 
-Ein Hook ist ein Skript, das der Harness bei einem bestimmten Ereignis ausführt, etwa bevor ein Werkzeug läuft. Er läuft außerhalb des LLM und kann eine Aktion sperren, an etwas erinnern oder festhalten, was geschehen ist.
+Ein Hook ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Er läuft außerhalb des LLM und wirkt deshalb immer, anders als eine Regel in der CLAUDE.md.
 
 ### Issue
 
@@ -238,7 +254,7 @@ Ein Issue ist eine Aufgabe im Repository, mit Beschreibung, Checkliste und Komme
 
 ### Jaggedness
 
-Jaggedness heißt gezacktes Fähigkeitenprofil. Ein LLM ist bei manchen Aufgaben sehr stark und scheitert an anderen, die leichter scheinen. Deshalb sagt eine gute Leistung bei einer Aufgabe nichts Sicheres über eine andere.
+Jaggedness heißt ein gezacktes Fähigkeitenprofil. Bei einem LLM liegen hohe Spitzen und tiefe Einschnitte dicht nebeneinander, und seine Lücken liegen an anderen Stellen, als du sie bei einem Menschen erwarten würdest. Eine gute Leistung bei einer Aufgabe sagt deshalb wenig Sicheres über eine andere.
 
 ### Knowledge Engineering
 
@@ -246,11 +262,11 @@ Knowledge Engineering heißt, Projektwissen ausdrücklich aufzuschreiben und zu 
 
 ### Kuratieren
 
-Kuratieren heißt Auswählen, Prüfen, Ordnen und erschließen, Kontextualisieren, korrigieren, ergänzen, aussortieren und erhalten.
+Kuratieren umfasst Auswählen, Prüfen, Ordnen und Erschließen, Kontextualisieren, Korrigieren, Ergänzen, Aussortieren und Erhalten.
 
 ### LLM (Large Language Model)
 
-LLMs betreiben Next Token Prediction. Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus (~ Kontext).
+Ein LLM ist ein KI-Modell, das an sehr vielen Texten trainiert wurde und Text erzeugt, indem es fortsetzt, wie ein Text wahrscheinlich weitergeht. LLMs betreiben Next Token Prediction. Auf Basis ihrer Trainingsdaten sagen sie das nächste Token einer Tokenfolge voraus (~ Kontext).
 
 ### Loop Engineering
 
@@ -266,11 +282,15 @@ Markdown ist eine leichtgewichtige Auszeichnungssprache, die Dokumentstruktur in
 
 ### MCP
 
-MCP ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender.
+MCP (Model Context Protocol) ist ein offener Standard, über den ein LLM an andere Programme und Datenquellen angeschlossen wird, etwa Datenbanken, Dateien oder einen Kalender.
 
 ### Memory
 
-Memory gibt einem LLM ein „Gedächtnis“ über einzelne Gespräche hinaus. Das System speichert selbst Notizen zu Vorlieben, Korrekturen und Vorhaben, laufend oder nach Gesprächsende.
+Memory gibt einem LLM ein „Gedächtnis“ über einzelne Gespräche hinaus. Das System speichert selbst Notizen zu Vorlieben, Korrekturen und Vorhaben, laufend oder nach Gesprächsende, und liest sie in späteren Sessions wieder ein.
+
+### One-Pager
+
+Ein One-Pager ist ein kurzer Text von höchstens einer Seite, der sagt, für wen das Werkzeug ist, mit welchen Daten es arbeitet und was ein erstes brauchbares Ergebnis wäre.
 
 ### Permission Mode
 
@@ -278,7 +298,7 @@ Der Permission Mode legt fest, welche Aktionen ein AI Agent ohne deine Freigabe 
 
 ### Prompt Injection
 
-Bei einer Prompt Injection gelangt Text aus einer Webseite oder einem Bild in dasselbe Context Window wie dein Auftrag, und das LLM behandelt ihn womöglich wie einen Teil deines Auftrags. Text auf einer Webseite oder in einem Bild kann deine Anweisung überschreiben (Prompt Injection).
+Eine Prompt Injection liegt vor, wenn Text aus einer Webseite oder einem Bild in dasselbe Context Window wie dein Auftrag gelangt und das LLM ihn wie einen Teil deines Auftrags behandelt. So kann solcher Text deine Anweisung überschreiben.
 
 ### Promptotyping
 
@@ -294,23 +314,27 @@ RAG gibt einem LLM Zugriff auf eigene Dokumente, etwa Word-, PowerPoint- oder Ex
 
 ### Repository
 
-Ein Repository ist ein Ordner, dessen Versionsgeschichte Git führt. Eine Kopie davon kann auf GitHub liegen und mit deinem Rechner abgeglichen werden.
+Ein Repository ist ein Projektordner, dessen Fassungen das Programm Git festhält. Eine Kopie davon kann auf GitHub liegen und mit deinem Rechner abgeglichen werden.
 
 ### Sandbox
 
-Eine Sandbox begrenzt zusätzlich die Datei- und Netzwerkzugriffe von Shell-Befehlen. Die eingebaute Sandbox von Claude Code ist unter nativem Windows nicht verfügbar. Shell-Befehle sind Befehle, die der Agent im Terminal ausführt.
+Eine Sandbox begrenzt zusätzlich die Datei- und Netzwerkzugriffe von Shell-Befehlen, also von Befehlen, die der Agent im Terminal ausführt. Die eingebaute Sandbox von Claude Code ist unter nativem Windows nicht verfügbar.
 
 ### Second Brain
 
 Ein Second Brain ist eine persönliche, digitale Wissenssammlung, in der du Notizen, Ideen und Quellen so ablegst und verknüpfst, dass du sie später wiederfindest und weiterverwendest.
 
+### Session
+
+Eine Session ist eine zusammenhängende Unterhaltung mit Claude Code, die mit einem eigenen Context Window beginnt. Was eine frühere Session erarbeitet hat, liegt ihr nur vor, wenn es in Dateien wie der CLAUDE.md oder den Wissensdokumenten steht.
+
 ### Skill
 
-Ein Skill hält einen Arbeitsablauf fest, den Claude jedes Mal gleich ausführt.
+Ein Skill ist ein aufgeschriebener Arbeitsablauf in einer Datei SKILL.md, den Claude Code bei Bedarf lädt.
 
 ### Subagent
 
-Ein Subagent ist ein AI Agent, dem ein anderer Agent eine abgegrenzte Aufgabe überträgt. Er arbeitet in einem eigenen Context Window und gibt sein Ergebnis an den beauftragenden Agent zurück.
+Ein Subagent ist ein AI Agent, dem ein anderer Agent eine abgegrenzte Aufgabe überträgt. Er arbeitet in einem eigenen Context Window und gibt sein Ergebnis an den Hauptagent zurück.
 
 ### System Prompt
 
@@ -318,7 +342,7 @@ Ein System Prompt ist ein Text des Anbieters, den das LLM vor deiner ersten Nach
 
 ### Test
 
-Prüft, ob das Programm macht, was es soll. Er vergleicht ein Ergebnis mit einer Erwartung und ist grün oder rot.
+Ein Test prüft, ob das Programm macht, was es soll. Er vergleicht ein Ergebnis mit einer Erwartung und ist grün oder rot.
 
 ### Token
 
@@ -334,7 +358,7 @@ Eine User Story beschreibt eine Funktion aus der Sicht der Person, die sie nutzt
 
 ### Vault
 
-Ein Vault ist der Ordner, den Obsidian als Sammlung deiner Notizen öffnet, samt seinen Unterordnern. Obsidian ist eine Notiz- und Wissensmanagement-Anwendung, die Notizen als Markdown-Dateien in einem lokalen Ordner speichert, dem Vault.
+Ein Vault ist der Ordner, den Obsidian als Sammlung deiner Notizen öffnet, samt seinen Unterordnern. Obsidian speichert jede Notiz darin als Markdown-Datei, die auch Claude Code lesen und bearbeiten kann.
 
 ### Vibe Coding
 
@@ -343,6 +367,10 @@ Vibe Coding heißt, zu nehmen, was der Agent liefert, ohne den Code zu lesen, un
 ### Webserver
 
 Ein Webserver ist ein Programm, das die Dateien eines Ordners an den Browser gibt.
+
+### Werkzeugaufruf
+
+Ein Werkzeugaufruf, englisch Tool Call, ist der Text, mit dem das LLM ein Werkzeug und die Angaben für dessen Aufruf nennt. Der Harness führt den Aufruf aus und legt dem LLM das Ergebnis vor.
 
 ### Wissensdokument
 
