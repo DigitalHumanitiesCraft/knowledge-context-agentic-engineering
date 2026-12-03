@@ -72,6 +72,15 @@ This journal is the curated retrospective provenance index of the project. Curre
 
 ## Entries
 
+### 2026-12-03 Second revision pass of the whole Skriptum, written into the Doc
+
+- Trigger: the author asked to find the remaining redundancies, improve wording and write the whole Skriptum into his Google Doc.
+- Decided: the text he accepted paragraph by paragraph (start through the settings list of the CLAUDE.md section) stays unchanged. The rest was revised by four writers under the merge plan plus today's lessons: plain explanation of technical words at first use, no abstract formulae, no term before its introduction, Connector throughout, Hauptagent, „Wissensdokument“ only from chapter 4.
+- Corrected: `.obsidian/` is created by Obsidian when the folder is opened as a vault, not by the agent.
+- Open: Kuratieren is defined differently in chapter 2 and chapter 4; the Teilzeit example has three variants; „Konnektor“ remains in the CLAUDE.md file excerpt and the K4 table (verbatim file and slide wording, deck finding); Session, Usage, Subscription and Modellwahl are bold in K1 without a glossary entry or vice versa; footnote k4-2 and the managed-settings statement in K8 are unchecked against the documentation.
+- Changed: all chapter files, commit c453e1f; the Doc tab, pasted from the build and post-processed (TOC links to headings, TOC spacing, keep-with-next on all headings, page breaks before chapters).
+- Evidence: build 32656 words, 144 sections, 0 unstyled tags; read-back of the Doc shows the same word sequence as the build apart from tokenisation, 198 headings with keep-with-next, 11 page breaks, 91 TOC links, 81 slide links.
+
 ### 2026-12-03 Section headings link to their slides
 
 - Trigger: the author asked for the slide link on the heading itself instead of the mark „Folie ↗“ beside it.
