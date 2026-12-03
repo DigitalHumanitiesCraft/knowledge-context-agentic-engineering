@@ -61,6 +61,8 @@ Eine Quelle wird nur für das zitiert, was im gelesenen Text steht. Eine Aussage
 
 Es gelten die Regeln des Skills `writing-style`. Kein Gedankenstrich und kein Doppelpunkt als Satzverbinder, kein Semikolon im Fließtext, kein Mittelpunkt als Trenner, keine Zuspitzung durch Verneinung, kein „tragen“ im übertragenen Sinn. Fett und kursiv folgen dem Abschnitt „Auszeichnung“.
 
+Der erste Satz eines Absatzes sagt die Hauptaussage des Absatzes über seinen Gegenstand und knüpft an das an, was die Leserin aus der Überschrift oder dem Absatz davor schon hat. Ein neuer Name wird im selben Satz erklärt. Ein Absatz beginnt weder mit einer bloßen Setzung, deren Inhalt erst der zweite Satz bringt („Du arbeitest mit Claude Code.“), noch mit einem Satz darüber, was die Folie tut („Die Folie nennt …“). Der Autor hat das am 3. Dezember 2026 beim Anhören des Einstiegs entschieden. Der Satz „Hier lernst du …“ am Abschnittsanfang und wörtliche Foliensätze bleiben davon unberührt.
+
 ## Auszeichnung
 
 Der Autor hat am 2. Dezember 2026 festgelegt, was fett und was kursiv steht.

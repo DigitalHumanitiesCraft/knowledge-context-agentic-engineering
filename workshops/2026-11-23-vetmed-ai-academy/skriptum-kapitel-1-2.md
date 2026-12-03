@@ -13,7 +13,7 @@ Nach diesem Kapitel hast du Claude Code gestartet und weißt, wann du lokal und 
 
 [Zur Folie „Lernziele“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.acad_goals)
 
-Die Folie ordnet die Ziele zwei Bereichen zu. *AI Literacy* ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Zu ihr gehören diese Ziele:
+*AI Literacy* ist das Wissen, mit dem du AI-Werkzeuge einschätzt und sicher einsetzt. Zu ihr gehören diese Ziele:
 
 - die Zugriffsrechte eines AI Harness (Claude Code) festlegen
 - die Eignung von LLMs (Large Language Models) für eine Aufgabe begründet einschätzen
@@ -33,7 +33,7 @@ Ein AI Agent führt Schritte aus, die du in einem Chat selbst erledigen müsstes
 
 [Zur Folie „Materialien“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h36558527d5928333_0_13)
 
-Die Folie nennt zuerst die Vorbereitung.
+Zur Vorbereitung gehören:
 
 - Claude Desktop App: https://claude.com/de/download
 - Technical Preparation for Context, Knowledge and Agentic Engineering: https://docs.google.com/presentation/d/19zybf1mABP3qM65GXv0xEGVososbhM03P9_INInYPj8/edit
@@ -124,7 +124,7 @@ Danach kennst du die Fragen, die du stellst, bevor ein Agent mit Daten arbeitet,
 
 **AI Governance** legt fest, wer über den Einsatz von AI entscheidet, welche Regeln gelten und wie ihre Einhaltung überprüft wird. Governance bedeutet Steuerung und Aufsicht. Ob du den Dienstplan mit den Namen deiner Kolleginnen in einen Chatbot kopieren darfst, ist eine Frage der AI Governance. Die Antwort gibt meist keine einzelne Person. Sie folgt aus den Regeln deiner Hochschule, etwa zum Datenschutz.
 
-Die Folie stellt diese Fragen:
+AI Governance beantwortet diese Fragen:
 
 - Sichtbarkeit: Wohin fließen Daten, welche Werkzeuge nutzt ein AI Agent?
 - Einstufung: Wie sensibel sind die Daten?
@@ -160,7 +160,7 @@ An den Bedienelementen von Claude Code in der Desktop App siehst du, woraus ein 
 
 Ein **AI Harness** ist die Software um ein LLM, die die Agentenschleife ausführt, Kontext und Werkzeuge bereitstellt und Grenzen durchsetzt. Ein AI Agent ist ein System, in dem ein LLM die nächsten Schritte plant und Werkzeuge nutzt, um ein vorgegebenes Ziel mit einem gewissen Maß an Autonomie zu verfolgen. Ein Agent arbeitet in einer Schleife, der Agentenschleife. Das LLM schlägt einen Schritt vor. Der Harness führt ihn aus und legt dem LLM das Ergebnis vor. Dann schlägt das LLM den nächsten Schritt vor. Soll Claude einen Ordner zusammenfassen, holt es zuerst die Liste der Dateien, liest dann einzelne Dateien und antwortet erst danach.
 
-Die Folie benennt die Bedienelemente.
+In der Oberfläche von Claude Code siehst du:
 
 - Tool Use erscheint im Verlauf als Liste der Tool Calls, die das LLM anfordert und der Harness ausführt. Manche Werkzeuge wie die Websuche führt der Anbieter auf seinen Servern aus.
 - *Slash Commands* (`/context`) sind Befehle an Claude Code selbst, die mit einem Schrägstrich beginnen. `/context` zeigt zum Beispiel, wie voll das Context Window ist.
@@ -183,7 +183,7 @@ Ein AI Harness ist die Softwareumgebung eines AI Agents. Er führt die Agentensc
 
 Daraus folgt, dass dasselbe LLM in zwei verschiedenen Harnesses zu verschiedenen Ergebnissen kommen kann. Wählt deine Hochschule ein solches Werkzeug aus, sind deshalb zwei Fragen zu stellen. Welches LLM arbeitet darin? Und was erlaubt der Harness ihm?
 
-Die Folie nennt Harnesses mehrerer Anbieter.
+Harnesses gibt es von mehreren Anbietern:
 
 - Claude Code: claude.ai/code
 - Codex: chatgpt.com/codex
@@ -304,7 +304,7 @@ Die Einstellungen sehen so aus:
 
 Eine Regel in der `CLAUDE.md` wirkt als Kontext. Das LLM richtet seine Ausgabe meistens nach ihr, aber nicht immer, weil es diese Ausgabe nach Wahrscheinlichkeiten erzeugt. Außerdem kann ein Text, den Claude liest, Anweisungen enthalten, die der Regel widersprechen. Was immer gelten muss, setzen deshalb Einstellungen und Hook vor jeder Aktion technisch durch, gleichgültig, was das LLM anfordert.
 
-Auch diese Sperre hat Grenzen. Der Hook prüft nur, was im Befehl ausdrücklich steht. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung begrenzt also Versehen in einem Übungsordner, und im Ordner liegen deshalb nur Beispieldaten oder erfundene Daten.
+Der Hook prüft nur, was im Befehl ausdrücklich steht, und hat deshalb Grenzen. Schreibt Claude ein Programm, das sich den Weg zu einer Datei erst beim Ablauf zusammenbaut, erfasst der Hook diesen Weg nicht. Über die erlaubte Websuche können Inhalte ins Web gelangen, und alles Gelesene geht ohnehin an den Anbieter des LLM. Die Absicherung begrenzt also Versehen in einem Übungsordner, und im Ordner liegen deshalb nur Beispieldaten oder erfundene Daten.
 
 ### Permission Modes
 
@@ -350,7 +350,7 @@ Nur im Ordner `kursprojekt` gelten die Sperren des Startordners. Außerhalb davo
 
 Beispieldaten brauchst du, weil die Sperren Grenzen haben.
 
-Das Mitlesen ist deine wichtigste Kontrolle. Einen unpassenden Schritt kannst du vor der Bestätigung noch abbrechen.
+Lies mit, was Claude tut, denn einen unpassenden Schritt kannst du vor der Bestätigung noch abbrechen.
 
 Frag nach, sobald dir etwas unklar ist. Das gilt auch gegenüber Claude selbst.
 

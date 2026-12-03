@@ -67,7 +67,7 @@ Noch vorsichtiger: Ein lokales LLM liest die Mails, und nur seine Zusammenfassun
 
 Die Browser-Erweiterung läuft nur im Profil „Claude“, ohne Anmeldung und Passwörter. Meldest du dich für eine Aufgabe an, melde dich danach wieder ab. Die Browser-Erweiterung lässt Claude im Browser Chrome arbeiten. Weil in ihrem Profil kein Konto angemeldet ist, erreicht Claude dein Mailkonto oder dein Konto im Personalverwaltungssystem nicht, auch wenn eine Webseite es dazu auffordert.
 
-Beide Beispiele folgen demselben Grundsatz. Der Agent bekommt nur die Werkzeuge und Zugänge, die die Aufgabe braucht. Folgenreiche Schritte wie das Senden einer Mail bleiben bei dir. Schreibst du dieselbe Grenze nur in die `CLAUDE.md`, etwa „Schick nie eine Mail ab“, gilt sie nur meistens. Läuft ein Ablauf ohne Rückfragen, bemerkst du einen Fall, in dem das LLM sie nicht berücksichtigt hat, erst hinterher.
+In beiden Beispielen bekommt der Agent nur die Werkzeuge und Zugänge, die die Aufgabe braucht. Folgenreiche Schritte wie das Senden einer Mail bleiben bei dir. Schreibst du dieselbe Grenze nur in die `CLAUDE.md`, etwa „Schick nie eine Mail ab“, gilt sie nur meistens. Läuft ein Ablauf ohne Rückfragen, bemerkst du einen Fall, in dem das LLM sie nicht berücksichtigt hat, erst hinterher.
 
 ### Promptotyping
 
@@ -77,7 +77,7 @@ Hier lernst du, wo du die Arbeitspraxis Promptotyping beschrieben findest und wi
 
 In der Arbeitspraxis Promptotyping schreibst du zuerst auf, was du über Aufgabe und Daten weißt. Für den Dienstplan steht dann in `knowledge/`, welche Dienstarten es gibt, wer wie viele Stunden hat und was die Übersicht zeigen soll, bevor Claude eine Zeile Code schreibt. Die Beschreibung der Arbeitspraxis steht unter https://dhcraft.org/Promptotyping/.
 
-Für Promptotyping gibt es einen Skill. Ein **Skill** ist ein aufgeschriebener Arbeitsablauf, den Claude Code bei Bedarf lädt. Der Promptotyping-Skill liegt unter https://github.com/DigitalHumanitiesCraft/promptotyping-skill. Er hat fünf Schritte, die du mit einem *Slash Command* aufrufst. Ein Slash Command ist ein Befehl, den du mit einem Schrägstrich davor in das Eingabefeld tippst.
+Promptotyping kannst du als Skill in Claude Code laden. Ein **Skill** ist ein aufgeschriebener Arbeitsablauf, den Claude Code bei Bedarf lädt. Der Promptotyping-Skill liegt unter https://github.com/DigitalHumanitiesCraft/promptotyping-skill. Er hat fünf Schritte, die du mit einem *Slash Command* aufrufst. Ein Slash Command ist ein Befehl, den du mit einem Schrägstrich davor in das Eingabefeld tippst.
 
 - `/promptotyping orient` verschafft Claude zu Beginn einer Session einen Überblick über Projekt und Stand.
 - `/promptotyping explore` erkundet die Daten und hält fest, was sie hergeben.
@@ -281,7 +281,7 @@ Teste diese Anwendung wie eine Person, die sie zum ersten Mal benutzt. Lies in k
 
 Für den Dienstplan könnte eine Aufgabe lauten „Finde heraus, wer am Mittwoch der Kalenderwoche 10 Nachtdienst hat“. Der Bericht sagt dann etwa, dass der Agent die Auswahl der Woche erst nach vielen Schritten gefunden hat. Den Screenshot jeder Aufgabe siehst du selbst an, weil Computer Use Schritte manchmal ungeprüft als erledigt meldet. Anthropic empfiehlt allgemein, Claude etwas zum Prüfen zu geben, das ein eindeutiges Ergebnis liefert, und sich Belege wie den ausgeführten Befehl, seine Ausgabe oder einen Screenshot zeigen zu lassen.[^k5-8]
 
-Die drei Prüfungen zeigen Verschiedenes. Ein grüner Test belegt, dass das Programm seine Erwartungen erfüllt. Die Warnungen der Datenprüfung zeigen dir, wo die Daten Lücken haben. Der Bericht aus dem Abnahmetest zeigt Fehler als Hinweise, die du selbst nachprüfst. Ob die Übersicht etwa die Vertretungsregeln deiner Abteilung richtig zeigt, kann keine der drei Prüfungen feststellen. Das beurteilst du, weil du die Regeln kennst.
+Ein grüner Test belegt, dass das Programm seine Erwartungen erfüllt. Die Warnungen der Datenprüfung zeigen dir, wo die Daten Lücken haben. Der Bericht aus dem Abnahmetest zeigt Fehler als Hinweise, die du selbst nachprüfst. Ob die Übersicht etwa die Vertretungsregeln deiner Abteilung richtig zeigt, kann keine der drei Prüfungen feststellen. Das beurteilst du, weil du die Regeln kennst.
 
 ### Frontend und Backend
 

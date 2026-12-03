@@ -11,7 +11,7 @@ status: draft
 
 Dieses Skriptum zeigt dir, wie du an deiner Hochschule eine Aufgabe aus deiner eigenen Arbeit mit einem AI Agent umsetzt. Es ist für Leserinnen und Leser ohne Programmiererfahrung geschrieben, die die AI Academy 2026 besucht haben oder die Schritte selbst nachgehen wollen.
 
-Du arbeitest mit Claude Code. Ein **Large Language Model (LLM)** ist ein Programm, das Text erzeugt, indem es fortsetzt, wie ein Text wahrscheinlich weitergeht. Es ist die Technik hinter Chatbots wie ChatGPT oder Claude. In Claude Code arbeitet ein LLM als AI Agent. Ein **AI Agent** ist ein System, in dem ein LLM die nächsten Schritte plant und Werkzeuge nutzt, um ein vorgegebenes Ziel zu verfolgen. Ein Werkzeug liest zum Beispiel eine Datei oder schreibt sie. Am Ende deiner Arbeit steht eine Anwendung, die mit deinen echten Daten funktioniert und deine Anforderungen erfüllt.
+Das Werkzeug dafür ist Claude Code, ein Programm von Anthropic, das mit einem Large Language Model arbeitet. Ein **Large Language Model (LLM)** ist ein Programm, das Text erzeugt, indem es fortsetzt, wie ein Text wahrscheinlich weitergeht. Es ist die Technik hinter Chatbots wie ChatGPT oder Claude. In Claude Code arbeitet ein LLM als AI Agent. Ein **AI Agent** ist ein System, in dem ein LLM die nächsten Schritte plant und Werkzeuge nutzt, um ein vorgegebenes Ziel zu verfolgen. Ein Werkzeug liest zum Beispiel eine Datei oder schreibt sie. Am Ende deiner Arbeit steht eine Anwendung, die mit deinen echten Daten funktioniert und deine Anforderungen erfüllt.
 
 ### Wie du das Skriptum liest
 

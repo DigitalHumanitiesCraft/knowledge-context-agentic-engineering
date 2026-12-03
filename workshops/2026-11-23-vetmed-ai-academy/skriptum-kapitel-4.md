@@ -138,7 +138,7 @@ Hier lernst du, wie schnell sich das Programmieren mit AI in wenigen Jahren entw
 
 Mit Zugang zu Frontier-LLMs und der nötigen Kompetenz können wir Software für unsere eigenen Arbeitsprozesse entwickeln und anpassen. Die Dienstplanübersicht im Browser liegt damit vermutlich in deiner Reichweite, ohne dass du programmieren gelernt hast. Die nötige Kompetenz besteht dann vor allem darin, die Aufgabe zu beschreiben, den Agent anzuleiten und das Ergebnis zu prüfen.
 
-Die Folie zeigt die Entwicklung in diesen Stationen:
+Die Entwicklung verlief in diesen Stationen:
 
 - 2021 GitHub Copilot
 - 2022 ChatGPT

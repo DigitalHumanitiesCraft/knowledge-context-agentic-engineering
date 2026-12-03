@@ -23,7 +23,7 @@ Ein Hauptagent gibt Teilaufgaben an Helfer ab und entscheidet nach jedem Ergebni
 
 Ein *Team Lead* verteilt die Arbeit an eigenständige Sessions, die sich über eine gemeinsame Aufgabenliste und direkte Nachrichten selbst abstimmen. Ein **Agent Team** besteht aus einer Session als Team Lead und weiteren eigenständigen Sessions. Bei Subagents läuft dagegen jede Abstimmung über den Hauptagent.
 
-Ein Beispiel ist die fertige Dienstplan-Übersicht. Drei Teammitglieder prüfen sie, eines aus Sicht der Abteilungsleitung, eines aus Sicht der Beschäftigten und eines aus Sicht des Datenschutzes. Danach prüfen sie ihre Befunde gegenseitig.
+Ein Agent Team prüft zum Beispiel die fertige Dienstplan-Übersicht mit drei Teammitgliedern, eines aus Sicht der Abteilungsleitung, eines aus Sicht der Beschäftigten und eines aus Sicht des Datenschutzes. Danach prüfen sie ihre Befunde gegenseitig.
 
 Das eignet sich für Review aus mehreren Blickwinkeln und konkurrierende Hypothesen. Konkurrierende Hypothesen gibt es etwa bei einer Fehlersuche. Jedes Teammitglied prüft dann eine andere Vermutung über die Ursache. Die Funktion ist experimentell und standardmäßig ausgeschaltet. Jedes Teammitglied verbraucht Tokens wie eine eigene Session.[^k9-1]
 
@@ -102,7 +102,7 @@ Ein persönliches Informationssystem meint den Umgang mit eigener Information ü
 - Pflegen und wiederfinden
 - Nutzen und verteilen
 
-Das Kernproblem ist Fragmentierung. Fragmentierung heißt, dass deine Information an vielen Orten verstreut liegt. Der Dienstplan steht in Excel, Urlaubsanträge stehen in Mails und Absprachen im Kalender.
+Das Kernproblem ist Fragmentierung, also dass deine Information an vielen Orten verstreut liegt. Der Dienstplan steht in Excel, Urlaubsanträge stehen in Mails und Absprachen im Kalender.
 
 Das Kernkonzept ist die *Personal Information Collection*, eine Sammlung eigener Information, die für einen Zweck zusammengestellt ist. Dein Ordner `knowledge/` ist eine solche Sammlung für dein Projekt.
 
@@ -132,7 +132,7 @@ Als persönliches Informationssystem dient der Vault der Organisation der eigene
 
 Im Projektmanagement dient er strategisch der Organisation von Projekten, operativ der Planung und den Aufgaben laufender Arbeit.
 
-Zusammen ergibt das agentisches Wissensmanagement. Du pflegst dein Arbeitswissen in einem Vault, und ein AI Agent liest und bearbeitet es mit dir. Schreibst du in den Vault, dass Teilzeitkräfte freitags keinen Spätdienst haben, und verlinkst die Dienstvereinbarung als Beleg, kann jede spätere Session damit arbeiten. So bleibt der Überblick über ein Projekt auch über lange Sessions und Pausen hinweg erhalten.
+Agentisches Wissensmanagement heißt, dass du dein Arbeitswissen in einem Vault pflegst und ein AI Agent es mit dir liest und bearbeitet. Schreibst du in den Vault, dass Teilzeitkräfte freitags keinen Spätdienst haben, und verlinkst die Dienstvereinbarung als Beleg, kann jede spätere Session damit arbeiten. So bleibt der Überblick über ein Projekt auch über lange Sessions und Pausen hinweg erhalten.
 
 Eine Einführung gibt das Video „Wissens- und Projektmanagement mit Obsidian und Claude Code“ unter https://youtu.be/31Y6uRLnkQA. Obsidian lädst du unter https://obsidian.md herunter.
 

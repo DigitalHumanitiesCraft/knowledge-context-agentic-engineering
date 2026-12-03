@@ -186,7 +186,7 @@ Ein Team Lead verteilt die Arbeit an eigenständige Sessions, die sich über ein
 
 ### Agentic Engineering
 
-Die Folie „Agentic Engineering“ fasst Agentic Engineering als Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. Ihre Tabelle ordnet jeder Disziplin Bausteine und Fragen zu.
+Agentic Engineering ist der Oberbegriff dreier Disziplinen, Context Engineering, Harness Engineering und Loop Engineering. Die Tabelle der Folie ordnet jeder Disziplin Bausteine und Fragen zu.
 
 ### AGENTS.md und CLAUDE.md
 
