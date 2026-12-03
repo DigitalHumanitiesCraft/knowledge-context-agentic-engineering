@@ -186,9 +186,9 @@ Harnesses gibt es von mehreren Anbietern:
 - OpenCode (Open Source): opencode.ai
 - Manus: manus.im
 
-Open Source heißt, dass der Programmcode offenliegt und von allen eingesehen werden kann.
+Bei den Angeboten mit dem Zusatz Open Source liegt der Programmcode offen. Jede und jeder kann ihn einsehen und so prüfen, was der Harness mit deinen Daten tut.
 
-Ein *Personal AI Agent* behält über einzelne Gespräche hinweg Kontext und betreut längerfristig Aufgaben einer Person. Innerhalb vereinbarter Befugnisse wird er selbstständig tätig. Seine technische Arbeitsumgebung ist ein AI Harness. Kontext behalten heißt, dass sein Harness Inhalte aus früheren Gesprächen speichert und dem LLM im nächsten Gespräch wieder vorlegt. Ein solcher Agent könnte etwa jeden Montag den Dienstplan der Woche mit den Urlaubsmeldungen abgleichen und dich auf Lücken hinweisen, ohne dass du ihn jedes Mal neu beauftragst. Die Folie nennt dazu diese Angebote:
+Ein *Personal AI Agent* arbeitet über längere Zeit für eine Person und wird innerhalb vereinbarter Befugnisse selbst tätig, ohne dass sie ihn jedes Mal neu beauftragt. Auch er läuft in einem AI Harness, der Inhalte aus früheren Gesprächen speichert und dem LLM im nächsten Gespräch wieder vorlegt. Ein solcher Agent könnte etwa jeden Montag den Dienstplan der Woche mit den Urlaubsmeldungen abgleichen und dich auf Lücken hinweisen. Angebote dieser Art sind:
 
 - OpenAI dots: learn.chatgpt.com/docs/dots
 - Grok Bot: x.ai/bot
@@ -200,19 +200,17 @@ Ein *Personal AI Agent* behält über einzelne Gespräche hinweg Kontext und bet
 
 [Zur Folie „Hands-on 0: Arbeitsordner anlegen und absichern“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.gv_start)
 
-Hier lernst du, einen Arbeitsordner einzurichten, in dem Claude Code frei arbeiten darf und dessen Grenzen technisch durchgesetzt werden.
+Im ersten Hands-on richtest du einen Arbeitsordner ein, in dem Claude Code frei arbeiten darf, aus dem es aber nicht hinauskommt. Versucht es, eine Datei außerhalb des Ordners zu öffnen oder zu ändern, lehnt Claude Code die Aktion selbst ab, auch wenn das LLM sie anfordert. Der Startordner dafür ist für Windows gebaut und braucht Windows PowerShell 5.1. PowerShell ist das Programm, das unter Windows die Befehle versteht und ausführt, die im Terminal eingetippt werden, sei es von dir oder von Claude Code. Auf jedem Windows-Rechner ist es schon vorhanden. Außerdem brauchst du VS Code mit der Claude Code Extension, ein Claude-Konto mit Abo und eine aktuelle Version von Claude Code, weil ältere Versionen einen Teil der Schutzeinstellungen nicht unterstützen. Wie du alles einrichtest, beschreibt der Foliensatz zur Vorbereitung.
 
-Der Startordner ist für Windows gebaut. Er braucht Windows PowerShell 5.1. Das ist ein Programm, das im Terminal deine Befehle ausführt. Außerdem brauchst du VS Code mit der Claude Code Extension und ein Claude-Konto mit Abo. Wie du sie einrichtest, beschreibt das Dokument zur Vorbereitung. Claude Code muss aktuell sein, weil ältere Versionen einen Teil der Schutzeinstellungen noch nicht unterstützen.
+Einen Teil dieser Grenzen setzt ein **Hook** durch, ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Der Hook des Startordners ist für Windows geschrieben und unter macOS nicht geprüft. Weil der Startordner jede Aktion sperrt, bei der der Hook scheitert, ist er auf einem Mac so nicht verwendbar.
 
-Einen Teil der Grenzen setzt ein Hook durch. Ein **Hook** ist ein kleines Programm, das der Harness bei bestimmten Ereignissen ausführt, etwa vor einer Aktion, und das die Aktion blockieren kann. Unter macOS greift der Hook des Startordners nicht. Ein geprüfter Hook für macOS liegt nicht vor.
-
-1. Lad `kursprojekt.zip` herunter (Startordner für Windows: https://drive.google.com/file/d/1WQIQYHBnzb8-ZrYGi8agcDX8ZxHqBPU1/view).
-2. Entpack das ZIP an einem Ort, den du wiederfindest, etwa in deinem Benutzerordner. Im Ordner `kursprojekt` liegen die Datei `CLAUDE.md` und der Unterordner `.claude`.
-3. Öffne `kursprojekt` in VS Code über „Datei > Ordner öffnen“. VS Code öffnet einen neuen Ordner im eingeschränkten Modus und zeigt oben einen Hinweis dazu. Bestätige dort, dass du dem Ordner vertraust, sonst startet die Extension nicht.
-4. Öffne Claude Code in der Seitenleiste und meld dich an. Claude Code fragt beim ersten Start selbst noch einmal, ob du dem Ordner vertraust. Bestätige auch das.
+1. Lad `kursprojekt.zip` herunter, den Startordner für Windows: https://drive.google.com/file/d/1WQIQYHBnzb8-ZrYGi8agcDX8ZxHqBPU1/view
+2. Entpack das ZIP an einem Ort, den du wiederfindest, etwa in deinem Benutzerordner. Im Ordner `kursprojekt` liegen dann die Datei `CLAUDE.md` und der Unterordner `.claude`.
+3. Öffne `kursprojekt` in VS Code über „Datei > Ordner öffnen“. VS Code öffnet einen neuen Ordner im eingeschränkten Modus und zeigt oben einen Hinweis. Bestätige dort, dass du dem Ordner vertraust, sonst startet die Extension nicht.
+4. Öffne Claude Code in der Seitenleiste und meld dich an. Beim ersten Start fragt auch Claude Code, ob du dem Ordner vertraust. Bestätige das ebenfalls.
 5. Stell „Opus 5.5 Medium“ ein, also das LLM Claude Opus 5.5 mit Effort medium.
-6. Eine neue Session beginnt im Permission Mode „Auto“. Stell unter dem Eingabefeld „Manual“ ein. Dann fragt Claude vor Aktionen, die du noch nicht freigegeben hast.
-7. Gib den folgenden Prompt ein und lies jede Erklärung, bevor du bestätigst.
+6. Stell unter dem Eingabefeld den Permission Mode „Manual“ ein. Eine neue Session beginnt in „Auto“. Mit „Manual“ fragt Claude, bevor es Dateien ändert oder Befehle ausführt, die du noch nicht freigegeben hast.
+7. Gib den folgenden Prompt ein. Er lässt Claude prüfen, ob die drei Schutzdateien des Startordners vorhanden sind und wirken. Lies jede Erklärung, bevor du bestätigst.
 
 ```
 Verwende den entpackten Startordner mit .claude/hooks/guard.ps1, .claude/settings.json und CLAUDE.md. Fehlt eine Datei, halte an. Erkläre, welche Zugriffe vorgesehen sind. Prüfe mit harmlosen Testdateien je einen erlaubten und einen gesperrten Zugriff.
@@ -221,17 +219,15 @@ Verwende den entpackten Startordner mit .claude/hooks/guard.ps1, .claude/setting
 Danach prüfst du:
 
 - Claude hat alle drei Dateien gefunden oder, falls eine fehlte, angehalten.
-- Die Erklärung der Zugriffe nennt den Arbeitsordner als freien Arbeitsbereich und die Websuche als erlaubt. Dateien außerhalb des Ordners, Konnektoren (MCP) und der Ordner `.claude` sind gesperrt.
+- Die Erklärung nennt den Arbeitsordner als freien Arbeitsbereich und die Websuche als erlaubt. Gesperrt sind Dateien außerhalb des Ordners, Connectors (MCP) und der Ordner `.claude`.
 - Der erlaubte Testzugriff hat funktioniert.
-- Der gesperrte Testzugriff wurde tatsächlich abgewiesen, und Claude hat dir erklärt, was gesperrt wurde und warum.
+- Der gesperrte Testzugriff wurde tatsächlich abgewiesen, und Claude hat erklärt, was gesperrt wurde und warum.
 
 ### Die Anweisungsdatei CLAUDE.md
 
 [Zur Folie „CLAUDE.md“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h390651351694a178_0_586)
 
-Hier lernst du, an zwei Dateien des Startordners zu unterscheiden, welche Grenze technisch durchgesetzt wird und welche nur meistens eingehalten wird.
-
-`CLAUDE.md` ist ein Text, den Claude Code zu Beginn jeder Session liest. `.claude/settings.json` enthält Einstellungen, die der Harness vor jeder Aktion anwendet. Die `CLAUDE.md` des Startordners beginnt so:
+Im Startordner liegen zwei Dateien, die Claude Code Grenzen setzen. Die `CLAUDE.md` ist ein Text, den Claude Code zu Beginn jeder Session liest und dem das LLM meistens folgt. Die Datei `.claude/settings.json` enthält Einstellungen, die der Harness vor jeder Aktion anwendet, gleichgültig, was das LLM anfordert. Die `CLAUDE.md` des Startordners beginnt so:
 
 ```markdown
 # Arbeitsordner für die Schulung
@@ -259,7 +255,7 @@ einen Umweg zu suchen. Bist du unsicher, ob eine
 Aktion riskant ist, frag lieber nach.
 ```
 
-Die Datei bestimmt die Rolle von Claude, den Ort des Projektwissens, den Umgang mit Daten und die Grenzen des Ordners. Das Projektwissen liegt in vier Wissensdokumenten, also Textdateien, in denen festgehalten ist, was Claude über das Projekt wissen muss. `project.md` beschreibt Fall und Ziel. `data.md` beschreibt die Daten. `specification.md` hält Anforderungen und Prüffälle fest. `journal.md` hält den Stand der Arbeit fest.
+Die `CLAUDE.md` legt fest, welche Rolle Claude hat, wo das Projektwissen liegt, wie mit Daten umzugehen ist und was im Ordner gilt. Das Projektwissen ist nach Promptotyping geordnet, der Arbeitspraxis dieses Skriptums, in der du zuerst aufschreibst, was du über Aufgabe und Daten weißt, bevor ein Agent daraus etwas baut. Dafür gibt es vier Textdateien. `project.md` beschreibt Fall und Ziel, `data.md` die Daten, `specification.md` Anforderungen und Prüffälle und `journal.md` den Stand der Arbeit.
 
 Die Einstellungen sehen so aus:
 
@@ -288,11 +284,11 @@ Die Einstellungen sehen so aus:
 }
 ```
 
-- Die beiden `block…`-Einträge hindern die Dateiwerkzeuge von Claude Code daran, außerhalb des Arbeitsordners zu lesen oder zu schreiben. Sie gelten in jedem Permission Mode. Die Schreibsperre erfasst nur die Dateiwerkzeuge. Terminalbefehle prüft deshalb der Hook.
-- `deny` sperrt alle Konnektor-Werkzeuge (`mcp__*`) und jede Änderung im Ordner `.claude` des Arbeitsordners. Das erschwert es Claude, die eigene Absicherung umzuschreiben.
-- `enableAllProjectMcpServers` auf `false` verhindert, dass Konnektoren sich automatisch einschalten.
+- Die beiden `block…`-Einträge verhindern in jedem Permission Mode, dass die Dateiwerkzeuge von Claude Code außerhalb des Arbeitsordners lesen oder schreiben. Unter Windows gilt das für beide nur bei den Dateiwerkzeugen, Terminalbefehle prüft deshalb der Hook. Die Schreibsperre schützt außerdem die Einstellungsdateien von Claude Code selbst, auch innerhalb des Ordners.
+- `deny` sperrt alle Werkzeuge der Connectors (`mcp__*`) und jede Änderung im Ordner `.claude`. So kann Claude die eigene Absicherung nicht ohne Weiteres umschreiben.
+- `enableAllProjectMcpServers` auf `false` verhindert, dass sich Connectors automatisch einschalten.
 - Unter `hooks` läuft vor jedem Werkzeugaufruf das Skript `guard.ps1`. Es weist Dateipfade und Terminalbefehle ab, die aus dem Ordner hinausführen.
-- Scheitert der Hook selbst, wird die Aktion blockiert (`onFailure`). `timeout` begrenzt seine Laufzeit auf 30 Sekunden.
+- `onFailure` auf `block` sorgt dafür, dass eine Aktion blockiert wird, wenn der Hook selbst scheitert, und `timeout` begrenzt seine Laufzeit auf 30 Sekunden.
 
 Eine Regel in der `CLAUDE.md` wirkt als Kontext. Das LLM richtet seine Ausgabe meistens nach ihr, aber nicht immer, weil es diese Ausgabe nach Wahrscheinlichkeiten erzeugt. Außerdem kann ein Text, den Claude liest, Anweisungen enthalten, die der Regel widersprechen. Was immer gelten muss, setzen deshalb Einstellungen und Hook vor jeder Aktion technisch durch, gleichgültig, was das LLM anfordert.
 
