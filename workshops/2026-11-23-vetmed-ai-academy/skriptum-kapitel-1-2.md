@@ -36,9 +36,9 @@ Ein AI Agent führt Schritte aus, die du in einem Chat selbst erledigen müsstes
 Die Folie nennt zuerst die Vorbereitung.
 
 - Claude Desktop App: https://claude.com/de/download
-- Technical Preparation for Context, Knowledge and Agentic Engineering
+- Technical Preparation for Context, Knowledge and Agentic Engineering: https://docs.google.com/presentation/d/19zybf1mABP3qM65GXv0xEGVososbhM03P9_INInYPj8/edit
 
-Die Claude Desktop App ist das Programm von Anthropic für Chat und Code. Das Dokument zur Vorbereitung beschreibt, was vor dem ersten Hands-on installiert sein muss. Das übrige Material gehört zu Knowledge, Context and Agentic Engineering und wird laufend gepflegt und erweitert.
+Die Claude Desktop App ist das Programm von Anthropic für Chat und Code. Der Foliensatz zur Vorbereitung beschreibt, was vor dem ersten Hands-on installiert sein muss. Das übrige Material gehört zu Knowledge, Context and Agentic Engineering und wird laufend gepflegt und erweitert.
 
 - Website mit allen Materialien: https://dhcraft.org/knowledge-context-agentic-engineering
 - Glossar: https://dhcraft.org/knowledge-context-agentic-engineering/glossary.de.html

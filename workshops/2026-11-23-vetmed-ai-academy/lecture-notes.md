@@ -50,7 +50,7 @@ The colours and fonts follow the DHCraft design tokens named in the docstring of
 ## Working files
 
 - [`skriptum-machart.md`](skriptum-machart.md) holds the binding rules of the text (structure, terms, footnotes, the title list and the fixed content of single sections).
-- [`skriptum-platzhalter.json`](skriptum-platzhalter.json) holds the open questions to the author, keyed by section heading. The build inserts each one after its heading.
+- [`skriptum-platzhalter.json`](skriptum-platzhalter.json) holds open questions to the author, keyed by section heading. The build inserts each one after its heading. It is empty since 3 December 2026.
 - [`build_skriptum_html.py`](build_skriptum_html.py) joins the files into one styled HTML file for the import into Google Docs. Its docstring describes the call.
 - [`deck-korrekturliste.md`](deck-korrekturliste.md) collects what the Skriptum found on the slides. The slides themselves are changed only by the author.
 - [`skriptum-pruefbefunde-2026-12-02.md`](skriptum-pruefbefunde-2026-12-02.md) holds the reports of two independent readers of the version of 2 December 2026 (errors of fact, redundancies, inconsistencies, breaches of the rules, comprehensibility, gaps). They are findings of agents and no checked facts.

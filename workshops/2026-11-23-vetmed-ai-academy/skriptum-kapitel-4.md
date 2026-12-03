@@ -196,7 +196,7 @@ Am Ende einer Runde liegt mehr vor als die lauffähige Fassung. Für den Dienstp
 
 [Zur Folie „Live Demo: Follow-up-Prompts“](https://docs.google.com/presentation/d/12eSl9WyYNmaPtdnuGZGfkd1cs8u3pICQJ2_2tlEriss/edit#slide=id.h484fb1073ddde943_6_15)
 
-Hier lernst du, wie du einen ersten Prototyp mit Follow-up-Prompts gezielt verbesserst. Ein Follow-up-Prompt ist ein Prompt, der auf ein vorhandenes Ergebnis antwortet. Die Prompts setzen voraus, dass Claude aus `knowledge/` und `data/` schon einen Prototyp gebaut hat, den du im Browser öffnen und ausprobieren kannst. Im Beispiel ist das die Dienstplanübersicht.
+Hier lernst du, wie du einen ersten Prototyp mit Follow-up-Prompts gezielt verbesserst. Ein Follow-up-Prompt ist ein Prompt, der auf ein vorhandenes Ergebnis antwortet. Die Prompts setzen voraus, dass Claude aus `knowledge/` und `data/` schon einen Prototyp gebaut hat, den du im Browser öffnen und ausprobieren kannst. Im Beispiel ist das die Dienstplanübersicht. Gibt es den Prototyp noch nicht, lässt du ihn zuerst bauen, etwa mit dem Prompt „Bau aus knowledge/ und data/ einen ersten Prototyp, den ich im Browser öffnen kann. Sag mir vorher, was du baust.“
 
 Wähl den Prompt, der zu deiner Beobachtung passt, und prüf nach jeder Änderung dieselbe Stelle im Browser.
 
@@ -321,7 +321,7 @@ kursprojekt/
   index.html, js/    Die App, gebaut
 ```
 
-Was soll entstehen, steht in `knowledge/`, womit gearbeitet wird, in `data/`. Menschen und Agents finden alles ohne Suchen. Für den Dienstplan ist `eingabe.csv` die aus Excel exportierte Liste. CSV ist ein Textformat für Tabellen, in dem jede Zeile einen Eintrag enthält und ein Trennzeichen die Spalten trennt.
+Was soll entstehen, steht in `knowledge/`, womit gearbeitet wird, in `data/`. Menschen und Agents finden alles ohne Suchen. In deinem `knowledge/` liegen außerdem der One-Pager und `project.md` mit Fall und Ziel. Für den Dienstplan ist `eingabe.csv` die aus Excel exportierte Liste. CSV ist ein Textformat für Tabellen, in dem jede Zeile einen Eintrag enthält und ein Trennzeichen die Spalten trennt.
 
 Claude liest zuerst `knowledge/` und baut daraus die App. Fehlt die App, lässt sie sich neu erzeugen. Die App ist die Übersicht im Browser, also `index.html` und der Ordner `js/`. Eine neu erzeugte Fassung kann im Einzelnen anders aussehen als die verlorene. Prüf sie deshalb wieder gegen `reference/` und die Tests.
 

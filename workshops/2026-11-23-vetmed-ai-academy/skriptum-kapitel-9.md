@@ -186,6 +186,7 @@ Danach prüfst du:
 - Der Ordner `knowledge-sicherung` liegt neben `knowledge` und enthält den alten Stand.
 - Ist dir die vorgeschlagene Struktur zu verzweigt, um sie ohne Hilfe weiterzupflegen, sag es, bevor du dein OK gibst.
 - Vergleich zwei, drei Dokumente mit ihrer Kopie in `knowledge-sicherung`. Der Text darunter ist unverändert, neu sind nur Kopf und Links.
+- Lösch `knowledge-sicherung`, sobald der Vergleich passt. Sonst kommt die Kopie mit dem nächsten Commit ins Repository.
 - Findet Claude Code deine neue Notiz, arbeiten Obsidian und Claude Code auf denselben Dateien, und der Vault ist richtig eingebunden.
 
 ### Die Vorlage Second Brain Vault

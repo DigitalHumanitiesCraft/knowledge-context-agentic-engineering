@@ -240,6 +240,10 @@ Ein Issue ist eine Aufgabe im Repository, mit Beschreibung, Checkliste und Komme
 
 Jaggedness heißt gezacktes Fähigkeitenprofil. Ein LLM ist bei manchen Aufgaben sehr stark und scheitert an anderen, die leichter scheinen. Deshalb sagt eine gute Leistung bei einer Aufgabe nichts Sicheres über eine andere.
 
+### Knowledge Engineering
+
+Knowledge Engineering heißt, Projektwissen ausdrücklich aufzuschreiben und zu pflegen, sodass andere es lesen, kritisieren und fortführen können. Dazu gehören Begriffe, Regeln, Entscheidungen, Einschränkungen und Unsicherheiten. Aufgeschrieben wird, was der Zweck der Arbeit verlangt.
+
 ### Kuratieren
 
 Kuratieren heißt Auswählen, Prüfen, Ordnen und erschließen, Kontextualisieren, korrigieren, ergänzen, aussortieren und erhalten.

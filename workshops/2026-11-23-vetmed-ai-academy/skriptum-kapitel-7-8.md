@@ -140,7 +140,7 @@ Danach prüfst du:
 
 Hier lernst du, Commits zu machen, sie hochzuladen und die Versionsgeschichte anzusehen, ohne einen Befehl einzutippen. GitHub Desktop ist ein Programm von GitHub, das Git-Vorgänge als Fenster und Schaltflächen zeigt. Dort siehst du vor dem Festhalten, was geändert wurde, von Claude Code oder von dir.
 
-Bei GitHub Desktop meldest du dich selbst mit deinem GitHub-Konto an. Dein Projekt fügst du unter Windows über „File > Add local repository“ hinzu, wählst mit „Choose...“ den Ordner `kursprojekt` und bestätigst mit „Add repository“.[^k7-1]
+GitHub Desktop lädst du unter https://desktop.github.com herunter. Auf einem Dienstrechner bittest du deine IT um die Installation. Bei GitHub Desktop meldest du dich selbst mit deinem GitHub-Konto an. Dein Projekt fügst du unter Windows über „File > Add local repository“ hinzu, wählst mit „Choose...“ den Ordner `kursprojekt` und bestätigst mit „Add repository“.[^k7-1]
 
 Unter „Changes“ stehen die geänderten Dateien, rechts die geänderten Zeilen. Hat Claude die Farben der Schichtarten geändert, siehst du etwa in der CSS-Datei, welche Zeilen weggefallen und welche hinzugekommen sind.
 

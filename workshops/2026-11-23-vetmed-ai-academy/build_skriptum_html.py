@@ -108,7 +108,11 @@ for path in files:
                 lines += ["", placeholders[match.group(1)]]
     text = "\n".join(lines)
     words += len(text.split())
-    html = linkify(markdown.markdown(text, extensions=["tables", "fenced_code", "footnotes", "sane_lists"]))
+    html = markdown.markdown(text, extensions=["tables", "fenced_code", "footnotes", "sane_lists"])
+    # A pasted page turns footnote anchors into links to the local build address, so references stay plain numbers.
+    html = re.sub(r'<a class="footnote-ref" href="[^"]*">(\d+)</a>', r"\1", html)
+    html = re.sub(r'(?:&#160;|\xa0)?<a class="footnote-backref"[^>]*>.*?</a>', "", html)
+    html = linkify(html)
     html = html.replace('<div class="footnote">\n<hr />', '<div class="footnote"><h4>Anmerkungen</h4>')
     # Footnote text is set smaller and softer than the running text.
     html = re.sub(
@@ -197,7 +201,7 @@ page = (
 )
 io.open(out, "w", encoding="utf-8", newline="\n").write(page)
 digest = hashlib.sha256(io.open(out, "rb").read()).hexdigest()
-print(words, "words |", html.count("<h3"), "sections |", html.count('class="footnote-ref"'), "footnote refs |",
+print(words, "words |", html.count("<h3"), "sections |", html.count('<sup id="fnref'), "footnote refs |",
       html.count("fff2a8;border:1pt"), "placeholders |", html.count('<table data-box'), "boxes")
 print("unused placeholders:", sorted(unused))
 print("unstyled tags:", len(re.findall(r"<(?:h[1-4]|p|li|th|td)>", html)))
