@@ -63,7 +63,7 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The tag of the taught state `2026-11-23-vetmed-ai-academy`, which joins RD-016. The folder stays in the tree while the Skriptum is written in it.
   - Whether the Skriptum becomes a registered `lecture_notes` surface of the instance, and with which sharing of the Google Doc.
 - Skriptum of the AI Academy, next steps for the session that continues it (handed over 2026-12-02). Start from `lecture-notes.md` in the workshop folder, then `skriptum-machart.md`, whose rules bind every change to the text.
-  - Bring the build of the reworked text into the tab of his Google Doc, which still shows the version with quote boxes. On 2 December the browser extension was not connected and the built-in browser neither copied nor pasted, so the step waits for a Chrome window in the profile kept for it. Route: build with `build_skriptum_html.py`, serve the page on localhost, copy it in the browser, paste it over the content of the tab, read the Doc back, then set line spacing, keep-with-next on headings, page breaks before chapters and the links of the table of contents through the Docs connector.
+  - The tab of his Google Doc holds the build of the reworked text since 3 December. After a change to the chapter files the route is: build with `build_skriptum_html.py`, serve the page on localhost, copy it in the browser, paste it over the content of the tab, read the Doc back, then set the spacing of the table of contents, the links of its entries to their headings, keep-with-next on headings and page breaks before chapters through the Docs connector.
   - After further accepted samples, go through the slide deck of the week slide by slide including its images, sharpen the text against it and rebuild the reading copy. This pass was commissioned by the author on 2 December and has not begun. The Skriptum currently follows the generalised deck that its section links name.
   - Run `curate review` on the revised Skriptum with a fresh context. Two independent readers reviewed the version before the last revision, none the version after it.
   - Check the statements about software listed in `skriptum-quellenstand.md` in a real session of Claude Code and against the documentation, first among them that Claude Code in VS Code reads files outside the opened folder without further settings, because the reasoning of Hands-on 0 rests on it.
@@ -71,6 +71,14 @@ This journal is the curated retrospective provenance index of the project. Curre
   - The course versions for students described at the end of `skriptum-machart.md` follow later.
 
 ## Entries
+
+### 2026-12-03 Reworked Skriptum pasted into the author's Google Doc
+
+- Trigger: the author opened the browser profile kept for this work and asked for the paste.
+- Found: the first read-back showed headings with a slide link carrying the address and a fragment of markup as visible text. `linkify` had wrapped the address inside the slide marker in a link of its own, and the checks of the day before had only counted the slide marks.
+- Corrected: the slide marker in `build_skriptum_html.py` holds an index into a list of addresses, and the build asserts that no marker is left, that every slide mark is one well-formed link and that no link is nested.
+- Changed: the corrected build replaced the content of the tab; the entries of the table of contents link to their headings, headings keep with the following paragraph, and the chapters after the first start on a new page.
+- Evidence: the structure returned by the Docs connector after the last request shows the heading counts of the build, a slide mark for every section with a slide, the yellow question boxes of `skriptum-platzhalter.json`, no marker and no visible markup, keep-with-next on every heading and a page break before every chapter heading after the first.
 
 ### 2026-12-02 Skriptum of the AI Academy reworked and shortened
 

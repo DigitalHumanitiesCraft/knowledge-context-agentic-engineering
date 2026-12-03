@@ -82,7 +82,7 @@ def code_box(match):
 out, placeholder_path, files = sys.argv[1], sys.argv[2], sys.argv[3:]
 placeholders = json.load(io.open(placeholder_path, encoding="utf-8"))
 unused = set(placeholders)
-parts, words, texts = [], 0, []
+parts, words, texts, slides = [], 0, [], []
 for path in files:
     text = io.open(path, encoding="utf-8").read()
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
@@ -100,7 +100,9 @@ for path in files:
             following = next((s for s in source[number + 1:number + 3] if s.strip()), "")
             slide = re.match(r"\[Zur Folie[^\]]*\]\(([^)]+)\)$", following)
             if slide:
-                lines[-1] = line + f" [[FOLIE:{slide.group(1)}]]"
+                # The marker holds an index, because linkify would turn an address inside it into a link.
+                slides.append(slide.group(1))
+                lines[-1] = line + f" [[FOLIE:{len(slides) - 1}]]"
             if match.group(1) in unused:
                 unused.discard(match.group(1))
                 lines += ["", placeholders[match.group(1)]]
@@ -173,10 +175,12 @@ html = re.sub(
     flags=re.S,
 )
 html = re.sub(
-    r" ?\[\[FOLIE:([^\]]+)\]\]",
-    rf'&nbsp;&nbsp;<a href="\1" style="font-family:Instrument Sans;font-size:9pt;font-weight:400;color:{SOFT};text-decoration:none">Folie ↗</a>',
+    r" ?\[\[FOLIE:(\d+)\]\]",
+    lambda m: f'&nbsp;&nbsp;<a href="{slides[int(m.group(1))]}" style="font-family:Instrument Sans;font-size:9pt;font-weight:400;color:{SOFT};text-decoration:none">Folie ↗</a>',
     html,
 )
+# Every slide mark is one well-formed link; a nested link would leave markup as visible text.
+assert "[[FOLIE" not in html and html.count('none">Folie ↗</a>') == len(slides) and not re.search(r'<a href="[^"]*<a ', html)
 # Text directly below a box keeps a distance from it.
 html = re.sub(r"(</table>\s*<(?:p|ul|ol))(?![^>]*style=)", r'\1 data-after-box="1"', html)
 html = html.replace("<table>", '<table style="border-collapse:collapse;width:100%">')
