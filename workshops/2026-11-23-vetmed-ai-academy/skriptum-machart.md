@@ -21,7 +21,7 @@ Das Skriptum ist nach Themen gegliedert und nennt im Fließtext keine Kurstage, 
 
 Jedes Kapitel beginnt mit `## <Kapiteltitel>` und einem kurzen Absatz dazu, was die Leserin danach kann.
 
-Jede Folie bekommt genau einen Abschnitt `### <Titel>`. Der Titel steht in der Titelliste unten. Direkt darunter steht in der Markdown-Datei die Linkzeile in dieser Form. Der Bau des Dokuments setzt sie als kleines „Folie ↗“ hinter den Titel des Abschnitts, eine eigene Zeile bekommt sie im Dokument nicht:
+Jede Folie bekommt genau einen Abschnitt `### <Titel>`. Der Titel steht in der Titelliste unten. Direkt darunter steht in der Markdown-Datei die Linkzeile in dieser Form. Der Bau des Dokuments legt ihren Link auf den Titel des Abschnitts, der dabei Farbe und Schrift einer Überschrift behält und nicht unterstrichen wird. Eine eigene Zeile oder eine Marke neben dem Titel bekommt der Link im Dokument nicht (entschieden am 3. Dezember 2026):
 
 `[Zur Folie „<Folientitel>“](<Link aus der bestehenden Datei>)`
 

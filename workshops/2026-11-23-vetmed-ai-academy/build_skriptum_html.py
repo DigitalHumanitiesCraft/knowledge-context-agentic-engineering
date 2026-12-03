@@ -179,12 +179,15 @@ html = re.sub(
     flags=re.S,
 )
 html = re.sub(
-    r" ?\[\[FOLIE:(\d+)\]\]",
-    lambda m: f'&nbsp;&nbsp;<a href="{slides[int(m.group(1))]}" style="font-family:Instrument Sans;font-size:9pt;font-weight:400;color:{SOFT};text-decoration:none">Folie ↗</a>',
+    r"(<h[23][^>]*>)((?:(?!</h[23]>).)*?) ?\[\[FOLIE:(\d+)\]\](?=</h[23]>)",
+    # The heading itself is the link to its slide and keeps the look of a heading.
+    lambda m: f'{m.group(1)}<a data-slide="1" href="{slides[int(m.group(3))]}" style="color:inherit;text-decoration:none">{m.group(2)}</a>',
     html,
+    flags=re.S,
 )
-# Every slide mark is one well-formed link; a nested link would leave markup as visible text.
-assert "[[FOLIE" not in html and html.count('none">Folie ↗</a>') == len(slides) and not re.search(r'<a href="[^"]*<a ', html)
+# Every slide link is one well-formed link; a nested link would leave markup as visible text.
+assert "[[FOLIE" not in html and html.count('<a data-slide="1"') == len(slides) and not re.search(r'<a href="[^"]*<a ', html)
+assert not re.search(r'<a data-slide="1"[^>]*>(?:(?!</a>).)*<a ', html, flags=re.S)
 # Text directly below a box keeps a distance from it.
 html = re.sub(r"(</table>\s*<(?:p|ul|ol))(?![^>]*style=)", r'\1 data-after-box="1"', html)
 html = html.replace("<table>", '<table style="border-collapse:collapse;width:100%">')

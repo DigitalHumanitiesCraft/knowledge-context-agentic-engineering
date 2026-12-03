@@ -72,6 +72,13 @@ This journal is the curated retrospective provenance index of the project. Curre
 
 ## Entries
 
+### 2026-12-03 Section headings link to their slides
+
+- Trigger: the author asked for the slide link on the heading itself instead of the mark „Folie ↗“ beside it.
+- Decided: the heading text is the link and keeps heading colour and font without underline.
+- Changed: `build_skriptum_html.py`, `skriptum-machart.md` (section Ein Abschnitt), the reading paragraph in `skriptum-einstieg.md`, and the tab of the Google Doc in place through the Docs connector.
+- Evidence: the build asserts one slide link per slide marker and no nested link, and a read-back of the Doc shows every slide heading linked on its full title, no mark left and no underline.
+
 ### 2026-12-03 Questions to the author closed in the Skriptum
 
 - Trigger: the author asked to finish the Skriptum in his Google Doc. The ten questions of `skriptum-platzhalter.json` and the recommendations put to him on 2 December had stayed unanswered.

@@ -15,7 +15,7 @@ Das Werkzeug dafür ist Claude Code, ein AI Harness von Anthropic. Ein AI Harnes
 
 ### Wie du das Skriptum liest
 
-Jeder Abschnitt gehört zu einer Folie, der Link „Folie ↗“ neben der Überschrift führt zu ihr. Die zentralen Sätze der Folie stehen wörtlich im Text, die Prompts der Hands-ons stehen in Kästen zum Kopieren, und die Begriffe des Glossars sind dort fett, wo sie erklärt werden. Als Beispiel dient durchgehend eine Mitarbeiterin der Verwaltung, die den Dienstplan ihrer Abteilung in einer Excel-Liste führt und daraus eine Übersicht im Browser haben möchte.
+Jeder Abschnitt gehört zu einer Folie, ein Klick auf seine Überschrift führt zu ihr. Die zentralen Sätze der Folie stehen wörtlich im Text, die Prompts der Hands-ons stehen in Kästen zum Kopieren, und die Begriffe des Glossars sind dort fett, wo sie erklärt werden. Als Beispiel dient durchgehend eine Mitarbeiterin der Verwaltung, die den Dienstplan ihrer Abteilung in einer Excel-Liste führt und daraus eine Übersicht im Browser haben möchte.
 
 Die Arbeit gelingt am besten mit diesen Gewohnheiten:
 
