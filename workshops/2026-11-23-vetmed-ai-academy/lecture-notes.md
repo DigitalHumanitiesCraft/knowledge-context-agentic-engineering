@@ -2,7 +2,7 @@
 title: "Lecture Notes (AI Academy 2026)"
 workshop: 2026-11-23-vetmed-ai-academy
 created: 2026-08-20
-updated: 2026-12-02
+updated: 2026-12-17
 language: en
 authors: [Christopher Pollin]
 generated-with: Claude Code (Claude Fable 5.2)
@@ -12,7 +12,7 @@ related: [profile.md, skriptum-machart.md, deck-korrekturliste.md, skriptum-quel
 
 # Lecture Notes (AI Academy 2026)
 
-The lecture notes of this instance are the German Skriptum. This file says where its parts lie and which files in this folder are superseded.
+The lecture notes of this instance are the German Skriptum. This file says where its parts lie.
 
 ## Current version
 
@@ -61,10 +61,7 @@ The colours and fonts follow the DHCraft design tokens named in the docstring of
 
 ## Superseded drafts
 
-Two earlier versions remain in the folder with `status: superseded` until the author decides on their deletion.
-
-- `skriptum-entwurf.md`, the first version of 28 November 2026, structured by course days.
-- `skriptum-hochschulen-einstieg.md`, `skriptum-hochschulen-tag1.md` to `-tag5.md` and `skriptum-hochschulen-anhang.md`, the generalised version by days.
+Two earlier versions, `skriptum-entwurf.md` and the version by days `skriptum-hochschulen-*.md`, were deleted on 17 December 2026.
 
 ## Relation to the teaching line
 
